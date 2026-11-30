@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PIXSELFIE // TUSHAR's BOOTH</title>
+  <meta name="author" content="Tushar Agrawal" />
+  <meta name="application-name" content="COOL GENZ VIBE PIXSELFIE" />
+  <title>COOL GENZ VIBE // PIXSELFIE by Tushar Agrawal</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Retro Pixel & Monospace Fonts -->
@@ -183,11 +185,13 @@
       <span class="mx-4">★ BAYER 4x4 DITHERING ENGINE ★</span>
       <span class="mx-4">EXPORT CRISP PNG TRADING CARDS</span>
       <span class="mx-4">★ ZERO WATERMARKS ★</span>
+      <span class="mx-4">COOL GENZ VIBE • OWNER: TUSHAR AGRAWAL</span>
       <span class="mx-4">★ INSERT COIN TO PIXELATE ★</span>
       <span class="mx-4">8-BIT BOOTH v2.6</span>
       <span class="mx-4">★ BAYER 4x4 DITHERING ENGINE ★</span>
       <span class="mx-4">EXPORT CRISP PNG TRADING CARDS</span>
       <span class="mx-4">★ ZERO WATERMARKS ★</span>
+      <span class="mx-4">COOL GENZ VIBE • OWNER: TUSHAR AGRAWAL</span>
     </div>
   </div>
 
@@ -215,6 +219,9 @@
         </div>
         <p class="text-xs text-zinc-400 font-mono mt-0.5">
           RETRO PIXEL SELFIE &amp; ARCADE CARD GENERATOR
+        </p>
+        <p class="text-[10px] text-neonLime font-pixel mt-1 uppercase">
+          COOL GENZ VIBE • Owned by Tushar Agrawal
         </p>
       </div>
     </div>
@@ -471,9 +478,9 @@
             <label for="handleInput" class="block font-pixel text-xs text-zinc-300 mb-1.5">
               PLAYER HANDLE / NAME
             </label>
-            <input id="handleInput" type="text" maxlength="18" value="@PLAYER_ONE"
+            <input id="handleInput" type="text" maxlength="18" value="Tushar Agrawal"
               class="w-full bg-[#0B0B10] text-white font-pixel text-sm px-3 py-2.5 border-[3px] border-black rounded-lg focus:outline-none focus:border-neonLime uppercase"
-              placeholder="@YOUR_HANDLE" />
+              placeholder="YOUR NAME" />
           </div>
 
           <!-- Status Badge Picker + Custom Input -->
@@ -481,7 +488,7 @@
             <label for="badgeInput" class="block font-pixel text-xs text-zinc-300 mb-1.5">
               STATUS BADGE
             </label>
-            <input id="badgeInput" type="text" maxlength="18" value="MAIN CHARACTER"
+            <input id="badgeInput" type="text" maxlength="18" value="COOL GENZ VIBE"
               class="w-full bg-[#0B0B10] text-neonYellow font-pixel text-xs px-3 py-2 border-[3px] border-black rounded-lg focus:outline-none focus:border-neonCyan uppercase mb-2.5"
               placeholder="CUSTOM BADGE..." />
             <div id="badgePresets" class="flex flex-wrap gap-1.5">
@@ -605,6 +612,7 @@
       ];
 
       const BADGE_PRESETS = [
+        'COOL GENZ VIBE',
         'MAIN CHARACTER',
         'FINAL BOSS',
         'RARE DROP',
@@ -635,8 +643,8 @@
         brightness: 0,
         contrast: 10,
         frameMode: 'card',     // 'card' | 'raw'
-        handle: '@PLAYER_ONE',
-        badge: 'MAIN CHARACTER',
+        handle: 'Tushar Agrawal',
+        badge: 'COOL GENZ VIBE',
         cardNumber: Math.floor(100 + Math.random() * 899),
         vibeScore: 99,
         mirrorWebcam: true,
@@ -1257,7 +1265,7 @@
         ctx.font = 'bold 30px "Silkscreen", monospace';
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
-        ctx.fillText('PIXSELFIE // 8-BIT', 74, 86);
+        ctx.fillText('PIXSELFIE // COOL GENZ VIBE', 74, 86);
 
         // Top Bar Right Serial Number
         ctx.font = 'bold 24px "Space Mono", monospace';
@@ -1285,7 +1293,7 @@
         ctx.strokeRect(photoX - 3, photoY - 3, photoSize + 6, photoSize + 6);
 
         // Floating Status Badge Pill on Top-Right of Portrait
-        const badgeText = (state.badge || 'MAIN CHARACTER').toUpperCase().trim();
+        const badgeText = (state.badge || 'COOL GENZ VIBE').toUpperCase().trim();
         ctx.font = 'bold 22px "Silkscreen", monospace';
         const badgeMetrics = ctx.measureText(badgeText);
         const badgeW = Math.min(440, badgeMetrics.width + 40);
@@ -1310,7 +1318,7 @@
         const footerY = photoY + photoSize + 32;
 
         // Player Handle
-        const handleText = (state.handle || '@PLAYER_ONE').toUpperCase().trim();
+        const handleText = (state.handle || 'TUSHAR AGRAWAL').toUpperCase().trim();
         ctx.fillStyle = '#FFFFFF';
         ctx.font = 'bold 42px "Silkscreen", monospace';
         ctx.textAlign = 'left';
@@ -1325,7 +1333,7 @@
         ctx.fillStyle = accent;
         ctx.font = 'bold 20px "Space Mono", monospace';
         const ditherTag = state.dither ? 'BAYER 4x4' : 'FLAT';
-        ctx.fillText(`${palette.name}  •  ${state.pixelSize}PX  •  ${ditherTag}`, 72, footerY + 58);
+        ctx.fillText(`TUSHAR AGRAWAL  •  ${palette.name}  •  ${state.pixelSize}PX  •  ${ditherTag}`, 72, footerY + 58);
 
         // Palette Color Swatches Strip
         const swatches = palette.previewSwatches;
@@ -1711,8 +1719,8 @@
 
           const dataUrl = previewCanvas.toDataURL('image/png');
           const link = document.createElement('a');
-          const cleanHandle = (state.handle || 'pixselfie').replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase() || 'pixselfie';
-          link.download = `pixselfie-${cleanHandle}-${state.paletteId}.png`;
+          const cleanHandle = (state.handle || 'tushar-agrawal').replace(/[^a-zA-Z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '').toLowerCase() || 'tushar-agrawal';
+          link.download = `cool-genz-vibe-pixselfie-${cleanHandle}-${state.paletteId}.png`;
           link.href = dataUrl;
           document.body.appendChild(link);
           link.click();
