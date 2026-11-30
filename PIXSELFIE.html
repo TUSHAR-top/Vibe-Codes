@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PIXSELFIE // 8-BIT BOOTH</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Retro Pixel & Monospace Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Silkscreen"', '"Press Start 2P"', 'monospace'],
+            arcade: ['"Press Start 2P"', 'monospace'],
+            mono: ['"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            arcadeBg: '#121218',
+            arcadePanel: '#1C1C26',
+            neonLime: '#CCFF00',
+            neonPink: '#FF2A85',
+            neonCyan: '#00F0FF',
+            neonYellow: '#FFE600',
+            neonPurple: '#9D4EDD',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Neo-Brutalist Y2K Arcade Custom Utilities */
+    :root {
+      --border-thick: 3px solid #000000;
+      --shadow-hard: 5px 5px 0px #000000;
+      --shadow-hard-sm: 3px 3px 0px #000000;
+      --shadow-lime: 5px 5px 0px #CCFF00;
+      --shadow-pink: 5px 5px 0px #FF2A85;
+      --shadow-cyan: 5px 5px 0px #00F0FF;
+    }
+
+    body {
+      background-color: #121218;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      background-size: 20px 20px;
+      color: #FFFFFF;
+      font-family: 'Space Mono', monospace;
+      overflow-x: hidden;
+    }
+
+    .brutal-box {
+      border: 3px solid #000000;
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    .brutal-box-lime {
+      border: 3px solid #000000;
+      box-shadow: 5px 5px 0px #CCFF00;
+    }
+
+    .brutal-box-cyan {
+      border: 3px solid #000000;
+      box-shadow: 5px 5px 0px #00F0FF;
+    }
+
+    .brutal-btn {
+      border: 3px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brutal-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    .brutal-btn:active:not(:disabled),
+    .brutal-btn.is-pressed {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #000000;
+    }
+
+    .brutal-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Crisp Pixelated Canvas Rendering */
+    #previewCanvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    /* Custom Chunky Arcade Range Sliders */
+    input[type="range"].arcade-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      background: #0B0B10;
+      border: 2px solid #000000;
+      border-radius: 4px;
+      outline: none;
+      box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.8);
+    }
+
+    input[type="range"].arcade-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      background: #CCFF00;
+      border: 3px solid #000000;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #000000;
+      transition: transform 0.1s ease;
+    }
+
+    input[type="range"].arcade-slider::-webkit-slider-thumb:hover {
+      background: #00F0FF;
+      transform: scale(1.08);
+    }
+
+    input[type="range"].arcade-slider::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      background: #CCFF00;
+      border: 3px solid #000000;
+      border-radius: 4px;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px #000000;
+    }
+
+    /* Camera Flash Animation */
+    @keyframes shutterFlash {
+      0% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+    .flash-active {
+      animation: shutterFlash 0.45s ease-out forwards;
+    }
+
+    /* Countdown Pop Animation */
+    @keyframes countPop {
+      0% { transform: scale(1.6); opacity: 0; }
+      30% { transform: scale(1); opacity: 1; }
+      85% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(0.8); opacity: 0; }
+    }
+    .count-pop {
+      animation: countPop 0.9s ease-out forwards;
+    }
+
+    /* Subtle Marquee Ticker */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: inline-flex;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-neonLime selection:text-black">
+
+  <!-- Top Arcade Ticker -->
+  <div class="w-full bg-neonLime text-black border-b-[3px] border-black overflow-hidden py-1 font-pixel text-xs tracking-wider">
+    <div class="animate-marquee">
+      <span class="mx-4">★ INSERT COIN TO PIXELATE ★</span>
+      <span class="mx-4">8-BIT BOOTH v2.6</span>
+      <span class="mx-4">★ BAYER 4x4 DITHERING ENGINE ★</span>
+      <span class="mx-4">EXPORT CRISP PNG TRADING CARDS</span>
+      <span class="mx-4">★ ZERO WATERMARKS ★</span>
+      <span class="mx-4">★ INSERT COIN TO PIXELATE ★</span>
+      <span class="mx-4">8-BIT BOOTH v2.6</span>
+      <span class="mx-4">★ BAYER 4x4 DITHERING ENGINE ★</span>
+      <span class="mx-4">EXPORT CRISP PNG TRADING CARDS</span>
+      <span class="mx-4">★ ZERO WATERMARKS ★</span>
+    </div>
+  </div>
+
+  <!-- Main Header -->
+  <header class="w-full max-w-7xl mx-auto px-4 pt-5 pb-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <!-- Pixel Camera Icon SVG -->
+      <div class="w-12 h-12 bg-neonPink brutal-box rounded-lg flex items-center justify-center shrink-0">
+        <svg viewBox="0 0 16 16" class="w-8 h-8 fill-black" shape-rendering="crispEdges">
+          <rect x="5" y="2" width="6" height="2" />
+          <rect x="2" y="4" width="12" height="10" />
+          <rect x="6" y="6" width="4" height="4" fill="#CCFF00" />
+          <rect x="7" y="7" width="2" height="2" fill="#000000" />
+          <rect x="11" y="5" width="2" height="2" fill="#FFFFFF" />
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="font-pixel text-2xl sm:text-3xl font-bold tracking-tight text-white drop-shadow-[3px_3px_0px_#FF2A85]">
+            PIXSELFIE
+          </h1>
+          <span class="bg-neonCyan text-black font-pixel text-[10px] sm:text-xs px-2 py-0.5 border-2 border-black rounded font-bold">
+            8-BIT BOOTH
+          </span>
+        </div>
+        <p class="text-xs text-zinc-400 font-mono mt-0.5">
+          RETRO PIXEL SELFIE &amp; ARCADE CARD GENERATOR
+        </p>
+      </div>
+    </div>
+
+    <!-- Header Quick Buttons -->
+    <div class="flex items-center gap-2">
+      <button id="sfxToggleBtn" type="button"
+        class="brutal-btn bg-arcadePanel text-white px-3 py-2 rounded-lg font-pixel text-xs flex items-center gap-1.5"
+        title="Toggle 8-bit sound effects">
+        <span id="sfxIcon">🔊</span>
+        <span id="sfxLabel">SFX: ON</span>
+      </button>
+      <button id="randomizeTopBtn" type="button"
+        class="brutal-btn bg-neonYellow text-black px-3.5 py-2 rounded-lg font-pixel text-xs font-bold flex items-center gap-1.5">
+        <span>🎲</span>
+        <span>RANDOMIZE VIBE</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Workspace: 2-Column Desktop, Stacked Mobile -->
+  <main class="w-full max-w-7xl mx-auto px-4 pb-12 pt-2 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT / CENTER COLUMN: LIVE PREVIEW STAGE -->
+    <section class="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-4">
+
+      <!-- Input Source Mode Tabs -->
+      <div class="grid grid-cols-3 gap-2 sm:gap-3">
+        <button id="modeDemoBtn" type="button"
+          class="mode-tab brutal-btn bg-neonLime text-black py-2.5 px-2 rounded-lg font-pixel text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <span>👾</span> <span>DEMO</span>
+        </button>
+        <button id="modeWebcamBtn" type="button"
+          class="mode-tab brutal-btn bg-arcadePanel text-white py-2.5 px-2 rounded-lg font-pixel text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <span>📷</span> <span>WEBCAM</span>
+        </button>
+        <button id="modeUploadBtn" type="button"
+          class="mode-tab brutal-btn bg-arcadePanel text-white py-2.5 px-2 rounded-lg font-pixel text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
+          <span>📁</span> <span>UPLOAD</span>
+        </button>
+      </div>
+
+      <!-- Hidden File Input & Video Source -->
+      <input id="fileInput" type="file" accept="image/*" class="hidden" />
+      <video id="webcamVideo" autoplay playsinline muted class="hidden"></video>
+
+      <!-- Main Arcade Monitor / Canvas Container -->
+      <div id="dropZone"
+        class="relative bg-[#0B0B10] brutal-box-lime rounded-xl p-3 sm:p-4 flex flex-col items-center justify-center transition-colors">
+
+        <!-- Monitor Status Strip -->
+        <div class="w-full flex items-center justify-between text-[11px] font-mono text-zinc-400 mb-2.5 px-1">
+          <div class="flex items-center gap-2">
+            <span id="liveDot" class="w-2.5 h-2.5 rounded-full bg-neonLime border border-black inline-block"></span>
+            <span id="statusText" class="uppercase font-bold text-white">DEMO PORTRAIT READY</span>
+          </div>
+          <div id="resolutionTag" class="bg-zinc-900 border border-zinc-700 px-2 py-0.5 rounded text-neonCyan font-bold">
+            960×1200 CARD
+          </div>
+        </div>
+
+        <!-- Canvas Wrapper -->
+        <div class="relative w-full max-w-[520px] mx-auto flex items-center justify-center bg-black border-[3px] border-black rounded-lg overflow-hidden shadow-inner">
+          <canvas id="previewCanvas" class="w-full h-auto block"></canvas>
+
+          <!-- Drag & Drop Overlay -->
+          <div id="dragOverlay"
+            class="hidden absolute inset-0 bg-neonCyan/90 text-black flex flex-col items-center justify-center p-6 text-center z-20 border-4 border-dashed border-black">
+            <div class="text-4xl mb-2">⬇️</div>
+            <p class="font-pixel text-xl font-bold">DROP PHOTO HERE</p>
+            <p class="font-mono text-xs mt-1 font-bold">PNG, JPG, WEBP SUPPORTED</p>
+          </div>
+
+          <!-- 3-2-1 Countdown Overlay -->
+          <div id="countdownOverlay"
+            class="hidden absolute inset-0 bg-black/45 flex items-center justify-center z-30 pointer-events-none">
+            <span id="countdownNumber"
+              class="font-arcade text-7xl sm:text-8xl text-neonYellow drop-shadow-[6px_6px_0px_#FF2A85]">
+              3
+            </span>
+          </div>
+
+          <!-- Camera Flash Overlay -->
+          <div id="flashOverlay"
+            class="hidden absolute inset-0 bg-white z-40 pointer-events-none">
+          </div>
+
+          <!-- Original Preview Pill Indicator -->
+          <div id="originalBadge"
+            class="hidden absolute top-3 left-3 bg-neonPink text-white font-pixel text-xs px-2.5 py-1 border-2 border-black rounded shadow-[3px_3px_0px_#000] z-20">
+            ORIGINAL UNFILTERED
+          </div>
+        </div>
+
+        <!-- Webcam Controls Bar (Shown in Webcam Mode) -->
+        <div id="webcamControls" class="hidden w-full max-w-[520px] mt-3.5 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <button id="mirrorBtn" type="button"
+            class="brutal-btn bg-arcadePanel text-white py-2.5 px-3 rounded-lg font-pixel text-xs font-bold flex items-center justify-center gap-1.5">
+            <span>🪞</span> <span id="mirrorLabel">MIRROR: ON</span>
+          </button>
+          <button id="shutterBtn" type="button"
+            class="sm:col-span-2 brutal-btn bg-neonPink text-white py-2.5 px-4 rounded-lg font-pixel text-sm font-bold flex items-center justify-center gap-2">
+            <span>📸</span> <span id="shutterLabel">SNAP PHOTO (3-2-1)</span>
+          </button>
+        </div>
+
+        <!-- Upload Quick Trigger Bar (Shown in Upload Mode) -->
+        <div id="uploadControls" class="hidden w-full max-w-[520px] mt-3.5">
+          <button id="chooseFileBtn" type="button"
+            class="w-full brutal-btn bg-neonCyan text-black py-3 px-4 rounded-lg font-pixel text-xs sm:text-sm font-bold flex items-center justify-center gap-2">
+            <span>⬆️</span> <span>CHOOSE PHOTO OR DRAG &amp; DROP ABOVE</span>
+          </button>
+        </div>
+
+        <!-- Universal Stage Action Bar -->
+        <div class="w-full max-w-[520px] mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
+          <button id="holdOriginalBtn" type="button"
+            class="flex-1 min-w-[170px] brutal-btn bg-white text-black py-2.5 px-3 rounded-lg font-pixel text-xs font-bold flex items-center justify-center gap-1.5">
+            <span>👁️</span> <span>HOLD FOR ORIGINAL</span>
+          </button>
+          <button id="resetDemoBtn" type="button"
+            class="brutal-btn bg-arcadePanel text-zinc-200 py-2.5 px-3 rounded-lg font-pixel text-xs font-bold flex items-center justify-center gap-1.5"
+            title="Generate a fresh demo portrait color vibe">
+            <span>🔄</span> <span>NEW DEMO</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile-friendly Export Bar (visible on desktop too for quick access) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button id="downloadBtn" type="button"
+          class="brutal-btn bg-neonLime text-black py-3.5 px-5 rounded-xl font-pixel text-sm sm:text-base font-bold flex items-center justify-center gap-2">
+          <span>💾</span> <span>DOWNLOAD PNG</span>
+        </button>
+        <button id="copyBtn" type="button"
+          class="brutal-btn bg-neonCyan text-black py-3.5 px-5 rounded-xl font-pixel text-sm sm:text-base font-bold flex items-center justify-center gap-2">
+          <span>📋</span> <span>COPY IMAGE</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: TACTILE ARCADE CONTROL PANEL -->
+    <aside class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- PANEL 1: PIXELATION ENGINE -->
+      <div class="bg-arcadePanel brutal-box rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-4 border-b-2 border-black pb-2.5">
+          <h2 class="font-pixel text-base font-bold text-neonLime flex items-center gap-2">
+            <span>🎛️</span> PIXEL ENGINE
+          </h2>
+          <button id="resetAdjustBtn" type="button"
+            class="text-[11px] font-mono underline text-zinc-400 hover:text-white cursor-pointer">
+            RESET
+          </button>
+        </div>
+
+        <!-- Pixel Size Slider -->
+        <div class="mb-5">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="pixelSizeSlider" class="font-pixel text-xs text-white">PIXEL BLOCK SIZE</label>
+            <span id="pixelSizeBadge"
+              class="bg-neonPink text-white font-pixel text-[11px] px-2 py-0.5 border-2 border-black rounded">
+              10px · 8-BIT RETRO
+            </span>
+          </div>
+          <input id="pixelSizeSlider" type="range" min="4" max="28" step="1" value="10" class="arcade-slider" />
+          <div class="flex justify-between text-[10px] font-mono text-zinc-400 mt-1">
+            <span>16-BIT CRISP (4px)</span>
+            <span>MEGA CHUNKY (28px)</span>
+          </div>
+        </div>
+
+        <!-- Toggle Switches Grid: Dither, Scanlines, Pixel Grid -->
+        <div class="grid grid-cols-3 gap-2 mb-5">
+          <button id="ditherToggle" type="button"
+            class="brutal-btn bg-neonLime text-black py-2.5 px-2 rounded-lg font-pixel text-[11px] font-bold flex flex-col items-center gap-1">
+            <span>🏁</span>
+            <span>DITHER: ON</span>
+          </button>
+          <button id="scanlinesToggle" type="button"
+            class="brutal-btn bg-[#121218] text-zinc-300 py-2.5 px-2 rounded-lg font-pixel text-[11px] font-bold flex flex-col items-center gap-1">
+            <span>📺</span>
+            <span>CRT: OFF</span>
+          </button>
+          <button id="gridToggle" type="button"
+            class="brutal-btn bg-[#121218] text-zinc-300 py-2.5 px-2 rounded-lg font-pixel text-[11px] font-bold flex flex-col items-center gap-1">
+            <span>▦</span>
+            <span>GRID: OFF</span>
+          </button>
+        </div>
+
+        <!-- Brightness & Contrast -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <label for="brightnessSlider" class="text-zinc-300 font-bold">BRIGHTNESS</label>
+              <span id="brightnessVal" class="text-neonCyan font-bold">0</span>
+            </div>
+            <input id="brightnessSlider" type="range" min="-60" max="60" step="2" value="0" class="arcade-slider" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-mono mb-1">
+              <label for="contrastSlider" class="text-zinc-300 font-bold">CONTRAST</label>
+              <span id="contrastVal" class="text-neonCyan font-bold">+10</span>
+            </div>
+            <input id="contrastSlider" type="range" min="-60" max="60" step="2" value="10" class="arcade-slider" />
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: ICONIC COLOR PALETTES -->
+      <div class="bg-arcadePanel brutal-box rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-3.5 border-b-2 border-black pb-2.5">
+          <h2 class="font-pixel text-base font-bold text-neonCyan flex items-center gap-2">
+            <span>🎨</span> COLOR PALETTE
+          </h2>
+          <span id="activePaletteName" class="text-[11px] font-mono text-zinc-300 font-bold">
+            CYBERPUNK
+          </span>
+        </div>
+
+        <div id="paletteGrid" class="grid grid-cols-2 gap-2.5">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+
+      <!-- PANEL 3: VIRAL ARCADE TRADING CARD BUILDER -->
+      <div class="bg-arcadePanel brutal-box rounded-xl p-4 sm:p-5">
+        <div class="flex items-center justify-between mb-4 border-b-2 border-black pb-2.5">
+          <h2 class="font-pixel text-base font-bold text-neonPink flex items-center gap-2">
+            <span>🃏</span> CARD FRAME
+          </h2>
+          <span class="bg-black text-neonYellow font-pixel text-[10px] px-2 py-0.5 rounded border border-neonYellow">
+            VIRAL READY
+          </span>
+        </div>
+
+        <!-- Frame Mode Toggle -->
+        <div class="grid grid-cols-2 gap-2.5 mb-4">
+          <button id="frameCardBtn" type="button"
+            class="brutal-btn bg-neonPink text-white py-2.5 px-3 rounded-lg font-pixel text-xs font-bold">
+            🃏 TRADING CARD
+          </button>
+          <button id="frameRawBtn" type="button"
+            class="brutal-btn bg-[#121218] text-zinc-300 py-2.5 px-3 rounded-lg font-pixel text-xs font-bold">
+            🖼️ RAW PIXEL
+          </button>
+        </div>
+
+        <!-- Card Customization Fields -->
+        <div id="cardOptionsPanel" class="space-y-4">
+          <!-- Editable Handle -->
+          <div>
+            <label for="handleInput" class="block font-pixel text-xs text-zinc-300 mb-1.5">
+              PLAYER HANDLE / NAME
+            </label>
+            <input id="handleInput" type="text" maxlength="18" value="@PLAYER_ONE"
+              class="w-full bg-[#0B0B10] text-white font-pixel text-sm px-3 py-2.5 border-[3px] border-black rounded-lg focus:outline-none focus:border-neonLime uppercase"
+              placeholder="@YOUR_HANDLE" />
+          </div>
+
+          <!-- Status Badge Picker + Custom Input -->
+          <div>
+            <label for="badgeInput" class="block font-pixel text-xs text-zinc-300 mb-1.5">
+              STATUS BADGE
+            </label>
+            <input id="badgeInput" type="text" maxlength="18" value="MAIN CHARACTER"
+              class="w-full bg-[#0B0B10] text-neonYellow font-pixel text-xs px-3 py-2 border-[3px] border-black rounded-lg focus:outline-none focus:border-neonCyan uppercase mb-2.5"
+              placeholder="CUSTOM BADGE..." />
+            <div id="badgePresets" class="flex flex-wrap gap-1.5">
+              <!-- Populated dynamically by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- Toast Notification Container (No alert() used!) -->
+  <div id="toastContainer"
+    class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-[90vw]">
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+    (() => {
+      'use strict';
+
+      // =========================================================================
+      // 1. CONFIGURATION & COLOR PALETTES
+      // =========================================================================
+      const PALETTES = [
+        {
+          id: 'full',
+          name: 'FULL COLOR',
+          accent: '#CCFF00',
+          bg: '#161622',
+          colors: null, // True RGB mode
+          previewSwatches: ['#FF2A85', '#FFE600', '#00F0FF', '#CCFF00']
+        },
+        {
+          id: 'cyberpunk',
+          name: 'CYBERPUNK',
+          accent: '#00F0FF',
+          bg: '#140626',
+          colors: [
+            [18, 4, 40],
+            [74, 14, 114],
+            [255, 0, 127],
+            [0, 240, 255],
+            [255, 230, 0],
+            [255, 255, 255]
+          ],
+          previewSwatches: ['#120428', '#FF007F', '#00F0FF', '#FFE600']
+        },
+        {
+          id: 'gameboy',
+          name: 'GAMEBOY',
+          accent: '#9BBC0F',
+          bg: '#0F380F',
+          colors: [
+            [15, 56, 15],
+            [48, 98, 48],
+            [139, 172, 15],
+            [155, 188, 15]
+          ],
+          previewSwatches: ['#0F380F', '#306230', '#8BAC0F', '#9BBC0F']
+        },
+        {
+          id: 'sunset',
+          name: 'SUNSET SYNTH',
+          accent: '#FF7E5F',
+          bg: '#1A103C',
+          colors: [
+            [26, 16, 60],
+            [115, 29, 138],
+            [255, 42, 133],
+            [255, 126, 95],
+            [255, 209, 102],
+            [255, 245, 204]
+          ],
+          previewSwatches: ['#1A103C', '#FF2A85', '#FF7E5F', '#FFD166']
+        },
+        {
+          id: 'noir',
+          name: 'NOIR B&W',
+          accent: '#FFFFFF',
+          bg: '#101010',
+          colors: [
+            [10, 10, 10],
+            [78, 78, 78],
+            [168, 168, 168],
+            [248, 248, 248]
+          ],
+          previewSwatches: ['#0A0A0A', '#4E4E4E', '#A8A8A8', '#F8F8F8']
+        },
+        {
+          id: 'terminal',
+          name: 'TERMINAL',
+          accent: '#39FF14',
+          bg: '#041204',
+          colors: [
+            [4, 14, 4],
+            [12, 68, 12],
+            [24, 158, 24],
+            [57, 255, 20],
+            [204, 255, 204]
+          ],
+          previewSwatches: ['#040E04', '#0C440C', '#189E18', '#39FF14']
+        },
+        {
+          id: 'pastel',
+          name: 'PASTEL POP',
+          accent: '#FF8FAB',
+          bg: '#2A1E47',
+          colors: [
+            [45, 30, 79],
+            [255, 143, 171],
+            [162, 210, 255],
+            [205, 180, 219],
+            [184, 242, 230],
+            [255, 241, 168],
+            [255, 255, 255]
+          ],
+          previewSwatches: ['#FF8FAB', '#A2D2FF', '#B8F2E6', '#FFF1A8']
+        }
+      ];
+
+      const BADGE_PRESETS = [
+        'MAIN CHARACTER',
+        'FINAL BOSS',
+        'RARE DROP',
+        'LVL 99',
+        'GLITCHED',
+        'CERTIFIED ICON',
+        'PLAYER 1'
+      ];
+
+      // Bayer 4x4 Ordered Dithering Matrix (normalized -0.5 to +0.5)
+      const BAYER_4X4 = [
+        [0 / 16 - 0.5,  8 / 16 - 0.5,  2 / 16 - 0.5, 10 / 16 - 0.5],
+        [12 / 16 - 0.5, 4 / 16 - 0.5, 14 / 16 - 0.5,  6 / 16 - 0.5],
+        [3 / 16 - 0.5, 11 / 16 - 0.5,  1 / 16 - 0.5,  9 / 16 - 0.5],
+        [15 / 16 - 0.5, 7 / 16 - 0.5, 13 / 16 - 0.5,  5 / 16 - 0.5]
+      ];
+
+      // =========================================================================
+      // 2. APPLICATION STATE
+      // =========================================================================
+      const state = {
+        mode: 'demo',          // 'demo' | 'webcam' | 'upload'
+        pixelSize: 10,         // 4 to 28
+        paletteId: 'cyberpunk',
+        dither: true,
+        scanlines: false,
+        pixelGrid: false,
+        brightness: 0,
+        contrast: 10,
+        frameMode: 'card',     // 'card' | 'raw'
+        handle: '@PLAYER_ONE',
+        badge: 'MAIN CHARACTER',
+        cardNumber: Math.floor(100 + Math.random() * 899),
+        vibeScore: 99,
+        mirrorWebcam: true,
+        webcamFrozen: false,
+        showingOriginal: false,
+        sfxEnabled: true,
+        demoSeed: 0
+      };
+
+      // =========================================================================
+      // 3. DOM REFERENCES & OFFSCREEN CANVASES
+      // =========================================================================
+      const previewCanvas = document.getElementById('previewCanvas');
+      const previewCtx = previewCanvas.getContext('2d');
+
+      // Offscreen canvases for processing pipeline
+      const demoCanvas = document.createElement('canvas');
+      demoCanvas.width = 720;
+      demoCanvas.height = 720;
+      const demoCtx = demoCanvas.getContext('2d');
+
+      const frozenCanvas = document.createElement('canvas');
+      frozenCanvas.width = 720;
+      frozenCanvas.height = 720;
+      const frozenCtx = frozenCanvas.getContext('2d');
+
+      const smallCanvas = document.createElement('canvas');
+      const smallCtx = smallCanvas.getContext('2d', { willReadFrequently: true });
+
+      const webcamVideo = document.getElementById('webcamVideo');
+      let uploadedImage = null;
+      let webcamStream = null;
+      let rafId = null;
+      let countdownTimer = null;
+
+      // UI Controls
+      const modeDemoBtn = document.getElementById('modeDemoBtn');
+      const modeWebcamBtn = document.getElementById('modeWebcamBtn');
+      const modeUploadBtn = document.getElementById('modeUploadBtn');
+      const webcamControls = document.getElementById('webcamControls');
+      const uploadControls = document.getElementById('uploadControls');
+      const fileInput = document.getElementById('fileInput');
+      const chooseFileBtn = document.getElementById('chooseFileBtn');
+      const dropZone = document.getElementById('dropZone');
+      const dragOverlay = document.getElementById('dragOverlay');
+      const countdownOverlay = document.getElementById('countdownOverlay');
+      const countdownNumber = document.getElementById('countdownNumber');
+      const flashOverlay = document.getElementById('flashOverlay');
+      const originalBadge = document.getElementById('originalBadge');
+      const liveDot = document.getElementById('liveDot');
+      const statusText = document.getElementById('statusText');
+      const resolutionTag = document.getElementById('resolutionTag');
+
+      const mirrorBtn = document.getElementById('mirrorBtn');
+      const mirrorLabel = document.getElementById('mirrorLabel');
+      const shutterBtn = document.getElementById('shutterBtn');
+      const shutterLabel = document.getElementById('shutterLabel');
+      const holdOriginalBtn = document.getElementById('holdOriginalBtn');
+      const resetDemoBtn = document.getElementById('resetDemoBtn');
+
+      const pixelSizeSlider = document.getElementById('pixelSizeSlider');
+      const pixelSizeBadge = document.getElementById('pixelSizeBadge');
+      const ditherToggle = document.getElementById('ditherToggle');
+      const scanlinesToggle = document.getElementById('scanlinesToggle');
+      const gridToggle = document.getElementById('gridToggle');
+      const brightnessSlider = document.getElementById('brightnessSlider');
+      const brightnessVal = document.getElementById('brightnessVal');
+      const contrastSlider = document.getElementById('contrastSlider');
+      const contrastVal = document.getElementById('contrastVal');
+      const resetAdjustBtn = document.getElementById('resetAdjustBtn');
+
+      const paletteGrid = document.getElementById('paletteGrid');
+      const activePaletteName = document.getElementById('activePaletteName');
+
+      const frameCardBtn = document.getElementById('frameCardBtn');
+      const frameRawBtn = document.getElementById('frameRawBtn');
+      const cardOptionsPanel = document.getElementById('cardOptionsPanel');
+      const handleInput = document.getElementById('handleInput');
+      const badgeInput = document.getElementById('badgeInput');
+      const badgePresetsEl = document.getElementById('badgePresets');
+
+      const downloadBtn = document.getElementById('downloadBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      const randomizeTopBtn = document.getElementById('randomizeTopBtn');
+      const sfxToggleBtn = document.getElementById('sfxToggleBtn');
+      const sfxIcon = document.getElementById('sfxIcon');
+      const sfxLabel = document.getElementById('sfxLabel');
+      const toastContainer = document.getElementById('toastContainer');
+
+      // =========================================================================
+      // 4. RETRO 8-BIT WEB AUDIO SYNTHESIZER (Zero External Dependencies)
+      // =========================================================================
+      let audioCtx = null;
+
+      function playTone(freq, duration = 0.07, type = 'square', volume = 0.08) {
+        if (!state.sfxEnabled) return;
+        try {
+          if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContext) return;
+            audioCtx = new AudioContext();
+          }
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        } catch (err) {
+          // Ignore audio context errors gracefully
+        }
+      }
+
+      function playClickSfx() { playTone(520, 0.045, 'square', 0.05); }
+      function playBeepSfx(high = false) { playTone(high ? 980 : 620, 0.11, 'square', 0.07); }
+      function playShutterSfx() {
+        playTone(1200, 0.05, 'sawtooth', 0.09);
+        setTimeout(() => playTone(320, 0.12, 'triangle', 0.08), 45);
+      }
+      function playPowerupSfx() {
+        [440, 554, 659, 880].forEach((f, idx) => {
+          setTimeout(() => playTone(f, 0.07, 'square', 0.06), idx * 55);
+        });
+      }
+
+      // =========================================================================
+      // 5. TOAST NOTIFICATIONS (Non-blocking, zero alert/confirm)
+      // =========================================================================
+      function showToast(message, type = 'lime') {
+        const colors = {
+          lime: 'bg-neonLime text-black',
+          pink: 'bg-neonPink text-white',
+          cyan: 'bg-neonCyan text-black',
+          yellow: 'bg-neonYellow text-black'
+        };
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto brutal-box ${colors[type] || colors.lime} px-4 py-2.5 rounded-lg font-pixel text-xs font-bold flex items-center gap-2 transition-all duration-200 translate-y-2 opacity-0`;
+        toast.textContent = message;
+        toastContainer.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 220);
+        }, 2800);
+      }
+
+      // =========================================================================
+      // 6. PROCEDURAL DEMO PORTRAIT GENERATOR (Works 100% Offline)
+      // =========================================================================
+      function generateDemoPortrait(seed = 0) {
+        const w = demoCanvas.width;
+        const h = demoCanvas.height;
+        const ctx = demoCtx;
+
+        const themes = [
+          { bg1: '#23074d', bg2: '#cc5333', hair: '#ff007f', jacket: '#00f0ff', skin: '#f7c59f', visor: '#ffe600' },
+          { bg1: '#0f2027', bg2: '#2c5364', hair: '#ccff00', jacket: '#ff2a85', skin: '#e8b08a', visor: '#00f0ff' },
+          { bg1: '#3a1c71', bg2: '#ffaf7b', hair: '#00f0ff', jacket: '#ffe600', skin: '#c6865c', visor: '#ff2a85' }
+        ];
+        const t = themes[seed % themes.length];
+
+        // Studio gradient backdrop
+        const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+        bgGrad.addColorStop(0, t.bg1);
+        bgGrad.addColorStop(1, t.bg2);
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Synthwave Sun / Halo behind subject
+        const sunGrad = ctx.createLinearGradient(w / 2, 80, w / 2, 420);
+        sunGrad.addColorStop(0, '#FFE600');
+        sunGrad.addColorStop(1, '#FF2A85');
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(w / 2, 290, 210, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Retro horizon glow stripes across sun
+        ctx.fillStyle = t.bg1;
+        for (let y = 340; y < 500; y += 26) {
+          ctx.fillRect(100, y, 520, (y - 320) * 0.08 + 4);
+        }
+
+        // Subtle sparkling stars in background
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        const stars = [[90, 95, 8], [620, 110, 10], [130, 220, 6], [600, 250, 7], [540, 80, 6]];
+        stars.forEach(([sx, sy, sr]) => {
+          ctx.beginPath();
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // Shoulders & Y2K Streetwear Jacket
+        ctx.fillStyle = t.jacket;
+        ctx.beginPath();
+        ctx.moveTo(110, h);
+        ctx.quadraticCurveTo(160, 520, 360, 510);
+        ctx.quadraticCurveTo(560, 520, 610, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Jacket inner dark shirt & zipper
+        ctx.fillStyle = '#14141e';
+        ctx.beginPath();
+        ctx.moveTo(270, 520);
+        ctx.lineTo(450, 520);
+        ctx.lineTo(410, h);
+        ctx.lineTo(310, h);
+        ctx.closePath();
+        ctx.fill();
+
+        // Jacket neon collar lapels
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(240, 535);
+        ctx.lineTo(315, 620);
+        ctx.lineTo(280, 520);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(480, 535);
+        ctx.lineTo(405, 620);
+        ctx.lineTo(440, 520);
+        ctx.closePath();
+        ctx.fill();
+
+        // Neck with shadow
+        ctx.fillStyle = t.skin;
+        ctx.fillRect(305, 435, 110, 110);
+        ctx.fillStyle = 'rgba(0,0,0,0.22)';
+        ctx.beginPath();
+        ctx.ellipse(360, 468, 62, 28, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Back Hair Silhouette
+        ctx.fillStyle = t.hair;
+        ctx.beginPath();
+        ctx.arc(360, 295, 165, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Ears
+        ctx.fillStyle = t.skin;
+        ctx.beginPath();
+        ctx.ellipse(222, 330, 24, 38, -0.1, 0, Math.PI * 2);
+        ctx.ellipse(498, 330, 24, 38, 0.1, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Face Base with soft directional studio lighting
+        const faceGrad = ctx.createRadialGradient(315, 285, 30, 360, 330, 170);
+        faceGrad.addColorStop(0, '#fff0e1');
+        faceGrad.addColorStop(0.35, t.skin);
+        faceGrad.addColorStop(1, '#9c5f42');
+        ctx.fillStyle = faceGrad;
+        ctx.beginPath();
+        ctx.ellipse(360, 325, 132, 158, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cheek blush highlights
+        ctx.fillStyle = 'rgba(255, 60, 130, 0.25)';
+        ctx.beginPath();
+        ctx.ellipse(278, 365, 28, 16, 0, 0, Math.PI * 2);
+        ctx.ellipse(442, 365, 28, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Stylish Spiky / Swept Bangs Hair
+        const hairGrad = ctx.createLinearGradient(200, 120, 500, 280);
+        hairGrad.addColorStop(0, '#ffffff');
+        hairGrad.addColorStop(0.25, t.hair);
+        hairGrad.addColorStop(1, '#1a0b2e');
+        ctx.fillStyle = hairGrad;
+        ctx.beginPath();
+        ctx.moveTo(210, 295);
+        ctx.quadraticCurveTo(215, 145, 365, 130);
+        ctx.quadraticCurveTo(510, 145, 512, 295);
+        ctx.lineTo(475, 245);
+        ctx.lineTo(435, 275);
+        ctx.lineTo(390, 225);
+        ctx.lineTo(335, 275);
+        ctx.lineTo(280, 230);
+        ctx.lineTo(240, 275);
+        ctx.closePath();
+        ctx.fill();
+
+        // Chunky Cyber-Arcade Sunglasses / Visor
+        ctx.fillStyle = '#090910';
+        ctx.fillRect(232, 288, 256, 68);
+        // Visor Neon Reflective Gradient
+        const visorGrad = ctx.createLinearGradient(242, 296, 478, 348);
+        visorGrad.addColorStop(0, t.visor);
+        visorGrad.addColorStop(0.5, '#FF2A85');
+        visorGrad.addColorStop(1, '#00F0FF');
+        ctx.fillStyle = visorGrad;
+        ctx.fillRect(244, 298, 102, 48);
+        ctx.fillRect(374, 298, 102, 48);
+
+        // Diagonal glossy glare on shades
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.beginPath();
+        ctx.moveTo(260, 298); ctx.lineTo(290, 298); ctx.lineTo(265, 346); ctx.lineTo(245, 346);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(395, 298); ctx.lineTo(425, 298); ctx.lineTo(400, 346); ctx.lineTo(380, 346);
+        ctx.fill();
+
+        // Nose subtle shading
+        ctx.fillStyle = 'rgba(0,0,0,0.18)';
+        ctx.beginPath();
+        ctx.moveTo(360, 355);
+        ctx.lineTo(376, 392);
+        ctx.lineTo(348, 392);
+        ctx.closePath();
+        ctx.fill();
+
+        // Confident Arcade Smirk
+        ctx.strokeStyle = '#3b1525';
+        ctx.lineWidth = 9;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(318, 422);
+        ctx.quadraticCurveTo(364, 448, 412, 416);
+        ctx.stroke();
+
+        // Retro Headphones over ears
+        ctx.strokeStyle = '#111118';
+        ctx.lineWidth = 22;
+        ctx.beginPath();
+        ctx.arc(360, 305, 168, Math.PI * 1.05, Math.PI * 1.95);
+        ctx.stroke();
+
+        ctx.fillStyle = t.visor;
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(184, 275, 44, 110, 18);
+        ctx.fill();
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.roundRect(492, 275, 44, 110, 18);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // =========================================================================
+      // 7. PIXELATION, BAYER DITHERING & PALETTE QUANTIZATION ENGINE
+      // =========================================================================
+      function clamp(val, min, max) {
+        return val < min ? min : val > max ? max : val;
+      }
+
+      function getActivePalette() {
+        return PALETTES.find((p) => p.id === state.paletteId) || PALETTES[0];
+      }
+
+      function findNearestPaletteColor(r, g, b, colors) {
+        let bestDist = Infinity;
+        let best = colors[0];
+        for (let i = 0; i < colors.length; i++) {
+          const c = colors[i];
+          const dr = r - c[0];
+          const dg = g - c[1];
+          const db = b - c[2];
+          // Perceptual weighted Euclidean distance
+          const dist = dr * dr * 0.299 + dg * dg * 0.587 + db * db * 0.114;
+          if (dist < bestDist) {
+            bestDist = dist;
+            best = c;
+          }
+        }
+        return best;
+      }
+
+      /**
+       * Draws the active source (demo, webcam, or upload) center-cropped to square
+       * onto a target canvas context.
+       */
+      function drawSourceCenterCropped(targetCtx, targetW, targetH) {
+        let source = demoCanvas;
+        let sw = demoCanvas.width;
+        let sh = demoCanvas.height;
+        let shouldMirror = false;
+
+        if (state.mode === 'webcam') {
+          if (state.webcamFrozen) {
+            source = frozenCanvas;
+            sw = frozenCanvas.width;
+            sh = frozenCanvas.height;
+          } else if (webcamVideo.readyState >= 2 && webcamVideo.videoWidth > 0) {
+            source = webcamVideo;
+            sw = webcamVideo.videoWidth;
+            sh = webcamVideo.videoHeight;
+            shouldMirror = state.mirrorWebcam;
+          }
+        } else if (state.mode === 'upload' && uploadedImage) {
+          source = uploadedImage;
+          sw = uploadedImage.naturalWidth || uploadedImage.width;
+          sh = uploadedImage.naturalHeight || uploadedImage.height;
+        }
+
+        // Compute center-square crop
+        const cropSize = Math.min(sw, sh);
+        const sx = (sw - cropSize) / 2;
+        const sy = (sh - cropSize) / 2;
+
+        targetCtx.save();
+        if (shouldMirror) {
+          targetCtx.translate(targetW, 0);
+          targetCtx.scale(-1, 1);
+        }
+        targetCtx.drawImage(source, sx, sy, cropSize, cropSize, 0, 0, targetW, targetH);
+        targetCtx.restore();
+      }
+
+      /**
+       * Renders the pixelated portrait onto a given rect of previewCtx.
+       */
+      function renderPixelPortrait(destCtx, destX, destY, destSize) {
+        if (state.showingOriginal) {
+          destCtx.save();
+          destCtx.imageSmoothingEnabled = true;
+          destCtx.beginPath();
+          destCtx.rect(destX, destY, destSize, destSize);
+          destCtx.clip();
+          // Translate so drawSourceCenterCropped draws into the exact rect
+          destCtx.translate(destX, destY);
+          drawSourceCenterCropped(destCtx, destSize, destSize);
+          destCtx.restore();
+          return;
+        }
+
+        // Compute downsampled pixel grid size
+        // Base reference width is 640px so pixelSize 4..28 maps cleanly to 160x160 .. 23x23 blocks
+        const gridRes = Math.max(18, Math.round(640 / state.pixelSize));
+        if (smallCanvas.width !== gridRes || smallCanvas.height !== gridRes) {
+          smallCanvas.width = gridRes;
+          smallCanvas.height = gridRes;
+        }
+
+        // Downsample source cleanly onto smallCanvas
+        smallCtx.imageSmoothingEnabled = true;
+        smallCtx.clearRect(0, 0, gridRes, gridRes);
+        drawSourceCenterCropped(smallCtx, gridRes, gridRes);
+
+        const imgData = smallCtx.getImageData(0, 0, gridRes, gridRes);
+        const data = imgData.data;
+        const palette = getActivePalette();
+        const paletteColors = palette.colors;
+
+        // Brightness & contrast pre-calculations
+        const brightOffset = state.brightness * 2.2;
+        const contrastFactor = (259 * (state.contrast * 2.2 + 255)) / (255 * (259 - state.contrast * 2.2));
+        // Dither strength tuned for palette count
+        const ditherSpread = paletteColors ? (paletteColors.length <= 4 ? 58 : 42) : 28;
+
+        for (let y = 0; y < gridRes; y++) {
+          const bayerRow = BAYER_4X4[y & 3];
+          for (let x = 0; x < gridRes; x++) {
+            const idx = (y * gridRes + x) * 4;
+            let r = data[idx];
+            let g = data[idx + 1];
+            let b = data[idx + 2];
+
+            // Apply Brightness & Contrast
+            r = contrastFactor * (r - 128) + 128 + brightOffset;
+            g = contrastFactor * (g - 128) + 128 + brightOffset;
+            b = contrastFactor * (b - 128) + 128 + brightOffset;
+
+            // Apply Bayer 4x4 Ordered Dithering
+            if (state.dither) {
+              const threshold = bayerRow[x & 3] * ditherSpread;
+              r += threshold;
+              g += threshold;
+              b += threshold;
+            }
+
+            r = clamp(r, 0, 255);
+            g = clamp(g, 0, 255);
+            b = clamp(b, 0, 255);
+
+            if (paletteColors) {
+              const nearest = findNearestPaletteColor(r, g, b, paletteColors);
+              data[idx] = nearest[0];
+              data[idx + 1] = nearest[1];
+              data[idx + 2] = nearest[2];
+            } else {
+              // Full Color mode: slight crisp 6-bit quantization when dither is enabled for authentic retro feel
+              if (state.dither) {
+                data[idx] = Math.round(r / 32) * 32;
+                data[idx + 1] = Math.round(g / 32) * 32;
+                data[idx + 2] = Math.round(b / 32) * 32;
+              } else {
+                data[idx] = r;
+                data[idx + 1] = g;
+                data[idx + 2] = b;
+              }
+            }
+            data[idx + 3] = 255;
+          }
+        }
+
+        smallCtx.putImageData(imgData, 0, 0);
+
+        // Upscale crisp nearest-neighbor onto destination canvas
+        destCtx.save();
+        destCtx.imageSmoothingEnabled = false;
+        destCtx.drawImage(smallCanvas, 0, 0, gridRes, gridRes, destX, destY, destSize, destSize);
+
+        // Optional Pixel Grid Overlay
+        if (state.pixelGrid) {
+          const step = destSize / gridRes;
+          if (step >= 4) {
+            destCtx.strokeStyle = 'rgba(0, 0, 0, 0.28)';
+            destCtx.lineWidth = Math.max(1, step * 0.08);
+            destCtx.beginPath();
+            for (let i = 1; i < gridRes; i++) {
+              const pos = Math.round(destX + i * step);
+              destCtx.moveTo(pos, destY);
+              destCtx.lineTo(pos, destY + destSize);
+              const posY = Math.round(destY + i * step);
+              destCtx.moveTo(destX, posY);
+              destCtx.lineTo(destX + destSize, posY);
+            }
+            destCtx.stroke();
+          }
+        }
+
+        // Optional CRT Scanlines Overlay
+        if (state.scanlines) {
+          destCtx.fillStyle = 'rgba(0, 0, 0, 0.26)';
+          for (let y = destY; y < destY + destSize; y += 6) {
+            destCtx.fillRect(destX, y, destSize, 2.5);
+          }
+          // Subtle CRT edge vignette
+          const vig = destCtx.createRadialGradient(
+            destX + destSize / 2, destY + destSize / 2, destSize * 0.35,
+            destX + destSize / 2, destY + destSize / 2, destSize * 0.72
+          );
+          vig.addColorStop(0, 'rgba(0,0,0,0)');
+          vig.addColorStop(1, 'rgba(0,0,0,0.38)');
+          destCtx.fillStyle = vig;
+          destCtx.fillRect(destX, destY, destSize, destSize);
+        }
+
+        destCtx.restore();
+      }
+
+      // =========================================================================
+      // 8. ARCADE TRADING CARD & RAW FRAME COMPOSITOR
+      // =========================================================================
+      function renderFrame() {
+        const palette = getActivePalette();
+
+        if (state.frameMode === 'raw') {
+          const W = 960;
+          const H = 960;
+          if (previewCanvas.width !== W || previewCanvas.height !== H) {
+            previewCanvas.width = W;
+            previewCanvas.height = H;
+          }
+          resolutionTag.textContent = '960×960 RAW';
+          renderPixelPortrait(previewCtx, 0, 0, W);
+          return;
+        }
+
+        // ARCADE TRADING CARD MODE (960 x 1200 — 4:5 Instagram/TikTok Viral Ratio)
+        const W = 960;
+        const H = 1200;
+        if (previewCanvas.width !== W || previewCanvas.height !== H) {
+          previewCanvas.width = W;
+          previewCanvas.height = H;
+        }
+        resolutionTag.textContent = '960×1200 CARD';
+
+        const ctx = previewCtx;
+        const accent = palette.accent;
+        const cardBg = palette.bg;
+
+        // 1. Outer Card Background
+        ctx.fillStyle = cardBg;
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle pixel dot pattern on card background
+        ctx.fillStyle = 'rgba(255,255,255,0.06)';
+        for (let y = 24; y < H; y += 28) {
+          for (let x = 24; x < W; x += 28) {
+            ctx.fillRect(x, y, 4, 4);
+          }
+        }
+
+        // 2. Chunky Outer Neo-Brutalist Border
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 14;
+        ctx.strokeRect(20, 20, W - 40, H - 40);
+
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(32, 32, W - 64, H - 64);
+
+        // 3. Top Header Bar
+        ctx.fillStyle = accent;
+        ctx.fillRect(54, 52, W - 108, 66);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(54, 52, W - 108, 66);
+
+        // Top Bar Left Title
+        ctx.fillStyle = '#000000';
+        ctx.font = 'bold 30px "Silkscreen", monospace';
+        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'left';
+        ctx.fillText('PIXSELFIE // 8-BIT', 74, 86);
+
+        // Top Bar Right Serial Number
+        ctx.font = 'bold 24px "Space Mono", monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(`NO. #0${state.cardNumber}`, W - 74, 86);
+
+        // 4. Framed Pixel Portrait with Hard Drop Shadow
+        const photoSize = 816;
+        const photoX = (W - photoSize) / 2;
+        const photoY = 146;
+
+        // Hard drop shadow behind portrait
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(photoX + 12, photoY + 12, photoSize, photoSize);
+
+        // Render the pixelated image inside the frame
+        renderPixelPortrait(ctx, photoX, photoY, photoSize);
+
+        // Thick portrait border
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 6;
+        ctx.strokeRect(photoX, photoY, photoSize, photoSize);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(photoX - 3, photoY - 3, photoSize + 6, photoSize + 6);
+
+        // Floating Status Badge Pill on Top-Right of Portrait
+        const badgeText = (state.badge || 'MAIN CHARACTER').toUpperCase().trim();
+        ctx.font = 'bold 22px "Silkscreen", monospace';
+        const badgeMetrics = ctx.measureText(badgeText);
+        const badgeW = Math.min(440, badgeMetrics.width + 40);
+        const badgeH = 48;
+        const badgeX = photoX + photoSize - badgeW - 18;
+        const badgeY = photoY + 18;
+
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(badgeX + 6, badgeY + 6, badgeW, badgeH);
+        ctx.fillStyle = '#FFE600';
+        ctx.fillRect(badgeX, badgeY, badgeW, badgeH);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(badgeX, badgeY, badgeW, badgeH);
+
+        ctx.fillStyle = '#000000';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(badgeText, badgeX + badgeW / 2, badgeY + badgeH / 2 + 1, badgeW - 16);
+
+        // 5. Bottom Info & Stats Footer
+        const footerY = photoY + photoSize + 32;
+
+        // Player Handle
+        const handleText = (state.handle || '@PLAYER_ONE').toUpperCase().trim();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 42px "Silkscreen", monospace';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'top';
+        // Subtle text shadow
+        ctx.fillStyle = '#000000';
+        ctx.fillText(handleText, 76, footerY + 4, 560);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillText(handleText, 72, footerY, 560);
+
+        // Sub-metadata line
+        ctx.fillStyle = accent;
+        ctx.font = 'bold 20px "Space Mono", monospace';
+        const ditherTag = state.dither ? 'BAYER 4x4' : 'FLAT';
+        ctx.fillText(`${palette.name}  •  ${state.pixelSize}PX  •  ${ditherTag}`, 72, footerY + 58);
+
+        // Palette Color Swatches Strip
+        const swatches = palette.previewSwatches;
+        swatches.forEach((hex, idx) => {
+          const sx = 72 + idx * 36;
+          const sy = footerY + 96;
+          ctx.fillStyle = hex;
+          ctx.fillRect(sx, sy, 28, 22);
+          ctx.strokeStyle = '#000000';
+          ctx.lineWidth = 3;
+          ctx.strokeRect(sx, sy, 28, 22);
+        });
+
+        // Right-side Pixelated Barcode & Vibe Stat Box
+        const statX = W - 260;
+        const statY = footerY + 2;
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(statX + 5, statY + 5, 188, 114);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(statX, statY, 188, 114);
+        ctx.strokeStyle = '#000000';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(statX, statY, 188, 114);
+
+        ctx.fillStyle = '#000000';
+        ctx.font = 'bold 18px "Silkscreen", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText(`VIBE: ${state.vibeScore}%`, statX + 94, statY + 14);
+
+        // Mini Barcode graphic
+        const bars = [4, 2, 6, 2, 3, 5, 2, 2, 6, 3, 2, 5, 4, 2, 3, 6, 2, 4, 2, 5];
+        let bx = statX + 18;
+        bars.forEach((bw, idx) => {
+          if (idx % 2 === 0) {
+            ctx.fillRect(bx, statY + 46, bw * 1.9, 48);
+          }
+          bx += bw * 2.15;
+        });
+      }
+
+      // Animation loop for live webcam rendering
+      function startWebcamLoop() {
+        stopWebcamLoop();
+        function tick() {
+          if (state.mode === 'webcam' && !state.webcamFrozen) {
+            renderFrame();
+            rafId = requestAnimationFrame(tick);
+          }
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function stopWebcamLoop() {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }
+
+      // =========================================================================
+      // 9. WEBCAM MANAGEMENT & 3-2-1 SHUTTER COUNTDOWN
+      // =========================================================================
+      async function startWebcam() {
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showToast('WEBCAM NOT SUPPORTED IN THIS BROWSER', 'pink');
+          setMode('demo');
+          return;
+        }
+        try {
+          statusText.textContent = 'REQUESTING CAMERA...';
+          webcamStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: 'user', width: { ideal: 1080 }, height: { ideal: 1080 } },
+            audio: false
+          });
+          webcamVideo.srcObject = webcamStream;
+          await webcamVideo.play();
+          state.webcamFrozen = false;
+          updateWebcamUI();
+          statusText.textContent = 'LIVE WEBCAM FEED';
+          liveDot.className = 'w-2.5 h-2.5 rounded-full bg-neonPink border border-black inline-block animate-pulse';
+          startWebcamLoop();
+        } catch (err) {
+          showToast('CAMERA PERMISSION DENIED — TRY UPLOAD OR DEMO!', 'pink');
+          setMode('demo');
+        }
+      }
+
+      function stopWebcam() {
+        stopWebcamLoop();
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+          countdownOverlay.classList.add('hidden');
+        }
+        if (webcamStream) {
+          webcamStream.getTracks().forEach((track) => track.stop());
+          webcamStream = null;
+        }
+        webcamVideo.srcObject = null;
+      }
+
+      function updateWebcamUI() {
+        mirrorLabel.textContent = `MIRROR: ${state.mirrorWebcam ? 'ON' : 'OFF'}`;
+        if (state.webcamFrozen) {
+          shutterLabel.textContent = 'RETAKE / GO LIVE';
+          shutterBtn.classList.remove('bg-neonPink', 'text-white');
+          shutterBtn.classList.add('bg-neonCyan', 'text-black');
+        } else {
+          shutterLabel.textContent = 'SNAP PHOTO (3-2-1)';
+          shutterBtn.classList.remove('bg-neonCyan', 'text-black');
+          shutterBtn.classList.add('bg-neonPink', 'text-white');
+        }
+      }
+
+      function triggerWebcamShutter() {
+        if (state.webcamFrozen) {
+          // Resume live webcam
+          playClickSfx();
+          state.webcamFrozen = false;
+          updateWebcamUI();
+          statusText.textContent = 'LIVE WEBCAM FEED';
+          liveDot.className = 'w-2.5 h-2.5 rounded-full bg-neonPink border border-black inline-block animate-pulse';
+          startWebcamLoop();
+          return;
+        }
+
+        if (countdownTimer) return; // Already counting down
+
+        let count = 3;
+        countdownOverlay.classList.remove('hidden');
+
+        const showCount = (num) => {
+          countdownNumber.textContent = num;
+          countdownNumber.classList.remove('count-pop');
+          void countdownNumber.offsetWidth; // trigger reflow
+          countdownNumber.classList.add('count-pop');
+          playBeepSfx(num === 1);
+        };
+
+        showCount(count);
+        countdownTimer = setInterval(() => {
+          count--;
+          if (count > 0) {
+            showCount(count);
+          } else {
+            clearInterval(countdownTimer);
+            countdownTimer = null;
+            countdownOverlay.classList.add('hidden');
+            captureWebcamFrame();
+          }
+        }, 900);
+      }
+
+      function captureWebcamFrame() {
+        // Freeze the current raw webcam frame into frozenCanvas
+        const sw = webcamVideo.videoWidth || 720;
+        const sh = webcamVideo.videoHeight || 720;
+        const cropSize = Math.min(sw, sh);
+        const sx = (sw - cropSize) / 2;
+        const sy = (sh - cropSize) / 2;
+
+        frozenCtx.save();
+        frozenCtx.clearRect(0, 0, frozenCanvas.width, frozenCanvas.height);
+        if (state.mirrorWebcam) {
+          frozenCtx.translate(frozenCanvas.width, 0);
+          frozenCtx.scale(-1, 1);
+        }
+        frozenCtx.drawImage(webcamVideo, sx, sy, cropSize, cropSize, 0, 0, frozenCanvas.width, frozenCanvas.height);
+        frozenCtx.restore();
+
+        state.webcamFrozen = true;
+        stopWebcamLoop();
+        updateWebcamUI();
+        statusText.textContent = 'PHOTO CAPTURED!';
+        liveDot.className = 'w-2.5 h-2.5 rounded-full bg-neonLime border border-black inline-block';
+
+        // Flash & Shutter SFX
+        playShutterSfx();
+        flashOverlay.classList.remove('hidden', 'flash-active');
+        void flashOverlay.offsetWidth;
+        flashOverlay.classList.add('flash-active');
+        setTimeout(() => flashOverlay.classList.add('hidden'), 460);
+
+        renderFrame();
+        showToast('SNAP! LOOKING ICONIC', 'lime');
+      }
+
+      // =========================================================================
+      // 10. UPLOAD & DRAG-AND-DROP HANDLING
+      // =========================================================================
+      function handleImageFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('PLEASE UPLOAD A VALID IMAGE FILE', 'pink');
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedImage = img;
+            if (state.mode !== 'upload') {
+              setMode('upload');
+            } else {
+              statusText.textContent = `UPLOADED: ${file.name.slice(0, 18).toUpperCase()}`;
+              renderFrame();
+            }
+            playPowerupSfx();
+            showToast('PHOTO LOADED & PIXELATED!', 'cyan');
+          };
+          img.onerror = () => showToast('COULD NOT DECODE IMAGE', 'pink');
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      // =========================================================================
+      // 11. MODE SWITCHING & UI SYNC
+      // =========================================================================
+      function setMode(newMode) {
+        if (state.mode === 'webcam' && newMode !== 'webcam') {
+          stopWebcam();
+        }
+        state.mode = newMode;
+        playClickSfx();
+
+        // Update tab styles
+        const tabs = [
+          { btn: modeDemoBtn, key: 'demo' },
+          { btn: modeWebcamBtn, key: 'webcam' },
+          { btn: modeUploadBtn, key: 'upload' }
+        ];
+        tabs.forEach(({ btn, key }) => {
+          if (key === newMode) {
+            btn.className = 'mode-tab brutal-btn bg-neonLime text-black py-2.5 px-2 rounded-lg font-pixel text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5';
+          } else {
+            btn.className = 'mode-tab brutal-btn bg-arcadePanel text-white py-2.5 px-2 rounded-lg font-pixel text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5';
+          }
+        });
+
+        webcamControls.classList.toggle('hidden', newMode !== 'webcam');
+        uploadControls.classList.toggle('hidden', newMode !== 'upload');
+        resetDemoBtn.classList.toggle('hidden', newMode !== 'demo');
+
+        if (newMode === 'demo') {
+          statusText.textContent = 'DEMO PORTRAIT READY';
+          liveDot.className = 'w-2.5 h-2.5 rounded-full bg-neonLime border border-black inline-block';
+          renderFrame();
+        } else if (newMode === 'webcam') {
+          startWebcam();
+        } else if (newMode === 'upload') {
+          statusText.textContent = uploadedImage ? 'UPLOADED PHOTO ACTIVE' : 'DROP OR CHOOSE A PHOTO';
+          liveDot.className = 'w-2.5 h-2.5 rounded-full bg-neonCyan border border-black inline-block';
+          renderFrame();
+        }
+      }
+
+      function updatePixelSizeLabel() {
+        const px = state.pixelSize;
+        let tier = '8-BIT RETRO';
+        if (px <= 7) tier = '16-BIT CRISP';
+        else if (px <= 13) tier = '8-BIT RETRO';
+        else if (px <= 20) tier = 'ARCADE CHUNKY';
+        else tier = 'MEGA CHUNKY';
+        pixelSizeBadge.textContent = `${px}px · ${tier}`;
+      }
+
+      function updateToggleButtons() {
+        const setToggleStyle = (btn, active, onText, offText, icon) => {
+          if (active) {
+            btn.className = 'brutal-btn bg-neonLime text-black py-2.5 px-2 rounded-lg font-pixel text-[11px] font-bold flex flex-col items-center gap-1';
+            btn.innerHTML = `<span>${icon}</span><span>${onText}</span>`;
+          } else {
+            btn.className = 'brutal-btn bg-[#121218] text-zinc-300 py-2.5 px-2 rounded-lg font-pixel text-[11px] font-bold flex flex-col items-center gap-1';
+            btn.innerHTML = `<span>${icon}</span><span>${offText}</span>`;
+          }
+        };
+        setToggleStyle(ditherToggle, state.dither, 'DITHER: ON', 'DITHER: OFF', '🏁');
+        setToggleStyle(scanlinesToggle, state.scanlines, 'CRT: ON', 'CRT: OFF', '📺');
+        setToggleStyle(gridToggle, state.pixelGrid, 'GRID: ON', 'GRID: OFF', '▦');
+      }
+
+      function updateFrameModeUI() {
+        const isCard = state.frameMode === 'card';
+        frameCardBtn.className = isCard
+          ? 'brutal-btn bg-neonPink text-white py-2.5 px-3 rounded-lg font-pixel text-xs font-bold'
+          : 'brutal-btn bg-[#121218] text-zinc-300 py-2.5 px-3 rounded-lg font-pixel text-xs font-bold';
+        frameRawBtn.className = !isCard
+          ? 'brutal-btn bg-neonPink text-white py-2.5 px-3 rounded-lg font-pixel text-xs font-bold'
+          : 'brutal-btn bg-[#121218] text-zinc-300 py-2.5 px-3 rounded-lg font-pixel text-xs font-bold';
+        cardOptionsPanel.classList.toggle('opacity-45', !isCard);
+        cardOptionsPanel.classList.toggle('pointer-events-none', !isCard);
+      }
+
+      function renderPaletteButtons() {
+        paletteGrid.innerHTML = '';
+        PALETTES.forEach((p) => {
+          const isActive = p.id === state.paletteId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `brutal-btn ${
+            isActive ? 'bg-white text-black ring-2 ring-neonLime' : 'bg-[#121218] text-white'
+          } p-2.5 rounded-lg flex flex-col items-start gap-2 text-left`;
+
+          const swatchesHtml = p.previewSwatches
+            .map((hex) => `<span class="w-4 h-4 rounded-sm border border-black inline-block" style="background:${hex}"></span>`)
+            .join('');
+
+          btn.innerHTML = `
+            <span class="font-pixel text-[11px] font-bold leading-tight">${p.name}</span>
+            <div class="flex items-center gap-1">${swatchesHtml}</div>
+          `;
+
+          btn.addEventListener('click', () => {
+            state.paletteId = p.id;
+            activePaletteName.textContent = p.name;
+            playClickSfx();
+            renderPaletteButtons();
+            renderFrame();
+          });
+
+          paletteGrid.appendChild(btn);
+        });
+      }
+
+      function renderBadgePresets() {
+        badgePresetsEl.innerHTML = '';
+        BADGE_PRESETS.forEach((label) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isSelected = state.badge.toUpperCase() === label;
+          btn.className = `brutal-btn ${
+            isSelected ? 'bg-neonYellow text-black' : 'bg-[#121218] text-zinc-300'
+          } px-2.5 py-1 rounded font-pixel text-[10px] font-bold`;
+          btn.textContent = label;
+          btn.addEventListener('click', () => {
+            state.badge = label;
+            badgeInput.value = label;
+            playClickSfx();
+            renderBadgePresets();
+            renderFrame();
+          });
+          badgePresetsEl.appendChild(btn);
+        });
+      }
+
+      function randomizeVibe() {
+        const randPalette = PALETTES[Math.floor(Math.random() * PALETTES.length)];
+        const randPixel = Math.floor(Math.random() * 17) + 6; // 6px to 22px
+        const randBadge = BADGE_PRESETS[Math.floor(Math.random() * BADGE_PRESETS.length)];
+
+        state.paletteId = randPalette.id;
+        state.pixelSize = randPixel;
+        state.dither = Math.random() > 0.25;
+        state.scanlines = Math.random() > 0.55;
+        state.pixelGrid = !state.scanlines && Math.random() > 0.65;
+        state.badge = randBadge;
+        state.cardNumber = Math.floor(100 + Math.random() * 899);
+        state.vibeScore = Math.floor(88 + Math.random() * 12);
+
+        pixelSizeSlider.value = state.pixelSize;
+        badgeInput.value = state.badge;
+        activePaletteName.textContent = randPalette.name;
+
+        updatePixelSizeLabel();
+        updateToggleButtons();
+        renderPaletteButtons();
+        renderBadgePresets();
+        renderFrame();
+
+        playPowerupSfx();
+        showToast(`VIBE: ${randPalette.name} · ${randBadge}!`, 'yellow');
+      }
+
+      // =========================================================================
+      // 12. EXPORT (DOWNLOAD PNG & COPY IMAGE TO CLIPBOARD)
+      // =========================================================================
+      function downloadPng() {
+        try {
+          // Ensure we don't export the "original" hold state
+          const wasOriginal = state.showingOriginal;
+          state.showingOriginal = false;
+          renderFrame();
+
+          const dataUrl = previewCanvas.toDataURL('image/png');
+          const link = document.createElement('a');
+          const cleanHandle = (state.handle || 'pixselfie').replace(/[^a-zA-Z0-9_-]/g, '').toLowerCase() || 'pixselfie';
+          link.download = `pixselfie-${cleanHandle}-${state.paletteId}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          state.showingOriginal = wasOriginal;
+          playPowerupSfx();
+          showToast('PNG DOWNLOADED — READY TO POST!', 'lime');
+        } catch (err) {
+          showToast('EXPORT FAILED — TRY AGAIN', 'pink');
+        }
+      }
+
+      async function copyImageToClipboard() {
+        try {
+          state.showingOriginal = false;
+          renderFrame();
+
+          previewCanvas.toBlob(async (blob) => {
+            if (!blob) {
+              showToast('COULD NOT GENERATE IMAGE BLOB', 'pink');
+              return;
+            }
+            if (navigator.clipboard && window.ClipboardItem) {
+              try {
+                await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+                playPowerupSfx();
+                showToast('IMAGE COPIED TO CLIPBOARD!', 'cyan');
+                return;
+              } catch (clipErr) {
+                // Fall through to helpful notice
+              }
+            }
+            showToast('CLIPBOARD BLOCKED BY BROWSER — USE DOWNLOAD PNG', 'yellow');
+          }, 'image/png');
+        } catch (err) {
+          showToast('USE DOWNLOAD PNG TO SAVE IMAGE', 'yellow');
+        }
+      }
+
+      // =========================================================================
+      // 13. EVENT LISTENERS
+      // =========================================================================
+      modeDemoBtn.addEventListener('click', () => setMode('demo'));
+      modeWebcamBtn.addEventListener('click', () => setMode('webcam'));
+      modeUploadBtn.addEventListener('click', () => {
+        setMode('upload');
+        if (!uploadedImage) {
+          fileInput.click();
+        }
+      });
+
+      chooseFileBtn.addEventListener('click', () => fileInput.click());
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          handleImageFile(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+
+      // Drag and drop onto stage
+      ['dragenter', 'dragover'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dragOverlay.classList.remove('hidden');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        dropZone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          dragOverlay.classList.add('hidden');
+        });
+      });
+      dropZone.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files[0]) {
+          handleImageFile(files[0]);
+        }
+      });
+
+      // Webcam buttons
+      mirrorBtn.addEventListener('click', () => {
+        state.mirrorWebcam = !state.mirrorWebcam;
+        playClickSfx();
+        updateWebcamUI();
+        renderFrame();
+      });
+      shutterBtn.addEventListener('click', triggerWebcamShutter);
+
+      // Hold to see original (Mouse + Touch)
+      const startOriginalPreview = (e) => {
+        e.preventDefault();
+        state.showingOriginal = true;
+        holdOriginalBtn.classList.add('is-pressed', 'bg-neonPink', 'text-white');
+        holdOriginalBtn.classList.remove('bg-white', 'text-black');
+        originalBadge.classList.remove('hidden');
+        renderFrame();
+      };
+      const endOriginalPreview = () => {
+        if (!state.showingOriginal) return;
+        state.showingOriginal = false;
+        holdOriginalBtn.classList.remove('is-pressed', 'bg-neonPink', 'text-white');
+        holdOriginalBtn.classList.add('bg-white', 'text-black');
+        originalBadge.classList.add('hidden');
+        renderFrame();
+      };
+
+      holdOriginalBtn.addEventListener('mousedown', startOriginalPreview);
+      holdOriginalBtn.addEventListener('mouseup', endOriginalPreview);
+      holdOriginalBtn.addEventListener('mouseleave', endOriginalPreview);
+      holdOriginalBtn.addEventListener('touchstart', startOriginalPreview, { passive: false });
+      holdOriginalBtn.addEventListener('touchend', endOriginalPreview);
+      holdOriginalBtn.addEventListener('touchcancel', endOriginalPreview);
+
+      // Cycle Demo Portrait Look
+      resetDemoBtn.addEventListener('click', () => {
+        state.demoSeed = (state.demoSeed + 1) % 3;
+        playClickSfx();
+        generateDemoPortrait(state.demoSeed);
+        renderFrame();
+      });
+
+      // Sliders & Toggles
+      pixelSizeSlider.addEventListener('input', (e) => {
+        state.pixelSize = parseInt(e.target.value, 10);
+        updatePixelSizeLabel();
+        renderFrame();
+      });
+
+      brightnessSlider.addEventListener('input', (e) => {
+        state.brightness = parseInt(e.target.value, 10);
+        brightnessVal.textContent = state.brightness > 0 ? `+${state.brightness}` : state.brightness;
+        renderFrame();
+      });
+
+      contrastSlider.addEventListener('input', (e) => {
+        state.contrast = parseInt(e.target.value, 10);
+        contrastVal.textContent = state.contrast > 0 ? `+${state.contrast}` : state.contrast;
+        renderFrame();
+      });
+
+      resetAdjustBtn.addEventListener('click', () => {
+        state.pixelSize = 10;
+        state.brightness = 0;
+        state.contrast = 10;
+        state.dither = true;
+        state.scanlines = false;
+        state.pixelGrid = false;
+        pixelSizeSlider.value = 10;
+        brightnessSlider.value = 0;
+        contrastSlider.value = 10;
+        brightnessVal.textContent = '0';
+        contrastVal.textContent = '+10';
+        updatePixelSizeLabel();
+        updateToggleButtons();
+        playClickSfx();
+        renderFrame();
+      });
+
+      ditherToggle.addEventListener('click', () => {
+        state.dither = !state.dither;
+        playClickSfx();
+        updateToggleButtons();
+        renderFrame();
+      });
+      scanlinesToggle.addEventListener('click', () => {
+        state.scanlines = !state.scanlines;
+        playClickSfx();
+        updateToggleButtons();
+        renderFrame();
+      });
+      gridToggle.addEventListener('click', () => {
+        state.pixelGrid = !state.pixelGrid;
+        playClickSfx();
+        updateToggleButtons();
+        renderFrame();
+      });
+
+      // Card Frame Builder
+      frameCardBtn.addEventListener('click', () => {
+        state.frameMode = 'card';
+        playClickSfx();
+        updateFrameModeUI();
+        renderFrame();
+      });
+      frameRawBtn.addEventListener('click', () => {
+        state.frameMode = 'raw';
+        playClickSfx();
+        updateFrameModeUI();
+        renderFrame();
+      });
+
+      handleInput.addEventListener('input', (e) => {
+        state.handle = e.target.value;
+        renderFrame();
+      });
+      badgeInput.addEventListener('input', (e) => {
+        state.badge = e.target.value;
+        renderBadgePresets();
+        renderFrame();
+      });
+
+      // Randomize, SFX, Export
+      randomizeTopBtn.addEventListener('click', randomizeVibe);
+      downloadBtn.addEventListener('click', downloadPng);
+      copyBtn.addEventListener('click', copyImageToClipboard);
+
+      sfxToggleBtn.addEventListener('click', () => {
+        state.sfxEnabled = !state.sfxEnabled;
+        sfxIcon.textContent = state.sfxEnabled ? '🔊' : '🔇';
+        sfxLabel.textContent = state.sfxEnabled ? 'SFX: ON' : 'SFX: OFF';
+        if (state.sfxEnabled) playClickSfx();
+      });
+
+      // =========================================================================
+      // 14. INITIALIZATION
+      // =========================================================================
+      function init() {
+        generateDemoPortrait(0);
+        updatePixelSizeLabel();
+        updateToggleButtons();
+        updateFrameModeUI();
+        renderPaletteButtons();
+        renderBadgePresets();
+
+        // Re-render once web fonts finish loading so Canvas card text uses Silkscreen cleanly
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => renderFrame());
+        }
+        renderFrame();
+      }
+
+      window.addEventListener('load', init);
+    })();
+  </script>
+</body>
+</html>
