@@ -1,0 +1,714 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemoryBook AI — Turn Your Travel Memories Into Coffee Table Books</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'electric-purple': '#7C3AED',
+        'aurora-cyan': '#06B6D4',
+        'abyssal-navy': '#050816',
+        'cloud-white': '#F8FAFC',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#005E6E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00788C',
+        'light-on-tertiary-container': '#D7F6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#171B2A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D6D9EE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EBEDFF',
+        'light-surface-container-high': '#E5E7FC',
+        'light-surface-container-highest': '#DFE1F6',
+        'light-on-surface': '#171B2A',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2C303F',
+        'light-inverse-on-surface': '#EFF0FF',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#00788C',
+        'dark-on-tertiary-container': '#D7F6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#050816',
+        'dark-on-background': '#DFE1F6',
+        'dark-surface': '#050816',
+        'dark-surface-dim': '#050816',
+        'dark-surface-bright': '#1E243B',
+        'dark-surface-container-lowest': '#0A0D1C',
+        'dark-surface-container-low': '#101529',
+        'dark-surface-container': '#171B2E',
+        'dark-surface-container-high': '#22273D',
+        'dark-surface-container-highest': '#2D324A',
+        'dark-on-surface': '#DFE1F6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#DFE1F6',
+        'dark-inverse-on-surface': '#2C303F',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '240ms',
+        'surface-enter': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-14px) rotate(1deg); }
+    }
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(3deg); }
+      50% { transform: translateY(12px) rotate(-1deg); }
+    }
+    @keyframes pulseFlow {
+      0%, 100% { opacity: 0.45; transform: translateX(0px); }
+      50% { opacity: 1; transform: translateX(4px); }
+    }
+    .animate-float-slow { animation: floatSlow 7s ease-in-out infinite; }
+    .animate-float-reverse { animation: floatReverse 8.5s ease-in-out infinite; }
+    .animate-pulse-flow { animation: pulseFlow 2.2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-royal-blue selection:text-light-on-primary">
+  <div class="min-h-[1024px] relative overflow-x-hidden bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ambient Aurora Background -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-40 -left-32 w-96 h-96 rounded-full bg-royal-blue/25 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-electric-purple/20 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-96 h-96 rounded-full bg-aurora-cyan/15 blur-3xl"></div>
+    </div>
+
+    <!-- Floating Glass Navigation -->
+    <header class="sticky top-4 z-50 max-w-7xl mx-auto px-gutter-xl">
+      <nav class="rounded-full bg-dark-surface-container-low/80 backdrop-blur-2xl border border-white/20 px-gutter-lg py-3 flex items-center justify-between gap-gutter-md shadow-[0_20px_50px_rgba(5,8,22,0.5)]">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-royal-blue via-electric-purple to-aurora-cyan flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface tracking-tight">MemoryBook AI</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#ai-workflow" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">How AI Works</a>
+          <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Features</a>
+          <a href="#destinations" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Destinations</a>
+          <a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Pricing</a>
+          <a href="#stories" data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Stories</a>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../dashboard/Dashboard.html" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-full font-label text-label-lg text-dark-on-surface-variant hover:text-dark-on-surface transition-colors">Sign In</a>
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-royal-blue text-light-on-primary shadow-[0_12px_30px_rgba(37,99,235,0.35)] hover:bg-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create My Book</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <main class="relative z-10">
+
+      <!-- HERO SECTION -->
+      <section class="max-w-7xl mx-auto px-gutter-xl pt-gutter-xl pb-section">
+        <div class="relative rounded-xl overflow-hidden border border-white/20 shadow-[0_30px_80px_rgba(5,8,22,0.7)] min-h-[600px] flex items-center">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBYVChDGtjM10t9Br-RYBdQEy_Ph7ReVIdJhOkiYFX64ijbdn6vwNy9k-gY3K8LOy2RmnK-8aLHlUmnir4sk5GjCeJkWSUfFbRDrR12VqQU1LsBHj7sXtqgV6MEIVvWDpbOmqTQplcM3dM1cHVdE_imhUH6EfMybfLFZmluaIVvEPHOwkQ3hTMpRT5_hrO9h-DWBGXW1_jMtQ8molj1VcGJUJKvWTxyZOquDYMSptTrQjk4-ZNizsLPcVw" alt="Golden hour light over the Swiss Alps" class="absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-abyssal-navy/90 via-abyssal-navy/70 to-abyssal-navy/35"></div>
+
+          <!-- Floating Travel Postcards -->
+          <div class="hidden lg:block absolute right-10 top-10 w-44 rounded-md overflow-hidden border border-white/25 bg-abyssal-navy/80 backdrop-blur-xl p-1.5 shadow-[0_24px_50px_rgba(5,8,22,0.6)] animate-float-slow">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCIlbERjDxIBBFj90jGXLX62qX3xr0piA90bmR55MBAC3oQpsktmPpfr7b7oFg7cet4kuIDNcPE7o_lVtTGrCODYbCQr5x9j7Fso9iWXeAIKXK0ZJdlCJrY7lsOEGoIT0RILBwm0kwledaVxDxg9QctHHm2Q0MGbCM1FDDwnS0E6-NKrgDICmWxfdw4JXVFJwAZ6Ac8XXO35e1MccxTWiegicCihLqjOAHzakXg6h2LUWSmzqUGynKKBA" alt="Kyoto cherry blossoms" class="w-full h-48 object-cover rounded-sm">
+            <div class="px-2 py-1.5 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Kyoto, JP</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary tabular-nums">48p</span>
+            </div>
+          </div>
+
+          <div class="hidden lg:block absolute right-60 bottom-10 w-40 rounded-md overflow-hidden border border-white/25 bg-abyssal-navy/80 backdrop-blur-xl p-1.5 shadow-[0_24px_50px_rgba(5,8,22,0.6)] animate-float-reverse">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNjd79gy9hhkgOMnDexSGsUKJ9wR9iHNsb04Sd1uLYsXLVKtn-hGnxGo0OeOyV_itaL2sm5sOYJQobmRLXO65wBMYjRSAXdR56nwuS4ViMiYgluh3NZ3-lthSGblkhp_3ObpDwaYBXHVt-0ubHOURRhSUXsr8P0nrjD5zqhK9ik9mAdEopNLUi2zFcXI7qaFSzQukJN5zIHov7A8Y6YS0IzEQU9iNAaSZNZQcCP1EfBSYKUjdFV4jA56wJNEE" alt="Santorini sunset" class="w-full h-44 object-cover rounded-sm">
+            <div class="px-2 py-1.5 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Santorini</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-secondary tabular-nums">36p</span>
+            </div>
+          </div>
+
+          <div class="hidden xl:block absolute right-12 bottom-8 w-36 rounded-md overflow-hidden border border-white/25 bg-abyssal-navy/80 backdrop-blur-xl p-1.5 shadow-[0_24px_50px_rgba(5,8,22,0.6)] animate-float-slow">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDHOTClJunhliZQUj7N3Qlynv2RURNvYO6Lr_1Ylkj7jX3duFMQPhzy-Iepl9I1PlrTjyFjWUrAmRKpUTLlanBC5eUwqsC1g2CzFqFZDEU-ONGxjSqgL1p5GJROWuus8S7iwCpei1yRqxv88t6cO_bD_qfaOVBBYzOOM6T2UZUGur6nk__yTYEnd94mlriVYm8BYJy077ZqFNQZaxjxQnesrJmgR0V6rpt40jfwNwWV_nJ6SOgxq2yX_A" alt="Northern Lights Norway" class="w-full h-36 object-cover rounded-sm">
+            <div class="px-2 py-1 bg-abyssal-navy rounded-b-sm flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Lofoten</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary tabular-nums">64p</span>
+            </div>
+          </div>
+
+          <!-- Hero Frosted Content Card -->
+          <div class="relative z-10 max-w-2xl m-gutter-xl p-gutter-xl rounded-xl bg-abyssal-navy/55 backdrop-blur-2xl border border-white/20 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20">
+              <span class="w-2 h-2 rounded-full bg-aurora-cyan"></span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">AI-Powered Travel Keepsakes</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-dark-on-surface text-balance">
+              Turn Your Travel Memories Into Beautiful Coffee Table Books
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty max-w-prose">
+              Upload your vacation photos and let AI transform them into stunning premium photo books delivered to your doorstep.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-gradient-to-r from-royal-blue to-electric-purple text-light-on-primary shadow-[0_16px_40px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Create My Book</span>
+              </button>
+
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-dark-on-surface hover:bg-white/20 hover:-translate-y-0.5 transition-transform duration-state-change">
+                <span class="material-symbols-outlined text-title-lg text-aurora-cyan" aria-hidden="true">play_arrow</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Watch Demo</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI DEMO SECTION -->
+      <section id="ai-workflow" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="flex flex-col gap-gutter-md mb-gutter-xl max-w-2xl">
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md text-dark-on-surface text-balance">
+            From Camera Roll to Linen Hardcover in Minutes
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Our editorial AI curates your sharpest shots, composes magazine-grade spreads, and writes atmospheric captions automatically.
+          </p>
+        </div>
+
+        <div class="rounded-xl bg-dark-surface-container-low/80 backdrop-blur-xl border border-white/20 p-gutter-xl flex flex-col gap-gutter-xl">
+          <!-- Interactive Pipeline Steps -->
+          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-gutter-md items-center">
+            <div class="rounded-lg bg-white/10 border border-white/20 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-md text-aurora-cyan" aria-hidden="true">cloud_upload</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Upload Photos</span>
+            </div>
+
+            <div class="rounded-lg bg-white/10 border border-white/20 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">filter_vintage</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">AI Selects Best</span>
+            </div>
+
+            <div class="rounded-lg bg-white/10 border border-white/20 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-md text-dark-secondary" aria-hidden="true">dashboard_customize</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Creates Layouts</span>
+            </div>
+
+            <div class="rounded-lg bg-white/10 border border-white/20 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-md text-aurora-cyan" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Writes Captions</span>
+            </div>
+
+            <div class="rounded-lg bg-gradient-to-br from-royal-blue/30 to-electric-purple/30 border border-royal-blue/60 p-gutter-md flex flex-col items-center text-center gap-gutter-xs shadow-[0_0_24px_rgba(37,99,235,0.3)]">
+              <span class="material-symbols-outlined text-headline-md text-dark-on-primary-container" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Generates Book</span>
+            </div>
+
+            <div class="rounded-lg bg-white/10 border border-white/20 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-md text-dark-primary" aria-hidden="true">visibility</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">3D Preview</span>
+            </div>
+
+            <div class="rounded-lg bg-white/10 border border-white/20 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
+              <span class="material-symbols-outlined text-headline-md text-success" aria-hidden="true">menu_book</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Printed Book</span>
+            </div>
+          </div>
+
+          <!-- Live Spread Preview -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center pt-gutter-md border-t border-white/15">
+            <div class="lg:col-span-7 rounded-lg overflow-hidden border border-white/20">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC2YI8ZhC6qqHC4xNy2mLsaWW0AaaZHPfOY7aT5x7k15UQ-XPrAadsnpvEuEPWLe72E2gfqGzG57TngRpHSyr_LeBZdikuFO2iR2ZwXd9bkf3mCuc5tbIJ0DjLXfQzLeepaZPP395G2Sqx0IBIAMDXAqekEe3mGrxVnrzy5qpSCL5A4Hip57eLQh3mhzZ7SIrPWrOKodQQAxPRl4OEAef8mlKARloMl06XKO93sNntyOABwzpWQk6e5bWOH" alt="Open MemoryBook AI hardcover travel photobook" class="w-full h-80 object-cover">
+            </div>
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-electric-purple/25 border border-electric-purple/40">
+                <span class="material-symbols-outlined text-label-sm text-dark-secondary" aria-hidden="true">auto_awesome</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-secondary">Live AI Spread Preview</span>
+              </div>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+                Kyoto &amp; Tokyo, Autumn 2026
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+                &#34;Morning mist drifted across Arashiyama&#39;s bamboo groves as lantern light faded into cedar rooftops.&#34; — Generated from 184 raw iPhone &amp; Leica frames in 42 seconds.
+              </p>
+              <div class="flex items-center gap-gutter-lg pt-gutter-xs">
+                <div>
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan tabular-nums">184 → 64</div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Curated Photos</div>
+                </div>
+                <div>
+                  <div data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface tabular-nums">48 Pages</div>
+                  <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Archival Matte</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES SECTION (9 Glass Cards) -->
+      <section id="features" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="flex flex-col gap-gutter-md mb-gutter-xl max-w-2xl">
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md text-dark-on-surface text-balance">
+            Crafted Like a Luxury Magazine Studio
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant text-pretty">
+            Every detail—from duplicate removal to foil-stamped linen covers—is engineered to honor your adventures.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-royal-blue/40 to-electric-purple/40 border border-white/20 flex items-center justify-center text-aurora-cyan">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">auto_awesome</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">AI Layout Generation</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Balances full-bleed landscapes with editorial grids and generous gallery margins.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-royal-blue/40 to-aurora-cyan/40 border border-white/20 flex items-center justify-center text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">photo_library</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Smart Photo Selection</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Automatically removes blurry shots, near-duplicates, and accidental pocket frames.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-electric-purple/40 to-royal-blue/40 border border-white/20 flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">history_edu</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Travel Stories</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Composes poetic chapter intros and location-aware captions from your photo timestamps.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-aurora-cyan/40 to-royal-blue/40 border border-white/20 flex items-center justify-center text-aurora-cyan">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">palette</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Premium Templates</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Minimal, Luxury, Adventure, Vintage, and Magazine spreads designed by editorial directors.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-royal-blue/40 to-electric-purple/40 border border-white/20 flex items-center justify-center text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">menu_book</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Luxury Hardcover Printing</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Lay-flat museum-grade paper, Italian linen binding, and foil-embossed spines.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-electric-purple/40 to-aurora-cyan/40 border border-white/20 flex items-center justify-center text-aurora-cyan">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_2</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">QR Video Memories</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Scan any printed page to replay live travel clips and ambient soundscapes.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-royal-blue/40 to-aurora-cyan/40 border border-white/20 flex items-center justify-center text-dark-secondary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">public</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Country Themes</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Bespoke typography and color palettes tailored for Japan, Italy, France, and beyond.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-electric-purple/40 to-royal-blue/40 border border-white/20 flex items-center justify-center text-dark-primary">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">timeline</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Timeline Pages</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Automatic day-by-day chapter dividers with coordinates and elevation milestones.</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md hover:-translate-y-1 transition-transform duration-card-hover">
+            <span class="w-11 h-11 rounded-md bg-gradient-to-br from-aurora-cyan/40 to-electric-purple/40 border border-white/20 flex items-center justify-center text-aurora-cyan">
+              <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+            </span>
+            <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Interactive Maps</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Minimalist vector route maps tracing every flight, ferry, and mountain pass.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- DESTINATION GALLERY -->
+      <section id="destinations" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-lg mb-gutter-lg">
+          <div class="max-w-xl flex flex-col gap-gutter-sm">
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md text-dark-on-surface">
+              Signature Destination Editions
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+              Region-inspired typography, paper tones, and cover motifs crafted for the world&#39;s most iconic journeys.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 font-label text-label-sm text-dark-on-surface">Thailand</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 font-label text-label-sm text-dark-on-surface">Goa</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 font-label text-label-sm text-dark-on-surface">Kerala</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 font-label text-label-sm text-dark-on-surface">Leh</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 font-label text-label-sm text-dark-on-surface">Santorini</span>
+            <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20 font-label text-label-sm text-dark-on-surface">New York</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="group rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col">
+            <div class="overflow-hidden h-56">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2bKq053lvOaZjhY1xT63KNLZH05LUtUCaK08nQGrRLz-R8hzMDlhNd9WVTRCFNqySWL0stZSbg7qmsDrlOu-a7MO9_WGz3B1bMOj0ZxWBtBrXLfHMvcdcwygCZt8CjkCa6jizaOW61_djCkJmNCION3Oe3kD7XgaKwCGBQYPPwO8eoXWB-u8FbNaV4blqNdbHrth2nbSeSj0O2iDRTws3AFny2vdb3wkrsjd6u3q_83C44Q" alt="Mount Fuji and cherry blossoms" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan">Wabi-Sabi Linen Edition</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Japan</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Serene vertical margins, sakura ink accents, and clean Tokyo-to-Kyoto route maps.</p>
+              </div>
+              <button type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">
+                <span data-design-text-token="label-lg">Explore Templates</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="group rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col">
+            <div class="overflow-hidden h-56">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGrqwexfEZbyHNfpbrO8hqdSfC0nwQWjoSBmNQEDXjvtWZVNmG67_Yk46FfEyZcRHMf4qtw8XQeFBmuTdtmmvSGE4fUQtP-2rar4p2xmaB7GBBgw5h5MyY-nhyNC5H5NYA14rVTFcmS_qt56H6J-7yWiMKmEj_SqGR--M7SLAkTTaBptds3jg3HRhe9CUuM1Gpy5TrAzB-Q4N-5Wp1_8OSXeteqCIi1WhbOSuS9uWm2D0m4Bs" alt="Amalfi Coast Positano cliffs" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan">Riviera Editorial Edition</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Italy</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Sun-drenched coastal spreads with classic serif drop-caps and terracotta borders.</p>
+              </div>
+              <button type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">
+                <span data-design-text-token="label-lg">Explore Templates</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="group rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col">
+            <div class="overflow-hidden h-56">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAAq6o9u1KFOH9j9K_d9NztiIzo1XOteKWVLE3EDS0FEegGFTbcRTzoJdhrpMvgI-tIMENyllB3WD9iB4M5aIQ1PqKpFHz8zadp6MjKQNd6ZCM0w1iK629KcWUZb2-CwuAFdJasBJfl-FPtYN1AC3xR0PvaCFl90GtNDabCWsxBJUWKNlFHyDUC-owqFhON8gQWqdFx9NuEGxnYjSoX3GAgHS5Yu1ehdDNEuqiDJ7UIglR0s0o" alt="Paris skyline and Eiffel Tower" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan">Atelier Parisien Edition</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">France</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">High-fashion gallery whitespace paired with timeless Haussmann monochrome plates.</p>
+              </div>
+              <button type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">
+                <span data-design-text-token="label-lg">Explore Templates</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="group rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col">
+            <div class="overflow-hidden h-56">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7VxGoGmAYR4pBV5-Utih2geGrC9sbVmPCzFOy84hE7LyUDrtqYCux86drOcKusHyGe4mW7ykDI99zSK6wtdhPzXaM8EOA3-2u_WsqXiesN7ZEs-33k0fU9CIKwb9rpAWuDWOgMa8X1k5Q1A9IVjJS2pKA1NygOC-KmAPcStTSw_tinoiKButhK90H6_5pS8k5dLIqEpS5lTRBgeBzQIXd3QjtGbIKgeEQGAOJxoRH2vCHXg93QojEkmC-" alt="Swiss Alpine lake and Matterhorn" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan">Alpine Panorama Edition</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Switzerland</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Wide lay-flat panoramic spreads built for dramatic ridge lines and glacial lakes.</p>
+              </div>
+              <button type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">
+                <span data-design-text-token="label-lg">Explore Templates</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="group rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col">
+            <div class="overflow-hidden h-56">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-9nmBInspj6t7T4-WIUDMmglNuXcv6fWhxaUGDJrlQi7Z_aY74apItbDUInxY97m8Zd6eupYkyAqoqZT7BOTbQzHT35oZUA0_D1NuYnqhjJFmm8c7Sut72NVo5qgHSBlULDihP4Z2wkDl8_Fz56uHVVHTU5t_vgN-1T32oyHHFUYe0KYhigMqKtNp0_yc2YYBlmFmrKVm5lTJ4W_3tdUa8R7BGuGyG6dOIv_duqTIn1LBBQ" alt="Ubud Bali rice terraces" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan">Tropical Sanctuary Edition</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Bali</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Warm organic framing with botanical accents for island retreats and surf journals.</p>
+              </div>
+              <button type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">
+                <span data-design-text-token="label-lg">Explore Templates</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+
+          <article class="group rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col">
+            <div class="overflow-hidden h-56">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDGXHmLt1zMQmSRiIYnC9Ha8RAKMuKA8shHhgpd6ylKUsOvOgHR-ZmJKls4bt6_BFAJlK8rpcjWL521Ob9PlPbLt9UgA4lpd9rrX6q5ST1avVByrnDguOXA8Xtdw7hUpw-7otizLXK6wTZUl1xQqQVh2W0AlhwoJk8H3lkOalvY-xVSG7frWUI79-_D-A5zHk6xmAE2v4DR9Hi9byMeBl2FoL2iSdM8y3rSmq9FH40FmKBchg" alt="Dubai twilight skyline" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-card-hover">
+            </div>
+            <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan">Desert Horizon Edition</span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Dubai</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Sleek architectural grids with metallic gold foil details and night-sky contrast.</p>
+              </div>
+              <button type="button" class="self-start inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">
+                <span data-design-text-token="label-lg">Explore Templates</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PRICING SECTION -->
+      <section id="pricing" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="text-center max-w-2xl mx-auto flex flex-col gap-gutter-sm mb-gutter-xl">
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md text-dark-on-surface">
+            Heirloom Editions for Every Journey
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-dark-on-surface-variant">
+            Design with AI for free. Pay only when you print your museum-grade hardcover keepsake.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Starter</h3>
+              <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">$49</div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">32 pages • Soft-touch matte hardcover for weekend escapes.</p>
+            </div>
+            <button type="button" class="w-full py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">Select Starter</button>
+          </article>
+
+          <article class="rounded-xl bg-gradient-to-b from-royal-blue/25 to-electric-purple/20 backdrop-blur-xl border border-royal-blue p-gutter-lg flex flex-col justify-between gap-gutter-lg shadow-[0_24px_60px_rgba(37,99,235,0.3)]">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Premium</h3>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" class="px-3 py-1 rounded-full bg-royal-blue text-light-on-primary font-label text-label-sm">Most Popular</span>
+              </div>
+              <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">$89</div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">60 lay-flat pages • Italian linen cover, AI captions &amp; QR video memories.</p>
+            </div>
+            <button type="button" class="w-full py-2.5 rounded-full bg-royal-blue text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors">Choose Premium</button>
+          </article>
+
+          <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Luxury</h3>
+              <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">$149</div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">100 archival pages • Foil-stamped spine, slipcase &amp; express courier.</p>
+            </div>
+            <button type="button" class="w-full py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">Select Luxury</button>
+          </article>
+
+          <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Collector Edition</h3>
+              <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">$249</div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">160 museum cotton pages • Handcrafted cloth box &amp; 2 gift copies.</p>
+            </div>
+            <button type="button" class="w-full py-2.5 rounded-full bg-white/10 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/20 transition-colors">Select Collector</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="stories" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <h2 data-design-text-token="display-md" class="font-headline text-display-md text-dark-on-surface mb-gutter-xl">
+          Loved by Modern Explorers
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              &#34;I dropped 900 Japan photos in and got a Kyoto linen book that looks like a Taschen art monograph on our coffee table.&#34;
+            </p>
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBg06mRfRw0inb8GA9W1QHh4pgvmSD0Tv9rQOwwSi8-h1E981lpnFQ9NdgUJSQ5KnFMv7KW-d9htROUeuOoKgKke0qNg-RPjSYER8M2oSudctNlo8rpmV7fYudx1E2ikb3tfP6oBw97kG7Ywl7UGy2txDVa_eTsaugu6vBsL3zYbkKDkYd2pIEFMcHkmT5tRjf0WV1Tju5Z8vvVcb8FbHAxvtAG81ulcsY5aA7X2fCALwHDFdnxKw" alt="Elena Vance" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Elena Vance</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Kyoto &amp; Naoshima Trip</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              &#34;The QR video memories on our Dolomites spread made my parents cry. Scanning the printed page plays the alpine wind clip.&#34;
+            </p>
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9rKgAex4w2i5wSoZs5FzcwRNmE01q2ytaauJWM-Sq6QThlpbFnoSMnWJnwtSyj5JDjpViOjiVZdxfgDv7pJILxDAJheCDg1KFJi7gAhkB_RlBWeCDckmiyN8cOdnBk0xtCI5GT6_v6FFFhXGKHaYPhDpV3YFEhA8AIjQeqrFxu5WNpJfGP9-HE-dDOIdgazChW_agaNacCtzMSomXrAfZF2UrDvz76WufZkupqEcyAiJlbS-jANE_" alt="Marcus Chen" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Marcus Chen</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Swiss &amp; Italian Alps</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex items-center gap-1 text-warning">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              &#34;Finally a photobook studio that feels like Canva meets Apple. The 3D page-flip preview is pure magic.&#34;
+            </p>
+            <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAVJ7TrF9-lgPfpvU_Q6-NwZ4UYP4MjVA-FpvkQy5fSwO6SB5dDiemgTxzwcYAszKrcgQteZfi0CpbFfwHvxdelZVjJ_2zBwfgtylHEwI9ILWyhWTr3Ulo4dldlWNK2PWXFdYDxAlFhDFUYxsOjTOKgAFQs1X28BPEpoeCr4oF1Ll0bltAq2naVXYHb9Sz6uyPQfEmT2gD9rmURvn6wrkJm9xMHnF86pcSe6xLg-_Ls-xI_OsaS" alt="Aria Kapoor" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Aria Kapoor</div>
+                <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Santorini &amp; Amalfi</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- DARK MODE FOOTER -->
+    <footer class="relative z-10 border-t border-white/15 bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="w-10 h-10 rounded-full bg-gradient-to-br from-royal-blue to-electric-purple flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">flight_takeoff</span>
+          </span>
+          <div>
+            <div data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">MemoryBook AI</div>
+            <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Archival Travel Keepsakes</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg text-dark-on-surface-variant">
+          <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg hover:text-dark-on-surface">Features</a>
+          <a href="#destinations" data-design-text-token="label-lg" class="font-label text-label-lg hover:text-dark-on-surface">Destinations</a>
+          <a href="#pricing" data-design-text-token="label-lg" class="font-label text-label-lg hover:text-dark-on-surface">Pricing</a>
+          <a href="../dashboard/Dashboard.html" data-design-text-token="label-lg" class="font-label text-label-lg hover:text-dark-on-surface">Studio App</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

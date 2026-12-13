@@ -1,0 +1,290 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemoryBook AI — Orders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'electric-purple': '#7C3AED',
+        'aurora-cyan': '#06B6D4',
+        'abyssal-navy': '#050816',
+        'cloud-white': '#F8FAFC',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#005E6E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00788C',
+        'light-on-tertiary-container': '#D7F6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#171B2A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D6D9EE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EBEDFF',
+        'light-surface-container-high': '#E5E7FC',
+        'light-surface-container-highest': '#DFE1F6',
+        'light-on-surface': '#171B2A',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2C303F',
+        'light-inverse-on-surface': '#EFF0FF',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#00788C',
+        'dark-on-tertiary-container': '#D7F6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#050816',
+        'dark-on-background': '#DFE1F6',
+        'dark-surface': '#050816',
+        'dark-surface-dim': '#050816',
+        'dark-surface-bright': '#1E243B',
+        'dark-surface-container-lowest': '#0A0D1C',
+        'dark-surface-container-low': '#101529',
+        'dark-surface-container': '#171B2E',
+        'dark-surface-container-high': '#22273D',
+        'dark-surface-container-highest': '#2D324A',
+        'dark-on-surface': '#DFE1F6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#DFE1F6',
+        'dark-inverse-on-surface': '#2C303F',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '240ms',
+        'surface-enter': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-dark-surface relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-32 left-64 w-96 h-96 rounded-full bg-royal-blue/20 blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-aurora-cyan/15 blur-3xl"></div>
+    </div>
+
+    <!-- Frosted Glass Sidebar -->
+    <aside class="relative z-20 w-64 shrink-0 min-h-[1024px] bg-dark-surface-container-low/80 backdrop-blur-2xl border-r border-white/15 p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <a href="../landing/MemoryBookLanding.html" class="flex items-center gap-gutter-sm px-2">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-royal-blue via-electric-purple to-aurora-cyan flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">MemoryBook</span>
+        </a>
+
+        <nav aria-label="Studio Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="../my-books/MyBooks.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">collections_bookmark</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Books</span>
+          </a>
+          <a href="../templates/Templates.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Templates</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-royal-blue text-light-on-primary shadow-[0_8px_24px_rgba(37,99,235,0.35)]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Orders</span>
+          </a>
+          <a href="../settings/Settings.html" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Account</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="rounded-xl bg-white/10 border border-white/15 p-gutter-md flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA_9RcYKaKNimsa7b5zdiMqELzZ78k66HEUNc3khGRrUnlQNdBEmwQ-7LIMLp9x0m4zexf9qQ7coHDVg0vxOpgo6On-Sm03S0jtpveKmQ-G-9AITZ3drjUXhCBQOdonSGKDZ13DsridWYRV46W341v_J8DtZ__7VUXzugjnZFWCnYj_qln43lJ0GCb0XnFhCQuGb-8nGu_XGVWz6F1GBPXNR3y0ynm0YR4LRBVwsdVJpcME0ersIA" alt="Elena Vance" class="w-10 h-10 rounded-full object-cover">
+        <div class="min-w-0">
+          <div data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Elena Vance</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-dark-tertiary">Collector Member</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="relative z-10 flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-5xl">
+      <header class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Print &amp; Delivery Tracker</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+          Follow each handcrafted linen hardcover from our Milan bindery to your doorstep.
+        </p>
+      </header>
+
+      <!-- Active Order Card with 6-Stage Timeline -->
+      <section class="rounded-xl bg-white/10 backdrop-blur-2xl border border-white/20 p-gutter-xl flex flex-col gap-gutter-xl shadow-[0_24px_60px_rgba(5,8,22,0.5)]">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC5KqAlNY2um0ir22YB0pSX4iTxRz7NWIMJQdq8SE_mZk15PyXP2reJS25dHCYSiGaypKtrv08HE-jUlgjl1DLYbgy0h-si5ZjADvZK7ciG6zMHTyKivVVpWCMaXZ5Ag5-ahilotvUPnxSVlJhdUKAY7tZsVFcRngUOdpqWXyzqKm4RGvu6Id1n7shE5STexStOYdMG9U22gQL0XZx-epX4s-H3D9bnnntJ-QCP9FHuTf4vEg" alt="Autumn Light in Kyoto" class="w-16 h-16 rounded-md object-cover border border-white/20">
+            <div>
+              <div data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary tabular-nums">Order #MB-8492</div>
+              <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">Autumn Light in Kyoto</h2>
+              <div data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">Italian Linen Hardcover • 48 Pages • $89</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <span class="px-3.5 py-1 rounded-full bg-royal-blue/25 border border-royal-blue font-label text-label-sm text-dark-on-surface">Est. Arrival Dec 18</span>
+          </div>
+        </div>
+
+        <!-- 6-Stage Timeline -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-gutter-sm">
+          <div class="rounded-lg bg-white/10 border border-success/40 p-gutter-sm flex flex-col gap-1">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Ordered</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">Dec 10</span>
+          </div>
+          <div class="rounded-lg bg-white/10 border border-success/40 p-gutter-sm flex flex-col gap-1">
+            <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Printing</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">Dec 11</span>
+          </div>
+          <div class="rounded-lg bg-royal-blue/25 border border-royal-blue p-gutter-sm flex flex-col gap-1">
+            <span class="material-symbols-outlined text-title-md text-dark-tertiary" aria-hidden="true">verified</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">Quality Check</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary">In Progress</span>
+          </div>
+          <div class="rounded-lg bg-white/5 border border-white/10 p-gutter-sm flex flex-col gap-1 text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Packed</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">Pending</span>
+          </div>
+          <div class="rounded-lg bg-white/5 border border-white/10 p-gutter-sm flex flex-col gap-1 text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Shipped</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">Pending</span>
+          </div>
+          <div class="rounded-lg bg-white/5 border border-white/10 p-gutter-sm flex flex-col gap-1 text-dark-on-surface-variant">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Delivered</span>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md">Dec 18</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Past Order -->
+      <section class="rounded-xl bg-white/5 backdrop-blur-xl border border-white/15 p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCOt3U47vzMx3l7lMShAtRVr6CR7ZARecWGQ94K30GDymfKtPVqUzZEkCSXA64uSq3wGBcPxKQLe-65Oy3JAf99TTpHebzeB03lwSM8-tz1pJ2fZ_IjBJ49u_pFr1VO7dngvXPOwsU5guwhBluBlzcdusQRrXqLCzL-OLYJWnqHdhVj6kRwFRrCuYPSz9S4PPYmC6CZW5DFvN-XDXSA_eV1RINtiI2G6CFpvNChp8Z4StJ_yRo" alt="Amalfi Golden Hour" class="w-14 h-14 rounded-md object-cover border border-white/15">
+          <div>
+            <div data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">Order #MB-7910 • Delivered Jul 14, 2026</div>
+            <h3 data-design-text-token="title-md" class="font-headline text-title-md text-dark-on-surface">Amalfi Golden Hour</h3>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-success/20 text-success font-label text-label-sm">Delivered</span>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

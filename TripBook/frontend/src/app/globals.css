@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-light-surface text-light-on-surface font-body antialiased selection:bg-royal-blue selection:text-white transition-colors duration-200;
+  }
+  .dark body {
+    @apply bg-dark-surface text-dark-on-surface;
+  }
+}
+
+.glass-card {
+  @apply bg-white/80 dark:bg-white/10 backdrop-blur-xl border border-slate-200/70 dark:border-white/20 shadow-[0_20px_50px_rgba(5,8,22,0.12)] dark:shadow-[0_20px_50px_rgba(5,8,22,0.45)];
+}
+
+.glass-panel {
+  @apply bg-white/85 dark:bg-dark-surface-container-low/80 backdrop-blur-2xl border border-slate-200/80 dark:border-white/20;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(3deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(-1deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 8.5s ease-in-out infinite;
+}

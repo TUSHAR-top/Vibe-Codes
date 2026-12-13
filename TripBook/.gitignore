@@ -1,0 +1,32 @@
+# Python / FastAPI
+backend/.venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / Next.js
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/tsconfig.tsbuildinfo
+npm-debug.log*
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Runtime generated data (auto-created on startup)
+database/*.db
+database/*.sqlite*
+uploads/*
+!uploads/.gitkeep
+generated_books/*
+!generated_books/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.log

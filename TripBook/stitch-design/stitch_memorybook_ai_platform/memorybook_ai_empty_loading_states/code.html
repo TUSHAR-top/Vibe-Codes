@@ -1,0 +1,229 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemoryBook AI — Empty &amp; Loading States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'electric-purple': '#7C3AED',
+        'aurora-cyan': '#06B6D4',
+        'abyssal-navy': '#050816',
+        'cloud-white': '#F8FAFC',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#005E6E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00788C',
+        'light-on-tertiary-container': '#D7F6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#171B2A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D6D9EE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EBEDFF',
+        'light-surface-container-high': '#E5E7FC',
+        'light-surface-container-highest': '#DFE1F6',
+        'light-on-surface': '#171B2A',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2C303F',
+        'light-inverse-on-surface': '#EFF0FF',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#00788C',
+        'dark-on-tertiary-container': '#D7F6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#050816',
+        'dark-on-background': '#DFE1F6',
+        'dark-surface': '#050816',
+        'dark-surface-dim': '#050816',
+        'dark-surface-bright': '#1E243B',
+        'dark-surface-container-lowest': '#0A0D1C',
+        'dark-surface-container-low': '#101529',
+        'dark-surface-container': '#171B2E',
+        'dark-surface-container-high': '#22273D',
+        'dark-surface-container-highest': '#2D324A',
+        'dark-on-surface': '#DFE1F6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#DFE1F6',
+        'dark-inverse-on-surface': '#2C303F',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '240ms',
+        'surface-enter': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes shimmerPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 0.85; }
+    }
+    .animate-shimmer { animation: shimmerPulse 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] bg-dark-surface relative overflow-x-hidden p-gutter-xl flex flex-col justify-center" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ambient Glow -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-32 left-20 w-96 h-96 rounded-full bg-royal-blue/20 blur-3xl"></div>
+      <div class="absolute bottom-0 right-20 w-96 h-96 rounded-full bg-electric-purple/20 blur-3xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl w-full mx-auto flex flex-col gap-gutter-xl">
+      <header class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary">SYSTEM STATES SHOWCASE</span>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">Empty Library &amp; Glass-Shimmer Loading</h1>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl items-stretch">
+
+        <!-- EMPTY STATE (Never plain text: custom travel illustration) -->
+        <section class="rounded-xl bg-white/10 backdrop-blur-2xl border border-white/20 p-gutter-xl flex flex-col items-center text-center justify-between gap-gutter-lg shadow-[0_24px_60px_rgba(5,8,22,0.55)]">
+          <div class="w-full max-w-sm rounded-xl overflow-hidden border border-white/15">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDFLMFvJha-J4ee_719aU6bQ0-Q8CJ-woxf4_He3vR8uUxk3OXaH75tpu4I1I7OzYLJTB6nmTnGLLmwTGvN35lKtmCGXu2IzjfVd_TlwpBy12i3r8SlXwm7Y968WZyIzyI5uySVMdHnh5rzHpCe5dHpiEkvIsLw4-F1azBVG-e0wz0QYkoSG7cGBdnLCBJDdNUX68628dyLj7mOl6qvpcjHWqTWrpl5OFwCqfOkQNeQ7OTuN4JeQlr1Mg" alt="Travel suitcase, passport, camera, and polaroids illustration" class="w-full h-60 object-cover">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs max-w-md">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Your Bookshelf Awaits Its First Stamp</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Drop photos from any weekend escape or world tour—our AI will curate your sharpest frames into a linen keepsake.
+            </p>
+          </div>
+
+          <a href="../create-book/CreateBookWizard.html" class="inline-flex items-center gap-gutter-xs px-gutter-xl py-3 rounded-full bg-gradient-to-r from-royal-blue to-electric-purple text-light-on-primary font-label text-label-lg shadow-[0_12px_30px_rgba(37,99,235,0.4)]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-lg">Create My First Book</span>
+          </a>
+        </section>
+
+        <!-- LOADING STATE (Glass Shimmer Skeleton UI) -->
+        <section class="rounded-xl bg-white/10 backdrop-blur-2xl border border-white/20 p-gutter-xl flex flex-col justify-between gap-gutter-lg shadow-[0_24px_60px_rgba(5,8,22,0.55)]">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="w-3 h-3 rounded-full bg-aurora-cyan animate-shimmer"></span>
+              <span data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Preparing Spreads...</span>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-tertiary">Glass Shimmer UI</span>
+          </div>
+
+          <!-- Skeleton Spread Preview -->
+          <div class="rounded-xl bg-white/5 border border-white/15 p-gutter-md grid grid-cols-2 gap-gutter-md">
+            <div class="h-44 rounded-md bg-gradient-to-br from-royal-blue/20 via-white/10 to-electric-purple/20 animate-shimmer"></div>
+            <div class="flex flex-col justify-between gap-gutter-sm py-2">
+              <div class="h-4 w-24 rounded-full bg-white/15 animate-shimmer"></div>
+              <div class="h-7 w-full rounded-md bg-white/15 animate-shimmer"></div>
+              <div class="h-4 w-4/5 rounded-full bg-white/10 animate-shimmer"></div>
+              <div class="h-16 w-full rounded-md bg-white/10 animate-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Skeleton Metadata Rows -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="h-10 rounded-full bg-white/10 border border-white/10 animate-shimmer"></div>
+            <div class="h-10 w-3/4 rounded-full bg-white/10 border border-white/10 animate-shimmer"></div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+
+
+</body></html>

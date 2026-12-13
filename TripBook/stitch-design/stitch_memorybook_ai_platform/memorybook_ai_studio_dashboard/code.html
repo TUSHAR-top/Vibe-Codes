@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MemoryBook AI — Studio Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'royal-blue': '#2563EB',
+        'electric-purple': '#7C3AED',
+        'aurora-cyan': '#06B6D4',
+        'abyssal-navy': '#050816',
+        'cloud-white': '#F8FAFC',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'light-primary': '#004AC6',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#2563EB',
+        'light-on-primary-container': '#EEEFFF',
+        'light-secondary': '#712AE2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#8A4CFC',
+        'light-on-secondary-container': '#FFFBFF',
+        'light-tertiary': '#005E6E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#00788C',
+        'light-on-tertiary-container': '#D7F6FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#171B2A',
+        'light-surface': '#F8FAFC',
+        'light-surface-dim': '#D6D9EE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FF',
+        'light-surface-container': '#EBEDFF',
+        'light-surface-container-high': '#E5E7FC',
+        'light-surface-container-highest': '#DFE1F6',
+        'light-on-surface': '#171B2A',
+        'light-surface-variant': '#DFE1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#737686',
+        'light-outline-variant': '#C3C6D7',
+        'light-inverse-surface': '#2C303F',
+        'light-inverse-on-surface': '#EFF0FF',
+        'light-inverse-primary': '#B4C5FF',
+        'dark-primary': '#B4C5FF',
+        'dark-on-primary': '#002A78',
+        'dark-primary-container': '#2563EB',
+        'dark-on-primary-container': '#EEEFFF',
+        'dark-secondary': '#D2BBFF',
+        'dark-on-secondary': '#3F008E',
+        'dark-secondary-container': '#6001D1',
+        'dark-on-secondary-container': '#C9AEFF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#00788C',
+        'dark-on-tertiary-container': '#D7F6FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#050816',
+        'dark-on-background': '#DFE1F6',
+        'dark-surface': '#050816',
+        'dark-surface-dim': '#050816',
+        'dark-surface-bright': '#1E243B',
+        'dark-surface-container-lowest': '#0A0D1C',
+        'dark-surface-container-low': '#101529',
+        'dark-surface-container': '#171B2E',
+        'dark-surface-container-high': '#22273D',
+        'dark-surface-container-highest': '#2D324A',
+        'dark-on-surface': '#DFE1F6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C3C6D7',
+        'dark-outline': '#8D90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#DFE1F6',
+        'dark-inverse-on-surface': '#2C303F',
+        'dark-inverse-primary': '#0053DB',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.0px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '240ms',
+        'surface-enter': '360ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-hover': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&amp;family=Raleway:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex bg-dark-surface relative overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Ambient Glow -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+      <div class="absolute -top-32 left-64 w-96 h-96 rounded-full bg-royal-blue/20 blur-3xl"></div>
+      <div class="absolute bottom-0 right-0 w-96 h-96 rounded-full bg-electric-purple/15 blur-3xl"></div>
+    </div>
+
+    <!-- Frosted Glass Sidebar -->
+    <aside class="relative z-20 w-64 shrink-0 min-h-[1024px] bg-dark-surface-container-low/80 backdrop-blur-2xl border-r border-white/15 p-gutter-lg flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Brand -->
+        <a href="../landing/MemoryBookLanding.html" class="flex items-center gap-gutter-sm px-2">
+          <span class="w-9 h-9 rounded-full bg-gradient-to-br from-royal-blue via-electric-purple to-aurora-cyan flex items-center justify-center text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-dark-on-surface">MemoryBook</span>
+        </a>
+
+        <!-- Navigation -->
+        <nav aria-label="Studio Navigation" class="flex flex-col gap-gutter-xs">
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-royal-blue text-light-on-primary shadow-[0_8px_24px_rgba(37,99,235,0.35)]">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Dashboard</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">collections_bookmark</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Books</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">palette</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Templates</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Orders</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Settings</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Account</span>
+          </a>
+          <a href="#" class="flex items-center gap-gutter-sm px-gutter-md py-2.5 rounded-full text-dark-on-surface-variant hover:bg-white/10 hover:text-dark-on-surface transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">help</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Support</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- User Card -->
+      <div class="rounded-xl bg-white/10 border border-white/15 p-gutter-md flex items-center gap-gutter-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBg06mRfRw0inb8GA9W1QHh4pgvmSD0Tv9rQOwwSi8-h1E981lpnFQ9NdgUJSQ5KnFMv7KW-d9htROUeuOoKgKke0qNg-RPjSYER8M2oSudctNlo8rpmV7fYudx1E2ikb3tfP6oBw97kG7Ywl7UGy2txDVa_eTsaugu6vBsL3zYbkKDkYd2pIEFMcHkmT5tRjf0WV1Tju5Z8vvVcb8FbHAxvtAG81ulcsY5aA7X2fCALwHDFdnxKw" alt="Elena Vance" class="w-10 h-10 rounded-full object-cover">
+        <div class="min-w-0">
+          <div data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Elena Vance</div>
+          <div data-design-text-token="label-sm" class="font-label text-label-sm text-aurora-cyan">Collector Member</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Studio Area -->
+    <main class="relative z-10 flex-1 p-gutter-xl flex flex-col gap-gutter-xl max-w-6xl">
+
+      <!-- Large Welcome Banner -->
+      <section class="relative rounded-xl overflow-hidden border border-white/20 bg-gradient-to-r from-royal-blue/30 via-electric-purple/25 to-aurora-cyan/20 backdrop-blur-2xl p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg shadow-[0_24px_60px_rgba(5,8,22,0.5)]">
+        <div class="flex flex-col gap-gutter-sm max-w-xl">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1 rounded-full bg-white/10 border border-white/20">
+            <span class="w-2 h-2 rounded-full bg-aurora-cyan"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">2026 Travel Archive</span>
+          </div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface">
+            Welcome back, Elena. Ready for your next keepsake?
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+            You have 148 uncurated photos from your Amalfi Coast trip waiting in your cloud roll.
+          </p>
+        </div>
+
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="shrink-0 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-gradient-to-r from-royal-blue to-electric-purple text-light-on-primary shadow-[0_12px_30px_rgba(37,99,235,0.4)] hover:-translate-y-0.5 transition-transform duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Create New Book</span>
+        </button>
+      </section>
+
+      <!-- 5 Statistics Glass Cards -->
+      <section aria-label="Studio Statistics" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-gutter-md items-stretch">
+        <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Books Created</span>
+            <span class="material-symbols-outlined text-title-lg text-dark-primary" aria-hidden="true">menu_book</span>
+          </div>
+          <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">12</div>
+        </article>
+
+        <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Countries</span>
+            <span class="material-symbols-outlined text-title-lg text-aurora-cyan" aria-hidden="true">public</span>
+          </div>
+          <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">9</div>
+        </article>
+
+        <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Photos Uploaded</span>
+            <span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">photo_library</span>
+          </div>
+          <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">2,840</div>
+        </article>
+
+        <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">Storage Used</span>
+            <span class="material-symbols-outlined text-title-lg text-success" aria-hidden="true">cloud_done</span>
+          </div>
+          <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">18.4 GB</div>
+        </article>
+
+        <article class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface-variant">AI Credits</span>
+            <span class="material-symbols-outlined text-title-lg text-warning" aria-hidden="true">bolt</span>
+          </div>
+          <div data-design-text-token="headline-lg" class="font-headline text-headline-lg text-dark-on-surface tabular-nums">450</div>
+        </article>
+      </section>
+
+      <!-- Recent Books & Floating Widgets -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Recent Hardcover Books (8 cols) -->
+        <section class="lg:col-span-8 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-dark-on-surface">Recent Travel Books</h2>
+            <a href="#" data-design-text-token="label-lg" class="font-label text-label-lg text-aurora-cyan hover:underline">View All</a>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <article class="rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col hover:-translate-y-1 transition-transform duration-card-hover">
+              <div class="relative h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD2bKq053lvOaZjhY1xT63KNLZH05LUtUCaK08nQGrRLz-R8hzMDlhNd9WVTRCFNqySWL0stZSbg7qmsDrlOu-a7MO9_WGz3B1bMOj0ZxWBtBrXLfHMvcdcwygCZt8CjkCa6jizaOW61_djCkJmNCION3Oe3kD7XgaKwCGBQYPPwO8eoXWB-u8FbNaV4blqNdbHrth2nbSeSj0O2iDRTws3AFny2vdb3wkrsjd6u3q_83C44Q" alt="Kyoto Autumn 2026" class="w-full h-full object-cover">
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-abyssal-navy/75 backdrop-blur-md border border-white/20 font-label text-label-sm text-aurora-cyan">In Print</span>
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Kyoto Autumn 2026</h3>
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">48 pages • 142 photos</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" class="flex-1 py-2 rounded-full bg-royal-blue text-light-on-primary font-label text-label-lg hover:bg-light-primary transition-colors">Open Studio</button>
+                  <button type="button" aria-label="Order copy" class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-dark-on-surface hover:bg-white/20">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-xl overflow-hidden bg-white/10 backdrop-blur-xl border border-white/20 flex flex-col hover:-translate-y-1 transition-transform duration-card-hover">
+              <div class="relative h-44 overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7VxGoGmAYR4pBV5-Utih2geGrC9sbVmPCzFOy84hE7LyUDrtqYCux86drOcKusHyGe4mW7ykDI99zSK6wtdhPzXaM8EOA3-2u_WsqXiesN7ZEs-33k0fU9CIKwb9rpAWuDWOgMa8X1k5Q1A9IVjJS2pKA1NygOC-KmAPcStTSw_tinoiKButhK90H6_5pS8k5dLIqEpS5lTRBgeBzQIXd3QjtGbIKgeEQGAOJxoRH2vCHXg93QojEkmC-" alt="Zermatt Ridge Journal" class="w-full h-full object-cover">
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-abyssal-navy/75 backdrop-blur-md border border-white/20 font-label text-label-sm text-dark-secondary">Draft Ready</span>
+              </div>
+              <div class="p-gutter-lg flex-1 flex flex-col justify-between gap-gutter-md">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-dark-on-surface">Zermatt Ridge Journal</h3>
+                  <p data-design-text-token="mono-md" class="font-mono text-mono-md text-dark-on-surface-variant tabular-nums">64 pages • 196 photos</p>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="button" class="flex-1 py-2 rounded-full bg-white/10 border border-white/20 text-dark-on-surface font-label text-label-lg hover:bg-white/20 transition-colors">Continue Editing</button>
+                  <button type="button" aria-label="Preview 3D" class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-dark-on-surface hover:bg-white/20">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Floating Widgets (4 cols) -->
+        <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+          <!-- Order Progress Widget -->
+          <div class="rounded-xl bg-white/10 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">Active Print Order</h3>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-aurora-cyan tabular-nums">#MB-8492</span>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              Kyoto Autumn 2026 • Quality Check
+            </p>
+            <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
+              <div class="w-3/5 h-full rounded-full bg-gradient-to-r from-royal-blue to-aurora-cyan"></div>
+            </div>
+            <div class="flex items-center justify-between text-dark-on-surface-variant">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Ordered</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-aurora-cyan">Quality Check</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Delivered</span>
+            </div>
+          </div>
+
+          <!-- AI Trip Suggestion Widget -->
+          <div class="rounded-xl bg-gradient-to-br from-electric-purple/25 to-royal-blue/20 backdrop-blur-xl border border-white/20 p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-title-lg text-dark-secondary" aria-hidden="true">auto_awesome</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">AI Curated Draft</h3>
+            </div>
+            <div class="rounded-md overflow-hidden h-28">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGrqwexfEZbyHNfpbrO8hqdSfC0nwQWjoSBmNQEDXjvtWZVNmG67_Yk46FfEyZcRHMf4qtw8XQeFBmuTdtmmvSGE4fUQtP-2rar4p2xmaB7GBBgw5h5MyY-nhyNC5H5NYA14rVTFcmS_qt56H6J-7yWiMKmEj_SqGR--M7SLAkTTaBptds3jg3HRhe9CUuM1Gpy5TrAzB-Q4N-5Wp1_8OSXeteqCIi1WhbOSuS9uWm2D0m4Bs" alt="Amalfi Coast suggested book" class="w-full h-full object-cover">
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-dark-on-surface-variant">
+              We grouped 148 photos from your Positano trip into a 40-page Riviera Editorial draft.
+            </p>
+            <button type="button" class="w-full py-2 rounded-full bg-white/15 border border-white/20 font-label text-label-lg text-dark-on-surface hover:bg-white/25 transition-colors">
+              Preview AI Draft
+            </button>
+          </div>
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+</body></html>

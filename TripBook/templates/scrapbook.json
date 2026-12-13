@@ -1,0 +1,463 @@
+{
+  "id": "scrapbook",
+  "name": "Scrapbook",
+  "category": "style",
+  "description": "Playful tilted polaroids, washi-tape corners, and handwritten-style notes.",
+  "country": null,
+  "accentColor": "#EC4899",
+  "secondaryColor": "#8B5CF6",
+  "backgroundColor": "#FFFDF7",
+  "textColor": "#1F2937",
+  "fontFamily": "Georgia",
+  "margins": {
+    "top": 36,
+    "right": 36,
+    "bottom": 36,
+    "left": 36
+  },
+  "bleed": 12,
+  "safeArea": 24,
+  "pages": [
+    {
+      "id": "scrapbook-cover",
+      "type": "cover",
+      "title": "Cover",
+      "background": "#FFFDF7",
+      "photoSlots": [
+        {
+          "id": "cover-hero",
+          "x": 60,
+          "y": 140,
+          "width": 680,
+          "height": 340,
+          "rotation": 0,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "cover-title",
+          "x": 60,
+          "y": 48,
+          "width": 680,
+          "height": 52,
+          "text": "Scrapbook Travelogue",
+          "fontSize": 34,
+          "fontWeight": "bold",
+          "color": "#1F2937",
+          "align": "center"
+        },
+        {
+          "id": "cover-sub",
+          "x": 60,
+          "y": 102,
+          "width": 680,
+          "height": 28,
+          "text": "Curated by MemoryBook AI",
+          "fontSize": 14,
+          "fontWeight": "normal",
+          "color": "#EC4899",
+          "align": "center"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "bar",
+          "x": 320,
+          "y": 515,
+          "width": 160,
+          "height": 4,
+          "color": "#EC4899"
+        }
+      ]
+    },
+    {
+      "id": "scrapbook-intro",
+      "type": "intro",
+      "title": "Trip Introduction",
+      "background": "#FFFDF7",
+      "photoSlots": [
+        {
+          "id": "intro-photo-1",
+          "x": 440,
+          "y": 80,
+          "width": 300,
+          "height": 400,
+          "rotation": -2,
+          "orientation": "portrait"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "intro-heading",
+          "x": 56,
+          "y": 80,
+          "width": 340,
+          "height": 48,
+          "text": "The Journey Begins",
+          "fontSize": 26,
+          "fontWeight": "bold",
+          "color": "#EC4899",
+          "align": "left"
+        },
+        {
+          "id": "intro-body",
+          "x": 56,
+          "y": 148,
+          "width": 340,
+          "height": 320,
+          "text": "Your AI-crafted introduction will appear here.",
+          "fontSize": 14,
+          "fontWeight": "normal",
+          "color": "#1F2937",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "frame",
+          "x": 48,
+          "y": 64,
+          "width": 704,
+          "height": 472,
+          "color": "#8B5CF6"
+        }
+      ]
+    },
+    {
+      "id": "scrapbook-timeline",
+      "type": "timeline",
+      "title": "Trip Timeline",
+      "background": "#FFFDF7",
+      "photoSlots": [
+        {
+          "id": "tl-1",
+          "x": 56,
+          "y": 120,
+          "width": 210,
+          "height": 150,
+          "rotation": -2,
+          "orientation": "landscape"
+        },
+        {
+          "id": "tl-2",
+          "x": 295,
+          "y": 120,
+          "width": 210,
+          "height": 150,
+          "rotation": 2,
+          "orientation": "landscape"
+        },
+        {
+          "id": "tl-3",
+          "x": 534,
+          "y": 120,
+          "width": 210,
+          "height": 150,
+          "rotation": -2,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "tl-heading",
+          "x": 56,
+          "y": 48,
+          "width": 688,
+          "height": 44,
+          "text": "Day-by-Day Timeline",
+          "fontSize": 24,
+          "fontWeight": "bold",
+          "color": "#1F2937",
+          "align": "left"
+        },
+        {
+          "id": "tl-day-1",
+          "x": 56,
+          "y": 290,
+          "width": 210,
+          "height": 210,
+          "text": "Day 1 \u2014 Arrival",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#1F2937",
+          "align": "left"
+        },
+        {
+          "id": "tl-day-2",
+          "x": 295,
+          "y": 290,
+          "width": 210,
+          "height": 210,
+          "text": "Day 2 \u2014 Exploration",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#1F2937",
+          "align": "left"
+        },
+        {
+          "id": "tl-day-3",
+          "x": 534,
+          "y": 290,
+          "width": 210,
+          "height": 210,
+          "text": "Day 3 \u2014 Adventure",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#1F2937",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "line",
+          "x": 56,
+          "y": 280,
+          "width": 688,
+          "height": 2,
+          "color": "#EC4899"
+        }
+      ]
+    },
+    {
+      "id": "scrapbook-map",
+      "type": "map",
+      "title": "Destination Map",
+      "background": "#FFFDF7",
+      "photoSlots": [
+        {
+          "id": "map-spot-1",
+          "x": 470,
+          "y": 110,
+          "width": 270,
+          "height": 180,
+          "rotation": 0,
+          "orientation": "landscape"
+        },
+        {
+          "id": "map-spot-2",
+          "x": 470,
+          "y": 315,
+          "width": 270,
+          "height": 180,
+          "rotation": 0,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "map-heading",
+          "x": 56,
+          "y": 48,
+          "width": 688,
+          "height": 42,
+          "text": "Destination: Scrapbook",
+          "fontSize": 24,
+          "fontWeight": "bold",
+          "color": "#EC4899",
+          "align": "left"
+        },
+        {
+          "id": "map-note",
+          "x": 56,
+          "y": 430,
+          "width": 380,
+          "height": 80,
+          "text": "Interactive route & GPS pins ready for future map sync.",
+          "fontSize": 12,
+          "fontWeight": "normal",
+          "color": "#8B5CF6",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "map_placeholder",
+          "x": 56,
+          "y": 110,
+          "width": 380,
+          "height": 300,
+          "color": "#EC4899",
+          "label": "Scrapbook"
+        }
+      ]
+    },
+    {
+      "id": "scrapbook-gallery-land",
+      "type": "gallery",
+      "title": "Scenic Spread",
+      "background": "#FFFDF7",
+      "photoSlots": [
+        {
+          "id": "gal-1",
+          "x": 56,
+          "y": 76,
+          "width": 688,
+          "height": 260,
+          "rotation": 0,
+          "orientation": "landscape"
+        },
+        {
+          "id": "gal-2",
+          "x": 56,
+          "y": 356,
+          "width": 334,
+          "height": 184,
+          "rotation": -2,
+          "orientation": "landscape"
+        },
+        {
+          "id": "gal-3",
+          "x": 410,
+          "y": 356,
+          "width": 334,
+          "height": 184,
+          "rotation": 2,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "gal-caption",
+          "x": 56,
+          "y": 40,
+          "width": 688,
+          "height": 26,
+          "text": "Golden Hour & Scenic Horizons",
+          "fontSize": 16,
+          "fontWeight": "bold",
+          "color": "#1F2937",
+          "align": "left"
+        }
+      ],
+      "decorations": []
+    },
+    {
+      "id": "scrapbook-gallery-port",
+      "type": "gallery",
+      "title": "Portrait Moments",
+      "background": "#FFFDF7",
+      "photoSlots": [
+        {
+          "id": "port-1",
+          "x": 56,
+          "y": 90,
+          "width": 210,
+          "height": 360,
+          "rotation": -2,
+          "orientation": "portrait"
+        },
+        {
+          "id": "port-2",
+          "x": 295,
+          "y": 90,
+          "width": 210,
+          "height": 360,
+          "rotation": 0,
+          "orientation": "portrait"
+        },
+        {
+          "id": "port-3",
+          "x": 534,
+          "y": 90,
+          "width": 210,
+          "height": 360,
+          "rotation": 2,
+          "orientation": "portrait"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "port-caption",
+          "x": 56,
+          "y": 470,
+          "width": 688,
+          "height": 40,
+          "text": "Portraits & Quiet Streets",
+          "fontSize": 15,
+          "fontWeight": "normal",
+          "color": "#8B5CF6",
+          "align": "center"
+        }
+      ],
+      "decorations": []
+    },
+    {
+      "id": "scrapbook-ending",
+      "type": "ending",
+      "title": "Favorite Moment & Ending",
+      "background": "#FFFDF7",
+      "photoSlots": [
+        {
+          "id": "end-photo",
+          "x": 80,
+          "y": 80,
+          "width": 320,
+          "height": 400,
+          "rotation": 0,
+          "orientation": "portrait"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "end-fav-title",
+          "x": 430,
+          "y": 90,
+          "width": 310,
+          "height": 36,
+          "text": "Favorite Moment",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "color": "#EC4899",
+          "align": "left"
+        },
+        {
+          "id": "end-fav-body",
+          "x": 430,
+          "y": 134,
+          "width": 310,
+          "height": 140,
+          "text": "A memory that stays long after the bags are unpacked.",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#1F2937",
+          "align": "left"
+        },
+        {
+          "id": "end-closing-title",
+          "x": 430,
+          "y": 300,
+          "width": 310,
+          "height": 36,
+          "text": "Until Next Time",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "color": "#EC4899",
+          "align": "left"
+        },
+        {
+          "id": "end-closing-body",
+          "x": 430,
+          "y": 344,
+          "width": 310,
+          "height": 140,
+          "text": "Thank you for traveling with MemoryBook AI.",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#1F2937",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "bar",
+          "x": 430,
+          "y": 284,
+          "width": 120,
+          "height": 3,
+          "color": "#8B5CF6"
+        }
+      ]
+    }
+  ]
+}

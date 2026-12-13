@@ -1,0 +1,21 @@
+{
+  "appName": "MemoryBook AI",
+  "tagline": "Turn Your Travel Memories into Beautiful Hardcover Books.",
+  "pageSizes": {
+    "A4": { "widthMm": 210, "heightMm": 297, "label": "A4 Portrait (210 × 297 mm)" },
+    "Square": { "widthMm": 210, "heightMm": 210, "label": "Square (210 × 210 mm)" },
+    "Landscape": { "widthMm": 297, "heightMm": 210, "label": "Landscape (297 × 210 mm)" },
+    "Portrait": { "widthMm": 200, "heightMm": 260, "label": "Portrait (200 × 260 mm)" },
+    "Hardcover": { "widthMm": 220, "heightMm": 280, "label": "Hardcover Classic (220 × 280 mm)" }
+  },
+  "travelTypes": ["Solo", "Couple", "Family", "Friends", "Adventure", "Business"],
+  "colors": {
+    "primary": "#2563EB",
+    "accent": "#7C3AED",
+    "background": "#F8FAFC",
+    "dark": "#0F172A",
+    "success": "#16A34A",
+    "warning": "#F59E0B",
+    "error": "#DC2626"
+  }
+}

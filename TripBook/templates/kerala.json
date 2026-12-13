@@ -1,0 +1,463 @@
+{
+  "id": "kerala",
+  "name": "Kerala",
+  "category": "country",
+  "description": "Backwater jade, monsoon mist, and lush botanical borders.",
+  "country": "India",
+  "accentColor": "#16A34A",
+  "secondaryColor": "#0D9488",
+  "backgroundColor": "#F7FEE7",
+  "textColor": "#14532D",
+  "fontFamily": "Georgia",
+  "margins": {
+    "top": 36,
+    "right": 36,
+    "bottom": 36,
+    "left": 36
+  },
+  "bleed": 12,
+  "safeArea": 24,
+  "pages": [
+    {
+      "id": "kerala-cover",
+      "type": "cover",
+      "title": "Cover",
+      "background": "#F7FEE7",
+      "photoSlots": [
+        {
+          "id": "cover-hero",
+          "x": 60,
+          "y": 140,
+          "width": 680,
+          "height": 340,
+          "rotation": 0,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "cover-title",
+          "x": 60,
+          "y": 48,
+          "width": 680,
+          "height": 52,
+          "text": "Kerala Travelogue",
+          "fontSize": 34,
+          "fontWeight": "bold",
+          "color": "#14532D",
+          "align": "center"
+        },
+        {
+          "id": "cover-sub",
+          "x": 60,
+          "y": 102,
+          "width": 680,
+          "height": 28,
+          "text": "Curated by MemoryBook AI",
+          "fontSize": 14,
+          "fontWeight": "normal",
+          "color": "#16A34A",
+          "align": "center"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "bar",
+          "x": 320,
+          "y": 515,
+          "width": 160,
+          "height": 4,
+          "color": "#16A34A"
+        }
+      ]
+    },
+    {
+      "id": "kerala-intro",
+      "type": "intro",
+      "title": "Trip Introduction",
+      "background": "#F7FEE7",
+      "photoSlots": [
+        {
+          "id": "intro-photo-1",
+          "x": 440,
+          "y": 80,
+          "width": 300,
+          "height": 400,
+          "rotation": 0,
+          "orientation": "portrait"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "intro-heading",
+          "x": 56,
+          "y": 80,
+          "width": 340,
+          "height": 48,
+          "text": "The Journey Begins",
+          "fontSize": 26,
+          "fontWeight": "bold",
+          "color": "#16A34A",
+          "align": "left"
+        },
+        {
+          "id": "intro-body",
+          "x": 56,
+          "y": 148,
+          "width": 340,
+          "height": 320,
+          "text": "Your AI-crafted introduction will appear here.",
+          "fontSize": 14,
+          "fontWeight": "normal",
+          "color": "#14532D",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "frame",
+          "x": 48,
+          "y": 64,
+          "width": 704,
+          "height": 472,
+          "color": "#0D9488"
+        }
+      ]
+    },
+    {
+      "id": "kerala-timeline",
+      "type": "timeline",
+      "title": "Trip Timeline",
+      "background": "#F7FEE7",
+      "photoSlots": [
+        {
+          "id": "tl-1",
+          "x": 56,
+          "y": 120,
+          "width": 210,
+          "height": 150,
+          "rotation": 0,
+          "orientation": "landscape"
+        },
+        {
+          "id": "tl-2",
+          "x": 295,
+          "y": 120,
+          "width": 210,
+          "height": 150,
+          "rotation": 0,
+          "orientation": "landscape"
+        },
+        {
+          "id": "tl-3",
+          "x": 534,
+          "y": 120,
+          "width": 210,
+          "height": 150,
+          "rotation": 0,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "tl-heading",
+          "x": 56,
+          "y": 48,
+          "width": 688,
+          "height": 44,
+          "text": "Day-by-Day Timeline",
+          "fontSize": 24,
+          "fontWeight": "bold",
+          "color": "#14532D",
+          "align": "left"
+        },
+        {
+          "id": "tl-day-1",
+          "x": 56,
+          "y": 290,
+          "width": 210,
+          "height": 210,
+          "text": "Day 1 \u2014 Arrival",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#14532D",
+          "align": "left"
+        },
+        {
+          "id": "tl-day-2",
+          "x": 295,
+          "y": 290,
+          "width": 210,
+          "height": 210,
+          "text": "Day 2 \u2014 Exploration",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#14532D",
+          "align": "left"
+        },
+        {
+          "id": "tl-day-3",
+          "x": 534,
+          "y": 290,
+          "width": 210,
+          "height": 210,
+          "text": "Day 3 \u2014 Adventure",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#14532D",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "line",
+          "x": 56,
+          "y": 280,
+          "width": 688,
+          "height": 2,
+          "color": "#16A34A"
+        }
+      ]
+    },
+    {
+      "id": "kerala-map",
+      "type": "map",
+      "title": "Destination Map",
+      "background": "#F7FEE7",
+      "photoSlots": [
+        {
+          "id": "map-spot-1",
+          "x": 470,
+          "y": 110,
+          "width": 270,
+          "height": 180,
+          "rotation": 0,
+          "orientation": "landscape"
+        },
+        {
+          "id": "map-spot-2",
+          "x": 470,
+          "y": 315,
+          "width": 270,
+          "height": 180,
+          "rotation": 0,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "map-heading",
+          "x": 56,
+          "y": 48,
+          "width": 688,
+          "height": 42,
+          "text": "Destination: Kerala",
+          "fontSize": 24,
+          "fontWeight": "bold",
+          "color": "#16A34A",
+          "align": "left"
+        },
+        {
+          "id": "map-note",
+          "x": 56,
+          "y": 430,
+          "width": 380,
+          "height": 80,
+          "text": "Interactive route & GPS pins ready for future map sync.",
+          "fontSize": 12,
+          "fontWeight": "normal",
+          "color": "#0D9488",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "map_placeholder",
+          "x": 56,
+          "y": 110,
+          "width": 380,
+          "height": 300,
+          "color": "#16A34A",
+          "label": "Kerala"
+        }
+      ]
+    },
+    {
+      "id": "kerala-gallery-land",
+      "type": "gallery",
+      "title": "Scenic Spread",
+      "background": "#F7FEE7",
+      "photoSlots": [
+        {
+          "id": "gal-1",
+          "x": 56,
+          "y": 76,
+          "width": 688,
+          "height": 260,
+          "rotation": 0,
+          "orientation": "landscape"
+        },
+        {
+          "id": "gal-2",
+          "x": 56,
+          "y": 356,
+          "width": 334,
+          "height": 184,
+          "rotation": 0,
+          "orientation": "landscape"
+        },
+        {
+          "id": "gal-3",
+          "x": 410,
+          "y": 356,
+          "width": 334,
+          "height": 184,
+          "rotation": 0,
+          "orientation": "landscape"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "gal-caption",
+          "x": 56,
+          "y": 40,
+          "width": 688,
+          "height": 26,
+          "text": "Golden Hour & Scenic Horizons",
+          "fontSize": 16,
+          "fontWeight": "bold",
+          "color": "#14532D",
+          "align": "left"
+        }
+      ],
+      "decorations": []
+    },
+    {
+      "id": "kerala-gallery-port",
+      "type": "gallery",
+      "title": "Portrait Moments",
+      "background": "#F7FEE7",
+      "photoSlots": [
+        {
+          "id": "port-1",
+          "x": 56,
+          "y": 90,
+          "width": 210,
+          "height": 360,
+          "rotation": 0,
+          "orientation": "portrait"
+        },
+        {
+          "id": "port-2",
+          "x": 295,
+          "y": 90,
+          "width": 210,
+          "height": 360,
+          "rotation": 0,
+          "orientation": "portrait"
+        },
+        {
+          "id": "port-3",
+          "x": 534,
+          "y": 90,
+          "width": 210,
+          "height": 360,
+          "rotation": 0,
+          "orientation": "portrait"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "port-caption",
+          "x": 56,
+          "y": 470,
+          "width": 688,
+          "height": 40,
+          "text": "Portraits & Quiet Streets",
+          "fontSize": 15,
+          "fontWeight": "normal",
+          "color": "#0D9488",
+          "align": "center"
+        }
+      ],
+      "decorations": []
+    },
+    {
+      "id": "kerala-ending",
+      "type": "ending",
+      "title": "Favorite Moment & Ending",
+      "background": "#F7FEE7",
+      "photoSlots": [
+        {
+          "id": "end-photo",
+          "x": 80,
+          "y": 80,
+          "width": 320,
+          "height": 400,
+          "rotation": 0,
+          "orientation": "portrait"
+        }
+      ],
+      "textAreas": [
+        {
+          "id": "end-fav-title",
+          "x": 430,
+          "y": 90,
+          "width": 310,
+          "height": 36,
+          "text": "Favorite Moment",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "color": "#16A34A",
+          "align": "left"
+        },
+        {
+          "id": "end-fav-body",
+          "x": 430,
+          "y": 134,
+          "width": 310,
+          "height": 140,
+          "text": "A memory that stays long after the bags are unpacked.",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#14532D",
+          "align": "left"
+        },
+        {
+          "id": "end-closing-title",
+          "x": 430,
+          "y": 300,
+          "width": 310,
+          "height": 36,
+          "text": "Until Next Time",
+          "fontSize": 20,
+          "fontWeight": "bold",
+          "color": "#16A34A",
+          "align": "left"
+        },
+        {
+          "id": "end-closing-body",
+          "x": 430,
+          "y": 344,
+          "width": 310,
+          "height": 140,
+          "text": "Thank you for traveling with MemoryBook AI.",
+          "fontSize": 13,
+          "fontWeight": "normal",
+          "color": "#14532D",
+          "align": "left"
+        }
+      ],
+      "decorations": [
+        {
+          "type": "bar",
+          "x": 430,
+          "y": 284,
+          "width": 120,
+          "height": 3,
+          "color": "#0D9488"
+        }
+      ]
+    }
+  ]
+}
