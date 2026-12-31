@@ -111,7 +111,7 @@ export interface ProjectItem {
   defaultOpen?: boolean;
   previewTag: string;
   previewMetric: string;
-  diagramType?: 'jcm-orchestrator';
+  diagramType?: 'jcm-orchestrator' | 'clientbrief-ai';
   links?: {
     demo?: string;
     github?: string;
@@ -244,72 +244,44 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: '03',
     title: 'ClientBrief AI',
-    domain: 'Full-Stack · Multi-Agent RAG',
+    domain: 'Full-Stack · Multi-Agent RAG & Governance',
     year: '2026',
     categories: ['Full-Stack', 'Agentic AI'],
-    previewTag: 'PRE-RETRIEVAL RBAC',
-    previewMetric: 'FASTAPI + REACT + OPENXML',
+    previewTag: '4-STAGE MULTI-AGENT RAG',
+    previewMetric: 'SSE · RBAC · OPENXML',
+    diagramType: 'clientbrief-ai',
     summary:
-      'Zero-cloud-budget multi-agent enterprise briefing platform engineered with strict pre-retrieval RBAC and deterministic OpenXML .docx generation.',
+      'Autonomous multi-agent platform that turns unstructured client documents (.pdf, .txt, .md) into grounded, executive-ready .docx briefings with role-based governance and real-time SSE execution visibility.',
     bullets: [
-      'Full-stack FastAPI + React + TypeScript architecture running cleanly on constrained free-tier containers.',
-      'Implemented local RAG vector indexing with SQLite + pre-retrieval permission filtering so unauthorized chunks never reach the LLM context.',
-      'Automated branded executive .docx report generation via python-docx and OpenXML.',
+      'Orchestrated a 3-agent reasoning pipeline streamed live via Server-Sent Events (SSE) — Researcher (top-K retrieval with [C1], [C2] citations), Synthesizer (5-section structured JSON brief), and Guardrail / Reviewer (audits claim grounding, flags unsupported statements, and computes a Grounding Score).',
+      'Engineered a zero-config Local RAG pipeline that ingests, chunks, and indexes client files into a local vector store with client metadata and sensitivity tags (Public, Internal, Confidential).',
+      'Built programmatic OpenXML assembly (python-docx + lxml) binding validated Pydantic v2 JSON into a pre-styled corporate .docx template while preserving typography, headers, footers, and tables.',
+      'Enforced Role-Based Access Control (RBAC) (Viewer, Consultant, Executive) across FastAPI middleware and response serialization—redacting confidential risk items for lower-clearance roles and gating brief approval.',
+      'Designed pluggable LLM providers supporting Google Gemini API, OpenAI API, and a zero-key Mock/Demo Mode for instant evaluation.',
     ],
-    stack: ['FastAPI', 'React', 'TypeScript', 'Python', 'SQLite', 'OpenXML', 'Docker'],
+    stack: [
+      'FastAPI',
+      'Python',
+      'SQLAlchemy',
+      'SQLite',
+      'Pydantic v2',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Vite',
+      'python-docx',
+      'lxml',
+      'Local RAG',
+      'SSE',
+      'RBAC',
+      'Docker',
+      'GitHub Actions CI',
+      'Render',
+    ],
     links: {
       demo: 'https://clientbriefingdrafter.onrender.com',
-      github: 'https://github.com/TUSHAR-top',
-    },
-    diagram: {
-      nodes: [
-        {
-          id: 'ui',
-          label: 'React / TS UI',
-          sublabel: 'Client Workspace',
-          tooltip: 'Interactive brief builder with role simulation and live generation progress.',
-          x: 85,
-          y: 130,
-        },
-        {
-          id: 'api',
-          label: 'FastAPI + RBAC',
-          sublabel: 'Permission Gate',
-          tooltip: 'Filters document ACLs prior to vector search so restricted data never enters context.',
-          x: 245,
-          y: 130,
-        },
-        {
-          id: 'vec',
-          label: 'Local Vector RAG',
-          sublabel: 'SQLite Index',
-          tooltip: 'Zero-budget semantic + keyword hybrid retrieval inside containerized SQLite.',
-          x: 410,
-          y: 130,
-        },
-        {
-          id: 'synth',
-          label: 'Multi-Agent',
-          sublabel: 'Synthesizer',
-          tooltip: 'Specialist writer + critic agents verify factual alignment before export.',
-          x: 575,
-          y: 130,
-        },
-        {
-          id: 'docx',
-          label: 'OpenXML .docx',
-          sublabel: 'python-docx',
-          tooltip: 'Compiles structured sections into styled executive Word deliverables.',
-          x: 725,
-          y: 130,
-        },
-      ],
-      edges: [
-        { from: 'ui', to: 'api' },
-        { from: 'api', to: 'vec' },
-        { from: 'vec', to: 'synth' },
-        { from: 'synth', to: 'docx' },
-      ],
+      github:
+        'https://github.com/TUSHAR-top/Enterprise-Solutions/tree/94c3b6db9301b6768ef39c27453387b1b11e6314/Client%20Brief%20Drafter',
     },
   },
   {

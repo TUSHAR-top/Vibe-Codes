@@ -7,8 +7,8 @@ interface JcmNode {
   label: string;
   sublabel: string;
   tooltip: string;
-  x: number; // left edge in 1120x510 viewBox
-  y: number; // top edge
+  x: number;
+  y: number;
   w: number;
   h: number;
   flows: FlowFilter[];
@@ -30,28 +30,31 @@ const FLOW_FILTERS: { id: FlowFilter; label: string }[] = [
   { id: 'response', label: 'Response Loop' },
 ];
 
+// viewBox: 0 0 1340 510 — generous node widths so zero text overflows or clips
 const JCM_NODES: JcmNode[] = [
-  // Ingress & Intent Spine
+  // Ingress & Intent Spine (y = 100)
   {
     id: 'spa',
     label: 'User / Angular SPA',
     sublabel: 'Entra ID · SSO · RBAC · OBO',
-    tooltip: 'Enterprise Angular SPA authenticated via Microsoft Entra ID (OAuth 2.0, SSO, JWT, RBAC & OBO).',
-    x: 14,
+    tooltip:
+      'Enterprise Angular SPA authenticated via Microsoft Entra ID (OAuth 2.0, SSO, JWT, RBAC & OBO).',
+    x: 16,
     y: 100,
-    w: 132,
-    h: 54,
+    w: 158,
+    h: 56,
     flows: ['all', 'info', 'content', 'response'],
   },
   {
     id: 'apigw',
     label: 'API Gateway v2',
     sublabel: 'HTTP / REST · JWT Auth',
-    tooltip: 'AWS API Gateway HTTP API v2 with JWT validation and scaled 120s timeout quota for heavy agent inference.',
-    x: 164,
+    tooltip:
+      'AWS API Gateway HTTP API v2 with JWT validation and scaled 120s timeout quota for heavy agent inference.',
+    x: 196,
     y: 100,
-    w: 124,
-    h: 54,
+    w: 146,
+    h: 56,
     flows: ['all', 'info', 'content'],
   },
   {
@@ -59,115 +62,124 @@ const JCM_NODES: JcmNode[] = [
     label: 'Python 3.13 Lambda',
     sublabel: 'Async · ARM64',
     tooltip: 'Serverless Python 3.13 ARM64 Lambda orchestrating async agent dispatch and job state.',
-    x: 306,
+    x: 364,
     y: 100,
-    w: 128,
-    h: 54,
+    w: 150,
+    h: 56,
     flows: ['all', 'info', 'content'],
   },
   {
     id: 'haiku',
     label: 'Claude Haiku 4.5',
     sublabel: 'Intent Classification',
-    tooltip: 'Low-latency Claude Haiku 4.5 router classifying user prompts into Info or Content Generation lanes.',
-    x: 452,
+    tooltip:
+      'Low-latency Claude Haiku 4.5 router classifying user prompts into Info or Content Generation lanes.',
+    x: 536,
     y: 100,
-    w: 124,
-    h: 54,
+    w: 146,
+    h: 56,
     flows: ['all', 'info', 'content'],
   },
 
-  // Lane 1 — Information Flow
+  // Lane 1 — Information Flow (y = 34)
   {
     id: 'amethyst-orch',
     label: 'Amethyst Orchestrator',
     sublabel: 'CM Plus Enablement',
-    tooltip: 'Amethyst Studio CM Plus Enablement Orchestrator coordinating specialized Change Management agents.',
-    x: 604,
+    tooltip:
+      'Amethyst Studio CM Plus Enablement Orchestrator coordinating specialized Change Management agents.',
+    x: 718,
     y: 34,
-    w: 136,
-    h: 54,
+    w: 158,
+    h: 56,
     flows: ['all', 'info'],
   },
   {
     id: 'specialist-agents',
     label: 'Specialist AI Agents',
     sublabel: 'Multi-Agent Grounding',
-    tooltip: 'Autonomous utility agents retrieving contextual project knowledge and validating constraints.',
-    x: 760,
+    tooltip:
+      'Autonomous utility agents retrieving contextual project knowledge and validating constraints.',
+    x: 898,
     y: 34,
-    w: 134,
-    h: 54,
+    w: 154,
+    h: 56,
     flows: ['all', 'info'],
   },
   {
     id: 'grounded-response',
     label: 'Grounded Response',
     sublabel: 'Validated Output',
-    tooltip: 'Schema-checked, citation-grounded response written back to DynamoDB for async delivery.',
-    x: 914,
+    tooltip:
+      'Schema-checked, citation-grounded response written back to DynamoDB for async delivery.',
+    x: 1074,
     y: 34,
-    w: 130,
-    h: 54,
+    w: 150,
+    h: 56,
     flows: ['all', 'info', 'response'],
   },
 
-  // Lane 2 — Content Generation Flow
+  // Lane 2 — Content Generation Flow (y = 164)
   {
     id: 'amethyst-ground',
     label: 'Amethyst Grounding',
     sublabel: 'Context Assembly',
-    tooltip: 'Assembles Project Vault context and template schemas prior to executive document synthesis.',
-    x: 604,
-    y: 162,
-    w: 136,
-    h: 54,
+    tooltip:
+      'Assembles Project Vault context and template schemas prior to executive document synthesis.',
+    x: 718,
+    y: 164,
+    w: 158,
+    h: 56,
     flows: ['all', 'content'],
   },
   {
     id: 'opus',
     label: 'Claude Opus',
     sublabel: 'JSON Doc Spec',
-    tooltip: 'Generates validated JSON Document Specifications from grounded context for zero-hallucination rendering.',
-    x: 760,
-    y: 162,
-    w: 118,
-    h: 54,
+    tooltip:
+      'Generates validated JSON Document Specifications from grounded context for zero-hallucination rendering.',
+    x: 898,
+    y: 164,
+    w: 128,
+    h: 56,
     flows: ['all', 'content'],
   },
   {
     id: 'renderer',
     label: 'Deterministic Renderer',
     sublabel: 'PPTX · DOCX · XLSX',
-    tooltip: 'Deterministic Python engine compiling JSON Document Specs into branded PPTX, DOCX, and XLSX deliverables.',
-    x: 896,
-    y: 162,
-    w: 134,
-    h: 54,
+    tooltip:
+      'Deterministic Python engine compiling JSON Document Specs into branded PPTX, DOCX, and XLSX deliverables.',
+    x: 1048,
+    y: 164,
+    w: 154,
+    h: 56,
     flows: ['all', 'content'],
   },
   {
     id: 's3-output',
     label: 'Amazon S3',
     sublabel: 'Presigned URLs',
-    tooltip: 'Stores generated executive deliverables and issues time-bound S3 Presigned URLs for secure download.',
-    x: 1046,
-    y: 162,
-    w: 64,
-    h: 54,
+    tooltip:
+      'Stores generated executive deliverables and issues time-bound S3 Presigned URLs for secure download.',
+    x: 1220,
+    y: 164,
+    w: 106,
+    h: 56,
     flows: ['all', 'content', 'response'],
   },
 
-  // Lane 3 — Project Vault Flow
+  // Lane 3 — Project Vault Flow (y = 292)
   {
     id: 'sharepoint',
     label: 'File Upload / SharePoint',
-    sublabel: 'Graph API',
-    tooltip: 'Ingests project artifacts via direct upload or Microsoft Graph API from enterprise SharePoint sites.',
-    x: 564,
-    y: 288,
-    w: 142,
-    h: 54,
+    sublabel: 'Microsoft Graph API',
+    tooltip:
+      'Ingests project artifacts via direct upload or Microsoft Graph API from enterprise SharePoint sites.',
+    x: 682,
+    y: 292,
+    w: 166,
+    h: 56,
     flows: ['all', 'vault'],
   },
   {
@@ -175,157 +187,121 @@ const JCM_NODES: JcmNode[] = [
     label: 'Amazon S3',
     sublabel: 'Vault Ingestion',
     tooltip: 'Encrypted S3 landing zone triggering event-driven document extraction pipelines.',
-    x: 724,
-    y: 288,
-    w: 108,
-    h: 54,
+    x: 870,
+    y: 292,
+    w: 126,
+    h: 56,
     flows: ['all', 'vault'],
   },
   {
     id: 'bedrock-extract',
     label: 'Lambda + Bedrock',
-    sublabel: 'Extraction',
-    tooltip: 'Serverless Lambda + Amazon Bedrock pipeline extracting structured entities and embeddings.',
-    x: 850,
-    y: 288,
-    w: 122,
-    h: 54,
+    sublabel: 'Entity Extraction',
+    tooltip:
+      'Serverless Lambda + Amazon Bedrock pipeline extracting structured entities and embeddings.',
+    x: 1018,
+    y: 292,
+    w: 146,
+    h: 56,
     flows: ['all', 'vault'],
   },
   {
     id: 'rds',
     label: 'PostgreSQL (RDS)',
     sublabel: 'Project Vault',
-    tooltip: 'Relational + contextual Project Vault on Amazon RDS backing grounded enterprise agent queries.',
-    x: 990,
-    y: 288,
-    w: 120,
-    h: 54,
+    tooltip:
+      'Relational + contextual Project Vault on Amazon RDS backing grounded enterprise agent queries.',
+    x: 1186,
+    y: 292,
+    w: 140,
+    h: 56,
     flows: ['all', 'vault'],
   },
 
-  // Async Response & Feedback Loop
+  // Async Response & Feedback Loop (y = 420)
   {
     id: 'dynamodb',
     label: 'DynamoDB',
     sublabel: 'Async Job Status',
-    tooltip: 'Tracks asynchronous multi-agent job states, intermediate progress, and S3 deliverable pointers.',
-    x: 760,
-    y: 416,
-    w: 134,
-    h: 54,
+    tooltip:
+      'Tracks asynchronous multi-agent job states, intermediate progress, and S3 deliverable pointers.',
+    x: 898,
+    y: 420,
+    w: 154,
+    h: 56,
     flows: ['all', 'response'],
   },
   {
     id: 'polling',
     label: 'Frontend Polling',
     sublabel: 'Human-in-the-Loop',
-    tooltip: 'Non-blocking Angular SPA polling loop enabling Human-in-the-Loop review and deliverable download.',
-    x: 306,
-    y: 416,
-    w: 134,
-    h: 54,
+    tooltip:
+      'Non-blocking Angular SPA polling loop enabling Human-in-the-Loop review and deliverable download.',
+    x: 364,
+    y: 420,
+    w: 154,
+    h: 56,
     flows: ['all', 'response'],
   },
 ];
 
 const JCM_EDGES: JcmEdge[] = [
   // Ingress Spine
-  { id: 'spa-apigw', d: 'M 146 127 L 164 127', flows: ['all', 'info', 'content'], dur: '1.6s' },
-  { id: 'apigw-lambda', d: 'M 288 127 L 306 127', flows: ['all', 'info', 'content'], dur: '1.6s' },
-  { id: 'lambda-haiku', d: 'M 434 127 L 452 127', flows: ['all', 'info', 'content'], dur: '1.6s' },
+  { id: 'spa-apigw', d: 'M 174 128 L 196 128', flows: ['all', 'info', 'content'], dur: '1.6s' },
+  { id: 'apigw-lambda', d: 'M 342 128 L 364 128', flows: ['all', 'info', 'content'], dur: '1.6s' },
+  { id: 'lambda-haiku', d: 'M 514 128 L 536 128', flows: ['all', 'info', 'content'], dur: '1.6s' },
 
   // Lane 1 — Info Flow
   {
     id: 'haiku-amethyst-orch',
-    d: 'M 576 116 C 590 116, 590 61, 604 61',
+    d: 'M 682 116 C 700 116, 700 62, 718 62',
     flows: ['all', 'info'],
     dur: '2.1s',
   },
-  {
-    id: 'orch-agents',
-    d: 'M 740 61 L 760 61',
-    flows: ['all', 'info'],
-    dur: '1.6s',
-  },
-  {
-    id: 'agents-grounded',
-    d: 'M 894 61 L 914 61',
-    flows: ['all', 'info'],
-    dur: '1.6s',
-  },
+  { id: 'orch-agents', d: 'M 876 62 L 898 62', flows: ['all', 'info'], dur: '1.6s' },
+  { id: 'agents-grounded', d: 'M 1052 62 L 1074 62', flows: ['all', 'info'], dur: '1.6s' },
 
   // Lane 2 — Content Gen Flow
   {
     id: 'haiku-amethyst-ground',
-    d: 'M 576 138 C 590 138, 590 189, 604 189',
+    d: 'M 682 140 C 700 140, 700 192, 718 192',
     flows: ['all', 'content'],
     dur: '2.1s',
   },
-  {
-    id: 'ground-opus',
-    d: 'M 740 189 L 760 189',
-    flows: ['all', 'content'],
-    dur: '1.6s',
-  },
-  {
-    id: 'opus-renderer',
-    d: 'M 878 189 L 896 189',
-    flows: ['all', 'content'],
-    dur: '1.6s',
-  },
-  {
-    id: 'renderer-s3',
-    d: 'M 1030 189 L 1046 189',
-    flows: ['all', 'content'],
-    dur: '1.6s',
-  },
+  { id: 'ground-opus', d: 'M 876 192 L 898 192', flows: ['all', 'content'], dur: '1.6s' },
+  { id: 'opus-renderer', d: 'M 1026 192 L 1048 192', flows: ['all', 'content'], dur: '1.6s' },
+  { id: 'renderer-s3', d: 'M 1202 192 L 1220 192', flows: ['all', 'content'], dur: '1.6s' },
 
   // Lane 3 — Project Vault Flow
-  {
-    id: 'sp-s3vault',
-    d: 'M 706 315 L 724 315',
-    flows: ['all', 'vault'],
-    dur: '1.7s',
-  },
-  {
-    id: 's3vault-bedrock',
-    d: 'M 832 315 L 850 315',
-    flows: ['all', 'vault'],
-    dur: '1.7s',
-  },
-  {
-    id: 'bedrock-rds',
-    d: 'M 972 315 L 990 315',
-    flows: ['all', 'vault'],
-    dur: '1.7s',
-  },
+  { id: 'sp-s3vault', d: 'M 848 320 L 870 320', flows: ['all', 'vault'], dur: '1.7s' },
+  { id: 's3vault-bedrock', d: 'M 996 320 L 1018 320', flows: ['all', 'vault'], dur: '1.7s' },
+  { id: 'bedrock-rds', d: 'M 1164 320 L 1186 320', flows: ['all', 'vault'], dur: '1.7s' },
 
   // Async Response & Feedback Loop (Dashed)
   {
     id: 'grounded-dynamo',
-    d: 'M 979 88 C 979 130, 1078 120, 1078 245 C 1078 395, 920 443, 894 443',
+    d: 'M 1149 90 C 1149 125, 1273 115, 1273 255 C 1273 405, 1082 448, 1052 448',
     flows: ['all', 'response', 'info'],
     dashed: true,
     dur: '3.6s',
   },
   {
     id: 's3out-dynamo',
-    d: 'M 1078 216 C 1078 380, 960 443, 894 443',
+    d: 'M 1273 220 C 1273 390, 1110 448, 1052 448',
     flows: ['all', 'response', 'content'],
     dashed: true,
     dur: '3.0s',
   },
   {
     id: 'dynamo-polling',
-    d: 'M 760 443 L 440 443',
+    d: 'M 898 448 L 518 448',
     flows: ['all', 'response'],
     dashed: true,
     dur: '2.6s',
   },
   {
     id: 'polling-spa',
-    d: 'M 306 443 C 120 443, 80 340, 80 154',
+    d: 'M 364 448 C 145 448, 95 345, 95 156',
     flows: ['all', 'response'],
     dashed: true,
     dur: '2.8s',
@@ -379,14 +355,14 @@ export function JcmArchitectureDiagram() {
       {/* Multi-Lane SVG Architecture */}
       <div className="relative overflow-x-auto pb-2">
         <svg
-          viewBox="0 0 1120 500"
-          className="h-auto min-w-[880px] w-full select-none"
+          viewBox="0 0 1340 505"
+          className="h-auto min-w-[960px] w-full select-none"
           role="img"
           aria-label="J&CM Orchestrator AWS serverless multi-agent system architecture"
         >
           {/* Subtle Lane Labels */}
           <text
-            x="604"
+            x="718"
             y="22"
             fill="var(--text-secondary)"
             fontSize="9"
@@ -397,8 +373,8 @@ export function JcmArchitectureDiagram() {
             LANE 01 · INFORMATION FLOW
           </text>
           <text
-            x="604"
-            y="150"
+            x="718"
+            y="152"
             fill="var(--text-secondary)"
             fontSize="9"
             fontFamily="JetBrains Mono, monospace"
@@ -408,8 +384,8 @@ export function JcmArchitectureDiagram() {
             LANE 02 · CONTENT GENERATION FLOW
           </text>
           <text
-            x="564"
-            y="276"
+            x="682"
+            y="280"
             fill="var(--text-secondary)"
             fontSize="9"
             fontFamily="JetBrains Mono, monospace"
@@ -419,8 +395,8 @@ export function JcmArchitectureDiagram() {
             LANE 03 · PROJECT VAULT (KNOWLEDGE INGESTION)
           </text>
           <text
-            x="460"
-            y="404"
+            x="550"
+            y="408"
             fill="var(--text-secondary)"
             fontSize="9"
             fontFamily="JetBrains Mono, monospace"
@@ -495,7 +471,7 @@ export function JcmArchitectureDiagram() {
                   y="24"
                   textAnchor="middle"
                   fill="var(--text-primary)"
-                  fontSize="10.5"
+                  fontSize="10.2"
                   fontWeight="600"
                   fontFamily="Plus Jakarta Sans, sans-serif"
                 >
@@ -503,10 +479,10 @@ export function JcmArchitectureDiagram() {
                 </text>
                 <text
                   x={node.w / 2}
-                  y="40"
+                  y="41"
                   textAnchor="middle"
                   fill="var(--text-secondary)"
-                  fontSize="8.2"
+                  fontSize="7.6"
                   fontFamily="JetBrains Mono, monospace"
                 >
                   {node.sublabel}

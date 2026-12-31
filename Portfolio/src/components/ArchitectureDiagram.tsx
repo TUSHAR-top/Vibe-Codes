@@ -86,7 +86,7 @@ export function ArchitectureDiagram({ nodes, edges }: ArchitectureDiagramProps) 
                   y="27"
                   textAnchor="middle"
                   fill="var(--text-primary)"
-                  fontSize="11.5"
+                  fontSize="10.2"
                   fontWeight="600"
                   fontFamily="Plus Jakarta Sans, sans-serif"
                 >
@@ -98,7 +98,7 @@ export function ArchitectureDiagram({ nodes, edges }: ArchitectureDiagramProps) 
                     y="44"
                     textAnchor="middle"
                     fill="var(--text-secondary)"
-                    fontSize="9.5"
+                    fontSize="8.2"
                     fontFamily="JetBrains Mono, monospace"
                   >
                     {node.sublabel}

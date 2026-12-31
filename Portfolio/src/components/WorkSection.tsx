@@ -8,6 +8,7 @@ import {
   ProjectCategory,
 } from '../data/portfolioData';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
+import { ClientBriefArchitectureDiagram } from './ClientBriefArchitectureDiagram';
 import { JcmArchitectureDiagram } from './JcmArchitectureDiagram';
 
 export function WorkSection() {
@@ -183,6 +184,8 @@ export function WorkSection() {
 
                         {project.diagramType === 'jcm-orchestrator' ? (
                           <JcmArchitectureDiagram />
+                        ) : project.diagramType === 'clientbrief-ai' ? (
+                          <ClientBriefArchitectureDiagram />
                         ) : (
                           project.diagram && (
                             <ArchitectureDiagram
