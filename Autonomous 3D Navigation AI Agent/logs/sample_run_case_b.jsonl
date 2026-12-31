@@ -1,0 +1,31 @@
+{"ts": "2026-12-14T14:38:55.303064+00:00", "event": "run_start", "scene_id": "A", "request": "Use case B obstacles and limit altitude to 4 m.", "provider": "mock"}
+{"ts": "2026-12-14T14:38:55.304014+00:00", "event": "llm_call", "iteration": 1, "attempts": 0}
+{"ts": "2026-12-14T14:38:55.305293+00:00", "event": "llm_message", "iteration": 1, "has_content": false, "tool_calls": ["update_constraints"]}
+{"ts": "2026-12-14T14:38:55.306290+00:00", "event": "tool_call", "tool": "update_constraints", "arguments": "{\"obstacles_from_case\": \"B\", \"max_altitude\": 4.0, \"preference\": \"shortest\"}"}
+{"ts": "2026-12-14T14:38:55.332635+00:00", "event": "tool_result", "tool": "update_constraints", "result": {"ok": true, "changed": ["preference", "max_altitude", "obstacles_from_case"], "scene_id": "B", "constraints": {"start": [1.0, 5.0, 2.0], "goal": [9.0, 5.0, 2.0], "max_altitude": 4.0, "max_distance": 30.0, "clearance": 0.5, "obstacle_ids": ["O1", "O2"]}, "preference": "shortest"}}
+{"ts": "2026-12-14T14:38:55.360180+00:00", "event": "llm_call", "iteration": 2, "attempts": 0}
+{"ts": "2026-12-14T14:38:55.361788+00:00", "event": "llm_message", "iteration": 2, "has_content": false, "tool_calls": ["generate_routes"]}
+{"ts": "2026-12-14T14:38:55.362782+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": "{\"strategy\": \"direct\"}"}
+{"ts": "2026-12-14T14:38:55.366905+00:00", "event": "validation", "attempt": 1, "strategy": "direct", "valid": false, "length_m": 8.0, "min_clearance_m": 0.0, "failed_checks": ["obstacle_clearance"], "structural_errors": []}
+{"ts": "2026-12-14T14:38:55.367928+00:00", "event": "tool_result", "tool": "generate_routes", "result": {"ok": true, "strategy": "direct", "attempts_used": 1, "attempts_remaining": 11, "generated_count": 1, "newly_valid": 0, "newly_rejected": 1, "failure_reasons": ["obstacle_clearance"], "blocking_obstacles": ["O1"], "distinct_selected_count": 0, "selected_summary": []}}
+{"ts": "2026-12-14T14:38:55.368764+00:00", "event": "llm_call", "iteration": 3, "attempts": 1}
+{"ts": "2026-12-14T14:38:55.369710+00:00", "event": "llm_message", "iteration": 3, "has_content": false, "tool_calls": ["prove_infeasible"]}
+{"ts": "2026-12-14T14:38:55.370567+00:00", "event": "tool_call", "tool": "prove_infeasible", "arguments": "{}"}
+{"ts": "2026-12-14T14:38:55.373027+00:00", "event": "tool_result", "tool": "prove_infeasible", "result": {"ok": true, "infeasible": false, "reason": "No mathematical infeasibility proof found."}}
+{"ts": "2026-12-14T14:38:55.374077+00:00", "event": "llm_call", "iteration": 4, "attempts": 1}
+{"ts": "2026-12-14T14:38:55.375065+00:00", "event": "llm_message", "iteration": 4, "has_content": false, "tool_calls": ["generate_routes"]}
+{"ts": "2026-12-14T14:38:55.375943+00:00", "event": "tool_call", "tool": "generate_routes", "arguments": "{\"strategy\": \"shortest_paths\", \"params\": {}}"}
+{"ts": "2026-12-14T14:38:55.452406+00:00", "event": "validation", "attempt": 2, "strategy": "shortest_paths", "valid": true, "length_m": 10.071, "min_clearance_m": 0.5, "failed_checks": [], "structural_errors": []}
+{"ts": "2026-12-14T14:38:55.453281+00:00", "event": "validation", "attempt": 2, "strategy": "shortest_paths", "valid": true, "length_m": 10.071, "min_clearance_m": 0.5, "failed_checks": [], "structural_errors": []}
+{"ts": "2026-12-14T14:38:55.453881+00:00", "event": "validation", "attempt": 2, "strategy": "shortest_paths", "valid": true, "length_m": 11.124, "min_clearance_m": 0.5, "failed_checks": [], "structural_errors": []}
+{"ts": "2026-12-14T14:38:55.532338+00:00", "event": "tool_result", "tool": "generate_routes", "result": {"ok": true, "strategy": "shortest_paths", "attempts_used": 2, "attempts_remaining": 10, "generated_count": 3, "newly_valid": 3, "newly_rejected": 0, "failure_reasons": [], "blocking_obstacles": [], "distinct_selected_count": 3, "selected_summary": [{"id": "R1", "rank": 1, "length_m": 10.071, "min_clearance_m": 0.5}, {"id": "R2", "rank": 2, "length_m": 10.071, "min_clearance_m": 0.5}, {"id": "R3", "rank": 3, "length_m": 11.124, "min_clearance_m": 0.5}]}}
+{"ts": "2026-12-14T14:38:55.533300+00:00", "event": "llm_call", "iteration": 5, "attempts": 2}
+{"ts": "2026-12-14T14:38:55.534047+00:00", "event": "llm_message", "iteration": 5, "has_content": false, "tool_calls": ["select_and_rank"]}
+{"ts": "2026-12-14T14:38:55.534707+00:00", "event": "tool_call", "tool": "select_and_rank", "arguments": "{}"}
+{"ts": "2026-12-14T14:38:55.614837+00:00", "event": "tool_result", "tool": "select_and_rank", "result": {"ok": true, "preference": "shortest", "distinct_selected_count": 3, "routes": [{"id": "R1", "rank": 1, "length_m": 10.071, "min_clearance_m": 0.5}, {"id": "R2", "rank": 2, "length_m": 10.071, "min_clearance_m": 0.5}, {"id": "R3", "rank": 3, "length_m": 11.124, "min_clearance_m": 0.5}]}}
+{"ts": "2026-12-14T14:38:55.615757+00:00", "event": "llm_call", "iteration": 6, "attempts": 2}
+{"ts": "2026-12-14T14:38:55.616426+00:00", "event": "llm_message", "iteration": 6, "has_content": false, "tool_calls": ["finish"]}
+{"ts": "2026-12-14T14:38:55.616987+00:00", "event": "tool_call", "tool": "finish", "arguments": "{}"}
+{"ts": "2026-12-14T14:38:55.701896+00:00", "event": "decision_summary", "routes_found": 3, "attempts": 2, "proof": null, "explanation": "R1 is recommended (shortest preference): length 10.071 m, minimum clearance 0.500 m (3 distinct valid route(s) found in 2 attempt(s)). Alternatives: R2: 10.071 m / 0.500 m clearance, R3: 11.124 m / 0.500 m clearance. Rejected 1 invalid candidate(s) (e.g. obstacle_clearance)."}
+{"ts": "2026-12-14T14:38:55.702658+00:00", "event": "tool_result", "tool": "finish", "result": {"ok": true, "finished": true, "routes_found": 3, "explanation": "R1 is recommended (shortest preference): length 10.071 m, minimum clearance 0.500 m (3 distinct valid route(s) found in 2 attempt(s)). Alternatives: R2: 10.071 m / 0.500 m clearance, R3: 11.124 m / 0.500 m clearance. Rejected 1 invalid candidate(s) (e.g. obstacle_clearance)."}}
+{"ts": "2026-12-14T14:38:55.793003+00:00", "event": "final", "status": "ok", "recommended": "R1"}

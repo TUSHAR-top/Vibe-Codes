@@ -1,0 +1,12 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.key
+*.pem
+session.json
+*_prompt.md
+Vavetek_Submission.zip

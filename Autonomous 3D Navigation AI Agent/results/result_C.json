@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "scene_id": "C",
+  "request": "Find three routes and recommend the shortest.",
+  "status": "infeasible",
+  "preference": "shortest",
+  "constraints_applied": {
+    "start": [
+      1.0,
+      5.0,
+      2.0
+    ],
+    "goal": [
+      9.0,
+      5.0,
+      2.0
+    ],
+    "max_altitude": 9.0,
+    "max_distance": 30.0,
+    "clearance": 0.5,
+    "obstacle_ids": [
+      "wall"
+    ]
+  },
+  "routes": [],
+  "recommended_route_id": null,
+  "attempts": 1,
+  "max_attempts": 12,
+  "explanation": "Obstacle 'wall' (min=[4.0, 0.0, 0.0], max=[6.0, 10.0, 10.0]) separates start and goal across x=5.000 m; max clearance on the allowed cross-section is 0.000 m < required 0.5 m.",
+  "rejected_routes": [
+    {
+      "id": "X1",
+      "waypoints": [
+        [
+          1.0,
+          5.0,
+          2.0
+        ],
+        [
+          9.0,
+          5.0,
+          2.0
+        ]
+      ],
+      "failed_checks": [
+        "obstacle_clearance"
+      ]
+    }
+  ],
+  "shortfall": {
+    "kind": "proven",
+    "code": "WALL_SEPARATES_START_GOAL",
+    "reason": "Obstacle 'wall' (min=[4.0, 0.0, 0.0], max=[6.0, 10.0, 10.0]) separates start and goal across x=5.000 m; max clearance on the allowed cross-section is 0.000 m < required 0.5 m."
+  }
+}
