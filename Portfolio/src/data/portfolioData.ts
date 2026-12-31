@@ -425,7 +425,7 @@ export const CAREER_COMMITS: GitCommit[] = [
       'Orchestrated 10+ autonomous utility agents under a centralized Master Agent for enterprise Change Management.',
       'Shipped 7+ production REST APIs across Python, Node.js, and Angular serving internal enterprise workflows.',
       'Engineered AWS Bedrock + OpenSearch + Terraform RAG pipelines with validated JSON schemas and 120s API Gateway scaling.',
-      'Awarded OCEO Hackathon 1st Prize Golden Award and G.O.A.T of the Month for shipping Client Brief Drafter.',
+      'Awarded ACE AI Productivity Catalyst Award (FY26 Q4), OCEO Hackathon 1st Prize Golden Award, and G.O.A.T of the Month for shipping enterprise Agentic AI.',
     ],
   },
   {
@@ -571,28 +571,151 @@ export const STACK_CATEGORIES: StackCategory[] = [
   },
 ];
 
-export const CERTIFICATIONS_DATA = {
+export interface CredentialItem {
+  title: string;
+  issuer: string;
+  category: 'cloud' | 'ai-security' | 'honor';
+  badgeImage?: string;
+  certificateImage?: string;
+  verifyUrl?: string;
+  year?: string;
+  description?: string;
+}
+
+export const CERTIFICATIONS_DATA: {
+  honors: CredentialItem[];
+  cloudAndArch: CredentialItem[];
+  aiMlSecurity: CredentialItem[];
+} = {
   honors: [
-    '🏆 OCEO Hackathon 1st Prize Golden Award (Accenture)',
-    '🐐 G.O.A.T of the Month (Office of the CEO IT)',
-    '🎓 GATE Qualified (DS & AI)',
+    {
+      title: '⚡ ACE – AI Productivity Catalyst Award (Individual · FY26 Q4)',
+      issuer: 'Accenture Technology',
+      category: 'honor',
+      certificateImage: '/credentials/certs/ace-ai-productivity-catalyst.png',
+      year: 'FY26 Q4',
+      description:
+        'Received the Accenture Celebrates Excellence (ACE) AI Productivity Catalyst Award in the Individual Category for FY26 Q4, recognizing AI-enabled delivery and Agentic AI solutions that enhance productivity, improve cost to serve, boost internal efficiency, and drive time and cost savings at scale.',
+    },
+    {
+      title: '🏆 OCEO Hackathon 1st Prize Golden Award',
+      issuer: 'Accenture',
+      category: 'honor',
+      badgeImage: '/credentials/badges/oceo-hackathon.png',
+      certificateImage: '/credentials/certs/oceo-hackathon.png',
+      year: '2025',
+    },
+    {
+      title: '🐐 G.O.A.T of the Month',
+      issuer: 'Office of the CEO Accenture',
+      category: 'honor',
+      badgeImage: '/credentials/badges/goat-of-the-month.png',
+      certificateImage: '/credentials/certs/goat-of-the-month.png',
+      year: '2025',
+    },
+    {
+      title: '🎓 GATE Qualified (DS & AI)',
+      issuer: 'GATE',
+      category: 'honor',
+      badgeImage: '/credentials/badges/gate-ds-ai.png',
+      certificateImage: '/credentials/certs/gate-ds-ai.png',
+      year: '2024',
+    },
   ],
   cloudAndArch: [
-    { name: 'Anthropic Claude Certified Architect', issuer: 'Anthropic' },
-    { name: 'Google Professional Data Engineer', issuer: 'Google Cloud' },
-    { name: 'Google Associate Data Practitioner', issuer: 'Google Cloud' },
-    { name: 'CPS Gemini Enterprise Agent Dev/Deployment', issuer: 'Google' },
-    { name: 'Patent Laws for Engineers', issuer: 'NPTEL / IP' },
+    {
+      title: 'Anthropic Claude Certified Architect',
+      issuer: 'Anthropic',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/claude-architect.png',
+      certificateImage: '/credentials/certs/claude-architect.png',
+    },
+    {
+      title: 'Google Professional Data Engineer',
+      issuer: 'Google Cloud',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/gcp-data-engineer.png',
+      certificateImage: '/credentials/certs/gcp-data-engineer.png',
+    },
+    {
+      title: 'Google Associate Data Practitioner',
+      issuer: 'Google Cloud',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/gcp-associate-data.png',
+      certificateImage: '/credentials/certs/gcp-associate-data.png',
+    },
+    {
+      title: 'CPS Gemini Enterprise Agent Dev/Deployment',
+      issuer: 'Google',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/gemini-enterprise-agent.png',
+      certificateImage: '/credentials/certs/gemini-enterprise-agent.png',
+    },
+    {
+      title: 'Patent Laws for Engineers',
+      issuer: 'NPTEL / IP',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/patent-laws-engineers.png',
+      certificateImage: '/credentials/certs/patent-laws-engineers.png',
+    },
   ],
   aiMlSecurity: [
-    { name: 'Google Professional ML Engineer', issuer: 'Google Cloud' },
-    { name: 'Generative AI Leader', issuer: 'Google Cloud' },
-    { name: 'AWS Certified AI Practitioner', issuer: 'Amazon Web Services' },
-    { name: 'Microsoft AI Business Professional', issuer: 'Microsoft' },
-    { name: 'CyberOps Associate', issuer: 'Cisco' },
-    { name: 'Data Science for Engineers', issuer: 'NPTEL' },
-    { name: 'Industry 4.0 & IIoT', issuer: 'NPTEL' },
-    { name: 'Data Analytics', issuer: 'Certification' },
+    {
+      title: 'Google Professional ML Engineer',
+      issuer: 'Google Cloud',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/gcp-ml-engineer.png',
+      certificateImage: '/credentials/certs/gcp-ml-engineer.png',
+    },
+    {
+      title: 'Generative AI Leader',
+      issuer: 'Google Cloud',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/genai-leader.png',
+      certificateImage: '/credentials/certs/genai-leader.png',
+    },
+    {
+      title: 'AWS Certified AI Practitioner',
+      issuer: 'Amazon Web Services',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/aws-ai-practitioner.png',
+      certificateImage: '/credentials/certs/aws-ai-practitioner.png',
+    },
+    {
+      title: 'Microsoft AI Business Professional',
+      issuer: 'Microsoft',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/ms-ai-business.png',
+      certificateImage: '/credentials/certs/ms-ai-business.png',
+    },
+    {
+      title: 'CyberOps Associate',
+      issuer: 'Cisco',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/cyberops-associate.png',
+      certificateImage: '/credentials/certs/cyberops-associate.png',
+    },
+    {
+      title: 'Data Science for Engineers',
+      issuer: 'NPTEL',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/data-science-engineers.png',
+      certificateImage: '/credentials/certs/data-science-engineers.png',
+    },
+    {
+      title: 'Industry 4.0 & IIoT',
+      issuer: 'NPTEL',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/industry-4-iiot.png',
+      certificateImage: '/credentials/certs/industry-4-iiot.png',
+    },
+    {
+      title: 'Data Analytics',
+      issuer: 'Certification',
+      category: 'ai-security',
+      badgeImage: '/credentials/badges/data-analytics.png',
+      certificateImage: '/credentials/certs/data-analytics.png',
+    },
   ],
 };
 

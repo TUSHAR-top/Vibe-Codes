@@ -1,8 +1,9 @@
 import { FormEvent, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Check, Copy } from 'lucide-react';
-import { CERTIFICATIONS_DATA, CONTACT_DATA } from '../data/portfolioData';
+import { CONTACT_DATA } from '../data/portfolioData';
 import { useIstClock } from '../hooks/useIstClock';
+import { CertificationsSection } from './CertificationsSection';
 
 interface CertsAndContactProps {
   onCopyEmail: () => void;
@@ -96,76 +97,7 @@ export function CertsAndContactSection({ onCopyEmail, copiedEmail }: CertsAndCon
 
   return (
     <>
-      {/* Section 6: Certifications & Awards */}
-      <section id="certs" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.45 }}
-        >
-          <div className="flex items-center gap-3">
-            <span className="h-0.5 w-6" style={{ backgroundColor: 'var(--accent)' }} />
-            <span className="font-mono text-xs uppercase tracking-[0.08em] text-muted">
-              CREDENTIALS — VERIFIED IN THE CLOUD
-            </span>
-          </div>
-
-          <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-            <span className="text-ink">13+ certifications. </span>
-            <span className="text-muted">And a couple trophies.</span>
-          </h2>
-
-          {/* Featured Honors Banner */}
-          <div className="blueprint-border mt-8 flex flex-wrap items-center gap-3 rounded-2xl border border-hairline bg-surface p-4 sm:p-5">
-            {CERTIFICATIONS_DATA.honors.map((honor) => (
-              <span
-                key={honor}
-                className="blueprint-border rounded-full border border-hairline bg-paper px-3.5 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:border-accent"
-              >
-                {honor}
-              </span>
-            ))}
-          </div>
-
-          {/* Two-Column Certifications Grid */}
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
-            <div className="blueprint-border rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
-              <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-accent-text">
-                Cloud &amp; Architecture
-              </h3>
-              <ul className="divide-y divide-hairline">
-                {CERTIFICATIONS_DATA.cloudAndArch.map((cert) => (
-                  <li
-                    key={cert.name}
-                    className="flex items-center justify-between gap-3 py-3 text-sm transition-colors hover:text-accent-text"
-                  >
-                    <span className="font-medium text-ink">{cert.name}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-muted">{cert.issuer}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="blueprint-border rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
-              <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-accent-text">
-                AI, ML &amp; Security
-              </h3>
-              <ul className="divide-y divide-hairline">
-                {CERTIFICATIONS_DATA.aiMlSecurity.map((cert) => (
-                  <li
-                    key={cert.name}
-                    className="flex items-center justify-between gap-3 py-3 text-sm transition-colors hover:text-accent-text"
-                  >
-                    <span className="font-medium text-ink">{cert.name}</span>
-                    <span className="shrink-0 font-mono text-[11px] text-muted">{cert.issuer}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </motion.div>
-      </section>
+      <CertificationsSection />
 
       {/* Section 7A: Full-Width Infinite Kinetic Marquee */}
       <div className="marquee-wrapper my-8 overflow-hidden border-y border-hairline bg-surface py-5 select-none">
