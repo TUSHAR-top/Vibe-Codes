@@ -55,7 +55,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const HERO_DATA = {
-  availabilityBadge: 'Open to AI/ML, Agentic AI & Forward Deployed Engineering roles · Relocation: Yes',
+  availabilityBadge: 'Open to AI/ML,Gen AI, Agentic AI & FDE roles · Remote or relocation',
   firstName: 'Tushar',
   lastName: 'Agrawal',
   valuePropHighlight: 'I build AI agents that',
@@ -442,34 +442,40 @@ export const CAREER_COMMITS: GitCommit[] = [
 export interface WorkflowStep {
   id: string;
   title: string;
+  tools: string[];
   copy: string;
 }
 
 export const WORKFLOW_STEPS: WorkflowStep[] = [
   {
     id: '01',
-    title: 'Spec',
-    copy: "I define the brief: system boundaries, RBAC rules, latency budgets, and what 'done' looks like.",
+    title: 'Spec & Prototype',
+    tools: ['Figma', 'Stitch', 'AI Studio'],
+    copy: 'I map system boundaries, RBAC rules, and UI flows in Figma & Stitch, then rapidly stress-test prompts and structured outputs in Google AI Studio.',
   },
   {
     id: '02',
-    title: 'Antigravity',
-    copy: 'Spins up the architecture, wires full-stack boilerplate, and iterates fast inside my workspace.',
+    title: 'Agentic Build',
+    tools: ['Antigravity', 'GitHub Copilot'],
+    copy: 'Antigravity spins up the full-stack architecture and wires services fast while GitHub Copilot accelerates real-time iteration inside my editor.',
   },
   {
     id: '03',
-    title: 'Claude Code',
-    copy: 'Takes the deep refactors in parallel: edge-case tests, schema migrations, and pipeline hardening.',
+    title: 'Parallel Agents',
+    tools: ['Claude Code', 'Codex'],
+    copy: 'Claude Code and Codex run deep refactors in parallel—hardening RAG pipelines, writing edge-case tests, and migrating schemas on isolated branches.',
   },
   {
     id: '04',
-    title: 'Review',
-    copy: 'I read every diff. Agents write drafts; engineers own guardrails and outcomes.',
+    title: 'Audit & Guardrails',
+    tools: ['Human Review', 'Evals', 'RBAC'],
+    copy: 'I read every diff and trace every agent step. Agents write drafts; engineers own guardrails, grounding, and deterministic outcomes.',
   },
   {
     id: '05',
-    title: 'Ship',
-    copy: 'CI goes green, Terraform/Docker deploys cleanly, and I monitor latency in production.',
+    title: 'Forward Deploy',
+    tools: ['Terraform', 'Docker', 'CI/CD'],
+    copy: 'CI goes green, Terraform & Docker deploy cleanly, and I forward-deploy straight into production—iterating directly against real enterprise workflows.',
   },
 ];
 
@@ -553,6 +559,11 @@ export const STACK_CATEGORIES: StackCategory[] = [
     tools: [
       { name: 'Antigravity', exp: 'DAILY', tooltip: 'Levitating builds ✨', trick: 'levitate' },
       { name: 'Claude Code', exp: 'DAILY', tooltip: 'Parallel refactors' },
+      { name: 'Codex', exp: 'DAILY', tooltip: 'Isolated branch PRs' },
+      { name: 'GitHub Copilot', exp: 'DAILY', tooltip: 'In-editor pair dev ⚡' },
+      { name: 'Google AI Studio', exp: 'PROMPT', tooltip: 'Rapid JSON evals ✨', trick: 'sparkle' },
+      { name: 'Figma', exp: 'SPEC', tooltip: 'System & UI flows' },
+      { name: 'Stitch', exp: 'UI', tooltip: 'Instant UI wireframes' },
       { name: 'Power Automate', exp: 'PROD', tooltip: 'Enterprise triggers' },
       { name: 'Git', exp: 'DAILY', tooltip: 'git log --graph' },
       { name: 'VS Code', exp: 'DAILY', tooltip: 'Vim-mode ready' },
