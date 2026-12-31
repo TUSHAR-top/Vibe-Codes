@@ -362,7 +362,8 @@ export const PROJECTS: ProjectItem[] = [
       'Pytest',
     ],
     links: {
-      github: 'https://github.com/TUSHAR-top',
+      github:
+        'https://github.com/TUSHAR-top/Vibe-Codes/tree/d3e77d1cd13ea2758a409a2206d905181f86fc22/Autonomous%203D%20Navigation%20AI%20Agent',
     },
   },
 ];
