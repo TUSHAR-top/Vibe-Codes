@@ -10,6 +10,9 @@ import {
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { ClientBriefArchitectureDiagram } from './ClientBriefArchitectureDiagram';
 import { JcmArchitectureDiagram } from './JcmArchitectureDiagram';
+import { MarginPulseArchitectureDiagram } from './MarginPulseArchitectureDiagram';
+import { Nav3dArchitectureDiagram } from './Nav3dArchitectureDiagram';
+import { OceoBriefArchitectureDiagram } from './OceoBriefArchitectureDiagram';
 import { TechnoSpecArchitectureDiagram } from './TechnoSpecArchitectureDiagram';
 
 export function WorkSection() {
@@ -193,10 +196,16 @@ export function WorkSection() {
 
                         {project.diagramType === 'jcm-orchestrator' ? (
                           <JcmArchitectureDiagram />
+                        ) : project.diagramType === 'client-brief-drafter-oceo' ? (
+                          <OceoBriefArchitectureDiagram />
                         ) : project.diagramType === 'clientbrief-ai' ? (
                           <ClientBriefArchitectureDiagram />
                         ) : project.diagramType === 'technospec-ai' ? (
                           <TechnoSpecArchitectureDiagram />
+                        ) : project.diagramType === 'marginpulse-ai' ? (
+                          <MarginPulseArchitectureDiagram />
+                        ) : project.diagramType === 'nav-3d-agent' ? (
+                          <Nav3dArchitectureDiagram />
                         ) : (
                           project.diagram && (
                             <ArchitectureDiagram
