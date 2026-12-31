@@ -8,6 +8,7 @@ import {
   ProjectCategory,
 } from '../data/portfolioData';
 import { ArchitectureDiagram } from './ArchitectureDiagram';
+import { JcmArchitectureDiagram } from './JcmArchitectureDiagram';
 
 export function WorkSection() {
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
@@ -180,11 +181,15 @@ export function WorkSection() {
                           ))}
                         </ul>
 
-                        {project.diagram && (
-                          <ArchitectureDiagram
-                            nodes={project.diagram.nodes}
-                            edges={project.diagram.edges}
-                          />
+                        {project.diagramType === 'jcm-orchestrator' ? (
+                          <JcmArchitectureDiagram />
+                        ) : (
+                          project.diagram && (
+                            <ArchitectureDiagram
+                              nodes={project.diagram.nodes}
+                              edges={project.diagram.edges}
+                            />
+                          )
                         )}
 
                         <div className="mt-5 flex flex-wrap items-center justify-between gap-4">

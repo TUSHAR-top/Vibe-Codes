@@ -111,6 +111,7 @@ export interface ProjectItem {
   defaultOpen?: boolean;
   previewTag: string;
   previewMetric: string;
+  diagramType?: 'jcm-orchestrator';
   links?: {
     demo?: string;
     github?: string;
@@ -133,79 +134,38 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: '01',
     title: 'J&CM Orchestrator',
-    domain: 'Accenture · Multi-Agent',
+    domain: 'Accenture · AWS Serverless Multi-Agent AI',
     year: '2026',
     categories: ['Enterprise', 'Agentic AI'],
     defaultOpen: true,
-    previewTag: '10+ AGENTS · BEDROCK',
-    previewMetric: '120s API GW · IaC',
+    previewTag: 'AWS SERVERLESS · MULTI-AGENT',
+    previewMetric: 'BEDROCK · CLAUDE · AMETHYST',
+    diagramType: 'jcm-orchestrator',
     summary:
-      'An enterprise multi-agent orchestration engine where a centralized Master Agent routes intents and coordinates 10+ autonomous utility agents across Change Management workflows.',
+      'Enterprise-grade, AWS serverless multi-agent Generative AI platform enabling intelligent change management, automated executive deliverable generation (PPTX/DOCX/XLSX), and contextual project knowledge orchestration.',
     bullets: [
-      'Architected Master-to-Utility agent orchestration using Amethyst Studio and structured prompt engineering.',
-      'Engineered AWS-native RAG & Vector Search pipelines (Amazon Bedrock, Lambda, DynamoDB, S3, OpenSearch, Terraform) ingesting unstructured docs into validated JSON schemas.',
-      'Elevated AWS API Gateway execution timeouts from 30s to 120s via quota scaling, eliminating request drops on heavy agent inference.',
+      'Architected an asynchronous, serverless AWS backend (API Gateway HTTP API v2, Python 3.13 ARM64 Lambdas, DynamoDB job tracking, S3 Presigned URLs) secured via Microsoft Entra ID (OAuth 2.0, SSO, JWT, RBAC, OBO), IAM, and AWS Secrets Manager.',
+      'Engineered a multi-agent orchestration layer using Amethyst Studio (CM Plus Enablement Orchestrator) with Claude Haiku 4.5 for intent classification and Claude Opus for grounded JSON Document Specification generation feeding a deterministic PPTX/DOCX/XLSX renderer.',
+      'Built the Project Vault ingestion pipeline (S3 → Lambda → Amazon Bedrock extraction → PostgreSQL on Amazon RDS) with SharePoint & Microsoft Graph API integration, plus Human-in-the-Loop async polling via DynamoDB.',
+      'Provisioned infrastructure using CIO-Certified Terraform modules, Azure DevOps Pipelines, and Amazon CloudWatch observability; scaled AWS API Gateway timeouts from 30s to 120s for heavy agent inference.',
     ],
     stack: [
+      'Angular SPA',
+      'Python 3.13',
+      'AWS Lambda (ARM64)',
+      'API Gateway v2',
       'Amazon Bedrock',
-      'Python',
-      'AWS Lambda',
-      'OpenSearch',
+      'Claude Opus & Haiku 4.5',
+      'Amethyst Studio',
       'DynamoDB',
+      'PostgreSQL (RDS)',
+      'Amazon S3',
+      'Entra ID (SSO/RBAC/OBO)',
+      'SharePoint / Graph API',
       'Terraform',
-      'API Gateway',
+      'Azure DevOps',
+      'CloudWatch',
     ],
-    diagram: {
-      nodes: [
-        {
-          id: 'intent',
-          label: 'User Intent',
-          sublabel: 'API GW (120s)',
-          tooltip: 'Ingress via scaled AWS API Gateway with 120s timeout quota for deep inference.',
-          x: 95,
-          y: 130,
-        },
-        {
-          id: 'master',
-          label: 'Master Agent',
-          sublabel: 'Amethyst Studio',
-          tooltip: 'Central router decomposing J&CM intents into deterministic tool & agent calls.',
-          x: 290,
-          y: 130,
-        },
-        {
-          id: 'rag',
-          label: 'Bedrock + OpenSearch',
-          sublabel: 'Vector RAG',
-          tooltip: 'Retrieves grounded enterprise chunks from S3-backed OpenSearch indexes.',
-          x: 505,
-          y: 62,
-        },
-        {
-          id: 'utility',
-          label: '10+ Utility Agents',
-          sublabel: 'AWS Lambda',
-          tooltip: 'Autonomous specialist agents executing Change Management sub-workflows.',
-          x: 505,
-          y: 198,
-        },
-        {
-          id: 'output',
-          label: 'Validated JSON',
-          sublabel: 'DynamoDB State',
-          tooltip: 'Schema-validated output persisted cleanly in DynamoDB with full audit trace.',
-          x: 705,
-          y: 130,
-        },
-      ],
-      edges: [
-        { from: 'intent', to: 'master' },
-        { from: 'master', to: 'rag' },
-        { from: 'master', to: 'utility' },
-        { from: 'rag', to: 'output' },
-        { from: 'utility', to: 'output' },
-      ],
-    },
   },
   {
     id: '02',
