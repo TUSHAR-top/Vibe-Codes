@@ -624,6 +624,13 @@ export const CERTIFICATIONS_DATA: {
   ],
   cloudAndArch: [
     {
+      title: 'Gemini Ent. Forward Deployed Engineer',
+      issuer: 'Google Cloud',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/fde.png',
+      certificateImage: '/credentials/certs/fde.png',
+    },
+    {
       title: 'Anthropic Claude Certified Architect',
       issuer: 'Anthropic',
       category: 'cloud',
@@ -657,6 +664,20 @@ export const CERTIFICATIONS_DATA: {
       category: 'cloud',
       badgeImage: '/credentials/badges/patent-laws-engineers.png',
       certificateImage: '/credentials/certs/patent-laws-engineers.png',
+    },
+    {
+      title: 'Course on Computer Concepts (CCC)',
+      issuer: 'NIELIT',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/ccc.png',
+      certificateImage: '/credentials/certs/ccc.png',
+    },
+    { 
+      title: 'NPTEL DISCIPLINE STAR',
+      issuer: 'NPTEL / IIT Madras',
+      category: 'cloud',
+      badgeImage: '/credentials/badges/star.png',
+      certificateImage: '/credentials/certs/star.png',
     },
   ],
   aiMlSecurity: [
