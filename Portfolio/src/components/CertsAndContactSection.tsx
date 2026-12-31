@@ -31,22 +31,35 @@ export function CertsAndContactSection({ onCopyEmail, copiedEmail }: CertsAndCon
     setSubmitting(true);
     setStatusMsg(null);
 
-    if (CONTACT_DATA.formEndpoint) {
+    if (CONTACT_DATA.formEndpoint && CONTACT_DATA.web3formsAccessKey) {
       try {
         const res = await fetch(CONTACT_DATA.formEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ name, email, company, message }),
+          body: JSON.stringify({
+            access_key: CONTACT_DATA.web3formsAccessKey,
+            subject: `[tusharagrawal.ai] ${company ? `${company} — ` : ''}Message from ${name}`,
+            from_name: name,
+            name,
+            email,
+            company,
+            message,
+          }),
         });
-        if (res.ok) {
-          setStatusMsg('Message received! I will get back to you shortly.');
+        const data = (await res.json()) as { success?: boolean; message?: string };
+        if (res.ok && data.success) {
+          setStatusMsg('Message sent! I will get back to you shortly.');
           setName('');
           setEmail('');
           setCompany('');
           setMessage('');
+          setHumanChecked(false);
           setSubmitting(false);
           return;
         }
+        setStatusMsg(data.message || 'Could not send message. Please try again.');
+        setSubmitting(false);
+        return;
       } catch {
         // Fall through to mailto fallback message
       }

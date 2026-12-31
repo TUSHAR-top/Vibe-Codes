@@ -604,6 +604,7 @@ export const CONTACT_DATA = {
   linkedin: 'https://www.linkedin.com/in/tushar-agrawal-29516320a/',
   credly: 'https://www.credly.com/users/tushar-agrawal.6f7d0172/badges/credly',
   resumeUrl: '/resume.pdf',
-  // Optional Formspree / Web3Forms endpoint. Leave empty to use built-in toast + mailto fallback.
-  formEndpoint: '',
+  // Web3Forms public access key (set VITE_WEB3FORMS_ACCESS_KEY in .env / Render env vars)
+  web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY ?? '',
+  formEndpoint: 'https://api.web3forms.com/submit',
 };
