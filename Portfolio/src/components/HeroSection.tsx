@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { CONTACT_DATA, HERO_DATA } from '../data/portfolioData';
 import { useIstClock } from '../hooks/useIstClock';
-import { MagneticDotMatrix } from './MagneticDotMatrix';
 
 interface HeroSectionProps {
   onOpenPalette: () => void;
@@ -65,6 +64,52 @@ function KpiCounter({
 
 export function HeroSection({ onOpenPalette }: HeroSectionProps) {
   const istTime = useIstClock();
+  const shouldReduceMotion = useReducedMotion();
+  const phrases = HERO_DATA.valuePropPhrases;
+
+  const [phraseIndex, setPhraseIndex] = useState(0);
+  const [charCount, setCharCount] = useState(phrases[0].length);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentPhrase = phrases[phraseIndex];
+
+    if (shouldReduceMotion) {
+      setCharCount(currentPhrase.length);
+      const id = window.setTimeout(() => {
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      }, 2800);
+      return () => window.clearTimeout(id);
+    }
+
+    let delay = 45;
+
+    if (!isDeleting && charCount === currentPhrase.length) {
+      // Pause on completed phrase before deleting
+      delay = 2000;
+      const id = window.setTimeout(() => setIsDeleting(true), delay);
+      return () => window.clearTimeout(id);
+    }
+
+    if (isDeleting && charCount === 0) {
+      // Move to next phrase and start typing
+      delay = 220;
+      const id = window.setTimeout(() => {
+        setIsDeleting(false);
+        setPhraseIndex((prev) => (prev + 1) % phrases.length);
+      }, delay);
+      return () => window.clearTimeout(id);
+    }
+
+    delay = isDeleting ? 26 : 46;
+    const id = window.setTimeout(() => {
+      setCharCount((prev) => prev + (isDeleting ? -1 : 1));
+    }, delay);
+
+    return () => window.clearTimeout(id);
+  }, [charCount, isDeleting, phraseIndex, phrases, shouldReduceMotion]);
+
+  const displayedText = phrases[phraseIndex].slice(0, charCount);
 
   return (
     <section id="index" className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
@@ -84,72 +129,79 @@ export function HeroSection({ onOpenPalette }: HeroSectionProps) {
           </span>
         </div>
 
-        {/* Two-Column Hero Header */}
-        <div className="mt-8 grid items-center gap-8 lg:grid-cols-[1.25fr_0.9fr]">
-          <div>
-            <h1 className="font-display text-[3.25rem] font-extrabold leading-[0.94] tracking-[-0.04em] text-ink sm:text-7xl lg:text-[5.25rem]">
-              {HERO_DATA.firstName}
-              <br />
-              {HERO_DATA.lastName}
-              <span style={{ color: 'var(--accent)' }}>.</span>
-            </h1>
+        {/* Clean Single-Column Hero Header */}
+        <div className="mt-8 max-w-4xl">
+          <h1 className="font-display text-[3.25rem] font-extrabold leading-[0.94] tracking-[-0.04em] text-ink sm:text-7xl lg:text-[5.25rem]">
+            {HERO_DATA.firstName}
+            <br />
+            {HERO_DATA.lastName}
+            <span
+              aria-hidden="true"
+              className="keep-round ml-1 inline-block h-[0.17em] w-[0.17em] rounded-full align-baseline"
+              style={{ backgroundColor: 'var(--accent)' }}
+            />
+            <span className="sr-only">.</span>
+          </h1>
 
-            <div className="mt-6 space-y-1 font-display text-xl font-semibold tracking-tight sm:text-2xl">
-              <p className="text-ink">
-                {HERO_DATA.valuePropHighlight}{' '}
-                <span className="text-accent-text">{HERO_DATA.valuePropAccent}</span>
-              </p>
-              <p className="text-muted">{HERO_DATA.valuePropSecondary}</p>
-            </div>
-
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">
-              AI-ML Full Stack Developer shipping enterprise multi-agent systems, RAG pipelines,
-              and full-stack automation under the Office of the CEO &amp; J&amp;CM team at{' '}
-              <strong className="font-semibold text-ink">Accenture</strong>. Obsessed with
-              deterministic guardrails, clean latency, and shipping production AI that actually
-              holds up.
+          <div className="mt-6 space-y-1 font-display text-xl font-semibold tracking-tight sm:text-2xl">
+            <p className="min-h-[1.35em] leading-[1.35] text-ink">
+              <span>{HERO_DATA.valuePropHighlight} </span>
+              <span className="text-accent-text">{displayedText}</span>
+              {!shouldReduceMotion && (
+                <motion.span
+                  aria-hidden="true"
+                  animate={{ opacity: [1, 0, 1] }}
+                  transition={{ duration: 0.85, repeat: Infinity, ease: 'linear' }}
+                  className="ml-0.5 inline-block h-[1em] w-[2.5px] translate-y-[0.12em] align-baseline"
+                  style={{ backgroundColor: 'var(--accent)' }}
+                />
+              )}
             </p>
-
-            {/* CTA Row */}
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#work"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-paper transition-colors hover:bg-accent hover:text-[#111111]"
-              >
-                <span>See the work</span>
-                <ArrowDownRight className="h-3.5 w-3.5" />
-              </a>
-
-              <a
-                href="#certs"
-                className="blueprint-border inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-ink transition-colors hover:border-ink"
-              >
-                <span>Certifications</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-
-              <a
-                href={CONTACT_DATA.resumeUrl}
-                download="Tushar_Agrawal_Resume.pdf"
-                className="blueprint-border inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-ink transition-colors hover:border-ink"
-              >
-                <span>Résumé</span>
-                <Download className="h-3.5 w-3.5" />
-              </a>
-
-              <button
-                type="button"
-                onClick={onOpenPalette}
-                className="blueprint-border inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-3.5 py-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-ink"
-              >
-                ⌘ K
-              </button>
-            </div>
+            <p className="leading-[1.35] text-muted">{HERO_DATA.valuePropSecondary}</p>
           </div>
 
-          {/* Right Magnetic Dot-Matrix Field */}
-          <div className="flex justify-start lg:justify-end">
-            <MagneticDotMatrix />
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted sm:text-[17px]">
+            AI-ML Full Stack Developer shipping enterprise multi-agent systems, RAG pipelines,
+            and full-stack automation under the Office of the CEO &amp; J&amp;CM team at{' '}
+            <strong className="font-semibold text-ink">Accenture</strong>. Obsessed with
+            deterministic guardrails, clean latency, and shipping production AI that actually
+            holds up.
+          </p>
+
+          {/* CTA Row */}
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-paper transition-colors hover:bg-accent hover:text-[#111111]"
+            >
+              <span>See the work</span>
+              <ArrowDownRight className="h-3.5 w-3.5" />
+            </a>
+
+            <a
+              href="#certs"
+              className="blueprint-border inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-ink transition-colors hover:border-ink"
+            >
+              <span>Certifications</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+
+            <a
+              href={CONTACT_DATA.resumeUrl}
+              download="Tushar_Agrawal_Resume.pdf"
+              className="blueprint-border inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-4 py-2.5 font-mono text-xs font-medium uppercase tracking-wider text-ink transition-colors hover:border-ink"
+            >
+              <span>Résumé</span>
+              <Download className="h-3.5 w-3.5" />
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              className="blueprint-border inline-flex items-center gap-1 rounded-full border border-hairline bg-surface px-3.5 py-2.5 font-mono text-xs font-medium text-ink transition-colors hover:border-ink"
+            >
+              ⌘ K
+            </button>
           </div>
         </div>
 

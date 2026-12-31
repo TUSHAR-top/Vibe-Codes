@@ -60,6 +60,13 @@ export const HERO_DATA = {
   lastName: 'Agrawal',
   valuePropHighlight: 'I build AI agents that',
   valuePropAccent: 'orchestrate the work.',
+  valuePropPhrases: [
+    'orchestrate the work.',
+    'reason over enterprise data.',
+    'automate complex workflows.',
+    'hold up under guardrails.',
+    'ship to production.',
+  ],
   valuePropSecondary: 'And the cloud & full-stack pipelines that keep them honest.',
   bio: 'AI-ML Full Stack Developer shipping enterprise multi-agent systems, RAG pipelines, and full-stack automation under the Office of the CEO & J&CM team at Accenture. Obsessed with deterministic guardrails, clean latency, and shipping production AI that actually holds up.',
   telemetry: [
