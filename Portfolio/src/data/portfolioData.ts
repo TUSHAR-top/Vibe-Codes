@@ -55,7 +55,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export const HERO_DATA = {
-  availabilityBadge: 'Open to AI/ML,Gen AI, Agentic AI & FDE roles · Remote or relocation',
+  availabilityBadge: 'Open to AI/ML,Gen AI, Agentic AI & FDE roles · Remote/Hybrid/Onsite',
   firstName: 'Tushar',
   lastName: 'Agrawal',
   valuePropHighlight: 'I build AI agents that',
