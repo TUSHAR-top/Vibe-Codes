@@ -27,8 +27,8 @@ function StepVisual({
           <div className="flex flex-col items-center justify-center rounded-lg border border-hairline bg-surface p-2 text-center">
             <motion.span
               key={`s1-${focusNonce}-${active}`}
-              animate={active ? { scale: [0.95, 1.04, 1] } : {}}
-              transition={{ duration: 0.6 }}
+              animate={active ? { scale: [0.92, 1.08, 1] } : {}}
+              transition={{ duration: 0.9, ease: 'easeInOut' }}
               className="rounded-full bg-accent px-2 py-0.5 text-[9px] font-bold text-[#111111]"
             >
               JSON ✓
@@ -53,9 +53,9 @@ function StepVisual({
           {lines.map((line, i) => (
             <motion.div
               key={`${line}-${focusNonce}-${active}`}
-              initial={{ opacity: active ? 0 : 0.65, x: active ? -4 : 0 }}
+              initial={{ opacity: active ? 0 : 0.65, x: active ? -6 : 0 }}
               animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.25, delay: active ? i * 0.14 : 0 }}
+              transition={{ duration: 0.45, delay: active ? i * 0.28 : 0 }}
               style={
                 i === lines.length - 1 && active
                   ? { color: 'var(--accent)' }
@@ -88,7 +88,7 @@ function StepVisual({
                   key={`${t.label}-${focusNonce}-${active}`}
                   initial={{ width: 0 }}
                   animate={{ width: active ? `${t.pct}%` : '45%' }}
-                  transition={{ duration: 0.55, delay: i * 0.1 }}
+                  transition={{ duration: 0.95, delay: i * 0.2, ease: 'easeOut' }}
                   className="h-full rounded-full"
                   style={{ backgroundColor: 'var(--accent)' }}
                 />
@@ -116,9 +116,9 @@ function StepVisual({
         {['build ✓', 'evals ✓', 'ship ✓'].map((badge, i) => (
           <motion.span
             key={`${badge}-${focusNonce}-${active}`}
-            initial={{ opacity: active ? 0.5 : 1, scale: active ? 0.92 : 1 }}
+            initial={{ opacity: active ? 0.4 : 1, scale: active ? 0.9 : 1 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.25, delay: active ? i * 0.1 : 0 }}
+            transition={{ duration: 0.45, delay: active ? i * 0.22 : 0 }}
             className="rounded-full bg-status-green/15 px-2 py-0.5 font-semibold text-status-green"
           >
             {badge}
@@ -148,7 +148,7 @@ export function HowIWorkSection() {
       timers.push(
         window.setTimeout(() => {
           setActiveStep(i);
-        }, i * 550)
+        }, i * 1250)
       );
     }
     return () => timers.forEach((t) => window.clearTimeout(t));
@@ -203,7 +203,7 @@ export function HowIWorkSection() {
               animate={{
                 width: `${(activeStep / (WORKFLOW_STEPS.length - 1)) * 100}%`,
               }}
-              transition={{ duration: 0.4, ease: 'easeOut' }}
+              transition={{ duration: 0.75, ease: 'easeOut' }}
             />
           </div>
 

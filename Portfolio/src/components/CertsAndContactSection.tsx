@@ -367,7 +367,7 @@ export function CertsAndContactSection({ onCopyEmail, copiedEmail }: CertsAndCon
       {/* Minimal Monospace Footer */}
       <footer className="border-t border-hairline bg-surface/60">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-6 font-mono text-[11px] uppercase tracking-wider text-muted sm:flex-row sm:px-6">
-          <span>© 2026 TUSHAR AGRAWAL</span>
+          <span>© 2027 TUSHAR AGRAWAL</span>
           <span>
             GURUGRAM · {istTime} ·{' '}
             <a
@@ -378,7 +378,7 @@ export function CertsAndContactSection({ onCopyEmail, copiedEmail }: CertsAndCon
               /RESUME
             </a>
           </span>
-          <span>BUILT WITH ANTIGRAVITY · REVIEWED BY A HUMAN</span>
+          <span>SHIP WHAT MATTERS · STAY OBSESSED</span>
         </div>
       </footer>
     </>
