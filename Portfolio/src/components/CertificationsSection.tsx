@@ -246,7 +246,7 @@ export function CertificationsSection() {
         <div className="mt-6 grid gap-6 overflow-visible md:grid-cols-2">
           <div className="blueprint-border overflow-visible rounded-2xl border border-hairline bg-surface p-5 sm:p-6">
             <h3 className="mb-4 font-mono text-xs font-semibold uppercase tracking-[0.08em] text-accent-text">
-              Cloud &amp; Architecture
+              Cloud, Architecture &amp; Others 
             </h3>
             <ul className="divide-y divide-hairline">
               {CERTIFICATIONS_DATA.cloudAndArch.map(renderCertRow)}
