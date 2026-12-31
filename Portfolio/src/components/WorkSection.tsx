@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion, useInView } from 'framer-motion';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import {
   CONTACT_DATA,
@@ -10,11 +10,20 @@ import {
 import { ArchitectureDiagram } from './ArchitectureDiagram';
 import { ClientBriefArchitectureDiagram } from './ClientBriefArchitectureDiagram';
 import { JcmArchitectureDiagram } from './JcmArchitectureDiagram';
+import { TechnoSpecArchitectureDiagram } from './TechnoSpecArchitectureDiagram';
 
 export function WorkSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const inView = useInView(sectionRef, { once: true, amount: 0.2 });
   const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
-  const [openIds, setOpenIds] = useState<string[]>(['01']);
+  const [openIds, setOpenIds] = useState<string[]>([]);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (inView) {
+      setOpenIds((prev) => (prev.length === 0 ? ['01'] : prev));
+    }
+  }, [inView]);
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All') return PROJECTS;
@@ -26,7 +35,7 @@ export function WorkSection() {
   };
 
   return (
-    <section id="work" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <section ref={sectionRef} id="work" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
       <motion.div
         initial={{ opacity: 0, y: 18 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -186,6 +195,8 @@ export function WorkSection() {
                           <JcmArchitectureDiagram />
                         ) : project.diagramType === 'clientbrief-ai' ? (
                           <ClientBriefArchitectureDiagram />
+                        ) : project.diagramType === 'technospec-ai' ? (
+                          <TechnoSpecArchitectureDiagram />
                         ) : (
                           project.diagram && (
                             <ArchitectureDiagram

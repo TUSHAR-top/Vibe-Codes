@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { DiagramEdge, DiagramNode } from '../data/portfolioData';
+import { DiagramTooltipBar } from './DiagramTooltipBar';
 
 interface ArchitectureDiagramProps {
   nodes: DiagramNode[];
@@ -110,19 +111,7 @@ export function ArchitectureDiagram({ nodes, edges }: ArchitectureDiagramProps) 
         </svg>
       </div>
 
-      {/* 1-line Technical Tooltip Bar */}
-      <div className="mt-2 flex min-h-[34px] items-center rounded-lg border border-hairline bg-surface px-3 py-1.5 font-mono text-xs text-ink">
-        {hoveredNode ? (
-          <span>
-            <strong className="text-accent-text">{hoveredNode.label}:</strong>{' '}
-            {hoveredNode.tooltip}
-          </span>
-        ) : (
-          <span className="text-muted">
-            Hover or tap any component node to inspect its architectural role.
-          </span>
-        )}
-      </div>
+      <DiagramTooltipBar hoveredNode={hoveredNode} />
     </div>
   );
 }

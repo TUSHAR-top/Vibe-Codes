@@ -111,7 +111,7 @@ export interface ProjectItem {
   defaultOpen?: boolean;
   previewTag: string;
   previewMetric: string;
-  diagramType?: 'jcm-orchestrator' | 'clientbrief-ai';
+  diagramType?: 'jcm-orchestrator' | 'clientbrief-ai' | 'technospec-ai';
   links?: {
     demo?: string;
     github?: string;
@@ -287,20 +287,41 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: '04',
     title: 'TechnoSpec AI',
-    domain: 'AI Engineering · Spec Intelligence',
+    domain: 'Manufacturing Intelligence · Hybrid AI & Deterministic Audit',
     year: '2026',
     categories: ['Full-Stack', 'Agentic AI'],
-    previewTag: 'SPEC EXTRACTION',
-    previewMetric: 'COMPLIANCE MATRIX',
+    previewTag: 'HYBRID AI · DECIMAL AUDIT',
+    previewMetric: 'TCCS · 0% LLM MATH',
+    diagramType: 'technospec-ai',
     summary:
-      'AI-driven technical specification extraction and compliance comparison engine built to turn dense industrial datasheets into structured engineering matrices.',
+      'Production-grade Manufacturing Project Intelligence & Techno-Commercial Comparative Statement (TCCS) platform that ingests Master BOQs and multi-vendor quotations to audit technical compliance, normalize landed costs, flag hidden procurement traps, and export executive reports.',
     bullets: [
-      'Automated multi-document spec parsing with structured LLM output validation.',
-      'Built interactive comparison views to surface spec gaps and vendor deviations in seconds.',
+      'Engineered a Hybrid AI + Deterministic Math FastAPI backend: LLMs with Pydantic v2 Structured Outputs handle unstructured PDF/Excel extraction and MOC/specification compliance grading, while pure Python Decimal executes 100% of financial calculations to guarantee zero arithmetic hallucinations.',
+      'Built an automated Commercial & Landed-Cost Auditor that normalizes Ex-Works vs. FOR Site bids (Base + P&F + Freight + Transit Insurance + 18% GST), detects line-item arithmetic overcharges, flags missing scope items, and computes Single-Vendor L1 vs. Split-Order L1 savings.',
+      'Designed a 1-Click Demo Mode pre-loaded with a Hydrometallurgical Battery Recycling Plant package (6 equipment items, 3 vendors) that automatically catches 5 real-world procurement traps—including an SS316L→SS304 material downgrade, hidden freight exclusions, a missing Acid Fume Scrubber, and a ₹50,000 math error.',
+      'Delivered a React + TypeScript + Recharts executive dashboard featuring a color-coded Technical Compliance Matrix, a Grounded Q&A Project Copilot with document citations, one-click .docx / .xlsx TCCS report exports, and single-container multi-stage Docker deployment on Render.',
     ],
-    stack: ['Python', 'FastAPI', 'LLMs', 'React', 'Docker'],
+    stack: [
+      'React 18',
+      'TypeScript',
+      'Tailwind CSS',
+      'Recharts',
+      'FastAPI',
+      'Python 3.11+',
+      'Pydantic v2',
+      'Python Decimal',
+      'Structured Outputs (Gemini / OpenAI)',
+      'pdfplumber',
+      'openpyxl',
+      'python-docx',
+      'ReportLab',
+      'Docker',
+      'Render',
+    ],
     links: {
-      github: 'https://github.com/TUSHAR-top/Unicel-AI',
+      demo: 'https://technospecai.onrender.com/',
+      github:
+        'https://github.com/TUSHAR-top/Unicel-AI/tree/81519387262442512dd5a338a254ea351f2e9540/TechnoSpec%20AI',
     },
   },
   {

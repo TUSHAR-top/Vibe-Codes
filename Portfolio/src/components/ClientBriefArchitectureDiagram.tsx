@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { DiagramTooltipBar } from './DiagramTooltipBar';
 
 type StageFilter = 'all' | 'rbac' | 'agents' | 'openxml';
 
@@ -521,19 +522,7 @@ export function ClientBriefArchitectureDiagram() {
         </svg>
       </div>
 
-      {/* Crisp Dark Floating / Status Tooltip */}
-      <div className="mt-2 flex min-h-[38px] items-center rounded-lg border border-hairline bg-[#111111] px-3.5 py-2 font-mono text-xs text-white">
-        {hoveredNode ? (
-          <span>
-            <strong style={{ color: 'var(--accent)' }}>{hoveredNode.label}:</strong>{' '}
-            {hoveredNode.tooltip}
-          </span>
-        ) : (
-          <span className="text-white/70">
-            Hover or tap any node to inspect its engineering role · Use stage pills above to filter.
-          </span>
-        )}
-      </div>
+      <DiagramTooltipBar hoveredNode={hoveredNode} />
 
       {/* Cross-Cutting Platform Strip */}
       <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-hairline pt-3 font-mono text-[10px] uppercase tracking-wider text-muted">
