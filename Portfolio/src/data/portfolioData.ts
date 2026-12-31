@@ -653,7 +653,7 @@ export const CERTIFICATIONS_DATA: {
     },
     {
       title: 'Patent Laws for Engineers',
-      issuer: 'NPTEL / IP',
+      issuer: 'NPTEL / IIT Madras',
       category: 'cloud',
       badgeImage: '/credentials/badges/patent-laws-engineers.png',
       certificateImage: '/credentials/certs/patent-laws-engineers.png',
