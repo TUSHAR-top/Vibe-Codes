@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FAF8F4;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #111111;
+  --text-secondary: #6E6A63;
+  --border-hairline: #E5E0D8;
+  --dot-color: #DFDAD0;
+  --nav-bg: rgba(247, 245, 240, 0.85);
+
+  /* Live Accent Custom Properties (Default: Sunny Yellow) */
+  --accent: #FFCA00;
+  --accent-text: #C89200;
+  --accent-ink: #111111;
+  --accent-glow: rgba(255, 202, 0, 0.25);
+}
+
+[data-theme='terminal'] {
+  --bg-canvas: #0C0C0C;
+  --bg-surface: #131313;
+  --bg-elevated: #1B1B1B;
+  --text-primary: #F4F2EC;
+  --text-secondary: #9B978F;
+  --border-hairline: #27272A;
+  --dot-color: #242424;
+  --nav-bg: rgba(12, 12, 12, 0.86);
+}
+
+[data-theme='blueprint'] {
+  --bg-canvas: #FFFFFF;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #F5F5F5;
+  --text-primary: #111111;
+  --text-secondary: #4B4B4B;
+  --border-hairline: #111111;
+  --dot-color: #D9D9D9;
+  --nav-bg: rgba(255, 255, 255, 0.94);
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+[data-theme='terminal'] body {
+  font-family: 'JetBrains Mono', monospace;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 100% 4px, 24px 24px;
+}
+
+[data-theme='blueprint'] * {
+  border-radius: 0px !important;
+}
+
+[data-theme='blueprint'] .keep-round {
+  border-radius: 9999px !important;
+}
+
+[data-theme='blueprint'] .blueprint-border {
+  border-width: 1.5px !important;
+  border-color: #111111 !important;
+}
+
+/* Custom Cursor hides default pointer only on fine-pointer desktop when active */
+@media (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active a,
+  body.custom-cursor-active button,
+  body.custom-cursor-active [role='button'] {
+    cursor: none !important;
+  }
+}
+
+/* Kinetic Marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.text-stroke-ink {
+  -webkit-text-stroke: 1.5px var(--text-primary);
+  color: transparent;
+}
+
+/* Party trick keyframes */
+@keyframes docker-wave {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  25% { transform: translateY(-3px) rotate(-2deg); }
+  75% { transform: translateY(2px) rotate(2deg); }
+}
+
+.party-docker:hover {
+  animation: docker-wave 0.7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--accent);
+  color: var(--accent-ink);
+}
