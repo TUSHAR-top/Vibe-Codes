@@ -79,7 +79,7 @@ export const HERO_DATA = {
     { target: 2, suffix: '+', label: 'YEARS SHIPPING PROD' },
     { target: 10, suffix: '+', label: 'AI AGENTS ORCHESTRATED' },
     { target: 90, suffix: '%', label: 'FASTER BRIEF TURNAROUND' },
-    { target: 13, suffix: '+', label: 'CLOUD & AI CERTS' },
+    { target: 21, suffix: '+', label: 'CLOUD & AI CERTS' },
   ],
 };
 

@@ -216,7 +216,7 @@ export function CertificationsSection() {
         </div>
 
         <h2 className="mt-4 font-display text-3xl font-bold tracking-[-0.03em] sm:text-4xl">
-          <span className="text-ink">19+ certifications</span>
+          <span className="text-ink">21+ certifications</span>
           <span className="text-muted">-plus multiple honors/achievements</span>
         </h2>
 
