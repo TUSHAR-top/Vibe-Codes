@@ -745,7 +745,7 @@ export const CONTACT_DATA = {
   phone: '+91 84397 20826',
   github: 'https://github.com/TUSHAR-top',
   githubDisplay: 'github.com/TUSHAR-top',
-  linkedin: 'https://www.linkedin.com/in/tushar-agrawal-29516320a/',
+  linkedin: 'https://www.linkedin.com/in/tushar-agrawal-ai/',
   credly: 'https://www.credly.com/users/tushar-agrawal.6f7d0172/badges/credly',
   resumeUrl: '/resume.pdf',
   // Web3Forms public access key (set VITE_WEB3FORMS_ACCESS_KEY in .env / Render env vars)
